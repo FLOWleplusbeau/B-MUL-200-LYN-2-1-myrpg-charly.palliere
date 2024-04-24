@@ -1,0 +1,54 @@
+/*
+** EPITECH PROJECT, 2023
+** B-MUL-100-LYN-1-1-myhunter-florian.reynaud
+** File description:
+** main
+*/
+#include <SFML/Audio.h>
+#include <SFML/Graphics.h>
+#include <SFML/Window/Window.h>
+#include "../include/my.h"
+#include "../include/my_rpg.h"
+
+static void put_description(void)
+{
+    my_putstr("HUNTER\n");
+    my_putstr("\n");
+    my_putstr("kill the most amount of ducks\n");
+    my_putstr("\n");
+    my_putstr("COMMANDS:\n");
+    my_putstr("    -Right click = SHOOT\n");
+    my_putstr("    -Left click / R = RELOAD\n");
+    my_putstr("    -Enter = CONTINUE\n");
+}
+
+static int do_game(void)
+{
+    sfVideoMode mode = {1920, 1080, 32};
+    sfRenderWindow *window;
+    sfEvent event;
+    game_t *game;
+
+    window = sfRenderWindow_create(mode, "Space Breakout",
+        sfClose | sfFullscreen, 0);
+    sfRenderWindow_setFramerateLimit(window, 60);
+    game = game_create(window);
+    while (sfRenderWindow_isOpen(window)){
+        game_loop(game, window, event);
+    }
+    game_destroy(game);
+    sfRenderWindow_destroy(window);
+    return 0;
+}
+
+int main(int ac, char **av)
+{
+    int return_code = 0;
+
+    if (ac == 2 && my_strcmp(av[1], "-h") == 0){
+        put_description();
+    } else {
+        return_code = do_game();
+    }
+    return return_code;
+}

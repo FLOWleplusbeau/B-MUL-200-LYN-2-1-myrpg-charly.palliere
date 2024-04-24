@@ -1,0 +1,42 @@
+##
+## EPITECH PROJECT, 2023
+## B-MUL-100-LYN-1-1-myhunter-florian.reynaud
+## File description:
+## Makefile
+##
+
+SRC	=	src/main.c	\
+		src/game.c	\
+		src/player.c	\
+		src/utils.c	\
+		src/camera.c	\
+
+NAME = my_rpg
+
+LIB_SRC	= 	$(wildcard	lib/my/*.c)
+
+LIB_OBJ	=	$(LIB_SRC:.c=.o)
+
+LIB_NAME	=	libmy.a
+
+LIB_FLAG	=	-L./ -lmy
+
+CSFML_FLAG	=	-lcsfml-graphics -lcsfml-system -lcsfml-window -lcsfml-audio
+
+MATH_FLAG	=	-lm
+
+all:	make_lib	compile
+
+make_lib:	$(LIB_OBJ)
+	ar	rc	$(LIB_NAME)	lib/my/*.o
+
+compile:
+	gcc -g3 -o $(NAME) $(SRC) $(LIB_FLAG) $(CSFML_FLAG) $(MATH_FLAG)
+
+clean:
+	rm -f $(LIB_OBJ)
+
+fclean: clean
+	rm -f $(LIB_NAME) $(NAME)
+
+re:	fclean	all

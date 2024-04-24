@@ -1,0 +1,26 @@
+/*
+** EPITECH PROJECT, 2023
+** B-MUL-100-LYN-1-1-myhunter-florian.reynaud
+** File description:
+** my_hunter
+*/
+#include "camera.h"
+#include "mylist.h"
+#include "player.h"
+#include <SFML/Graphics/Types.h>
+
+#ifndef MY_HUNTER_H_
+    #define MY_HUNTER_H_
+
+typedef struct game_s {
+    player_t *player;
+    sfTexture *bg_texture;
+    sfSprite *bg_sprite;
+    cam_t *cam;
+}game_t;
+
+game_t *game_create(sfRenderWindow *window);
+void game_loop(game_t *game, sfRenderWindow *window, sfEvent event);
+void game_destroy(game_t *game);
+
+#endif /* !MY_HUNTER_H_ */

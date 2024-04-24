@@ -1,0 +1,73 @@
+/*
+** EPITECH PROJECT, 2024
+** B-MUL-200-LYN-2-1-myrpg-charly.palliere
+** File description:
+** game
+*/
+
+#include "../include/my_rpg.h"
+#include <SFML/Graphics/Color.h>
+#include <SFML/Graphics/RenderWindow.h>
+#include <SFML/Graphics/Sprite.h>
+#include <SFML/Graphics/Texture.h>
+#include <SFML/Graphics/Types.h>
+#include <SFML/Graphics/View.h>
+#include <SFML/System/Vector2.h>
+#include <SFML/Window/Keyboard.h>
+#include <stdlib.h>
+
+game_t *game_create(sfRenderWindow *window)
+{
+    game_t *game = malloc(sizeof(game_t));
+
+    game->player = player_create((sfVector2f){100, 100});
+    game->bg_texture = sfTexture_createFromFile("assets/bg.png", 0);
+    game->bg_sprite = sfSprite_create();
+    sfSprite_setTexture(game->bg_sprite, game->bg_texture, sfFalse);
+    game->cam = camera_create(window, 1);
+    return game;
+}
+
+static void game_display(game_t *game, sfRenderWindow *window)
+{
+    sfRenderWindow_clear(window, sfBlack);
+    sfRenderWindow_setView(window, game->cam->view);
+    sfRenderWindow_drawSprite(window, game->bg_sprite, NULL);
+    player_display(game->player, window);
+    sfRenderWindow_display(window);
+}
+
+static void game_do_event(sfRenderWindow* window, sfEvent event, game_t *game)
+{
+    while (sfRenderWindow_pollEvent(window, &event)){
+        if (event.type == sfEvtClosed)
+            sfRenderWindow_close(window);
+    }
+    if (sfKeyboard_isKeyPressed(sfKeyEscape))
+        sfRenderWindow_close(window);
+    player_handle_movement(game->player);
+}
+
+static void game_update(game_t *game, sfRenderWindow *window)
+{
+    player_update(game->player);
+    camera_update(game->cam, game->player->pos, window);
+}
+
+void game_loop(game_t *game, sfRenderWindow *window, sfEvent event)
+{
+    while (sfRenderWindow_isOpen(window)){
+        game_do_event(window, event, game);
+        game_update(game, window);
+        game_display(game, window);
+    }
+}
+
+void game_destroy(game_t *game)
+{
+    player_destroy(game->player);
+    sfTexture_destroy(game->bg_texture);
+    sfSprite_destroy(game->bg_sprite);
+    camera_destroy(game->cam);
+    free(game);
+}
