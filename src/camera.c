@@ -10,7 +10,6 @@
 #include <SFML/Graphics/View.h>
 #include <SFML/System/Vector2.h>
 #include "../include/camera.h"
-#include "../include/my.h"
 #include <stdlib.h>
 
 cam_t *camera_create(sfRenderWindow *window, float zoom)

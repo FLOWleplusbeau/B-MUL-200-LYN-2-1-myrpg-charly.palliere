@@ -8,8 +8,10 @@
 #include "../include/my_rpg.h"
 #include <SFML/Graphics/RenderWindow.h>
 #include <SFML/Graphics/Types.h>
+#include <SFML/System/Clock.h>
 #include <SFML/System/Vector2.h>
 #include <SFML/Window/Event.h>
+#include <stdio.h>
 #include <stdlib.h>
 
 static int get_highest_id_in_list(bullet_list_t *list)
@@ -53,20 +55,28 @@ bullet_list_t *add_bullet_to_bullet_list(bullet_list_t *list, bullet_t *bullet)
     if (bullet == NULL)
         return list;
     new_node = malloc(sizeof(bullet_list_t));
-    bullet->id = get_highest_id_in_list(list);
+    bullet->id = get_highest_id_in_list(list) + 1;
     new_node->bullet = bullet;
     new_node->next = list;
     return new_node;
 }
 
-void update_bullet_list(bullet_list_t *list)
+bullet_list_t *update_bullet_list(bullet_list_t *list)
 {
     bullet_list_t *current = list;
+    bullet_list_t *next;
+    int time;
 
     while (current != NULL) {
+        next = current->next;
         bullet_update(current->bullet);
-        current = current->next;
+        time = sfClock_getElapsedTime(current->bullet->clock).microseconds;
+        if (time >= MAX_BULLET_TIME){
+            list = destroy_bullet_by_id(list, current->bullet->id);
+        }
+        current = next;
     }
+    return list;
 }
 
 void display_bullet_list(bullet_list_t *list, sfRenderWindow *window)

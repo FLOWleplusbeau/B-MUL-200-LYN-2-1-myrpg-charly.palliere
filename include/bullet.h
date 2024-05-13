@@ -13,6 +13,8 @@
     #include <SFML/System/Types.h>
     #include <SFML/System/Vector2.h>
 
+    #define MAX_BULLET_TIME 5000000
+
 typedef struct bullet_s {
     sfVector2f pos;
     sfRectangleShape *sprite;
@@ -38,7 +40,7 @@ typedef struct bullet_list_s {
 bullet_list_t *destroy_bullet_by_id(bullet_list_t *list, int id);
 bullet_list_t *add_bullet_to_bullet_list(bullet_list_t *list,
     bullet_t *bullet);
-void update_bullet_list(bullet_list_t *list);
+bullet_list_t *update_bullet_list(bullet_list_t *list);
 void display_bullet_list(bullet_list_t *list, sfRenderWindow *window);
 void destroy_bullet_list(bullet_list_t *list);
 

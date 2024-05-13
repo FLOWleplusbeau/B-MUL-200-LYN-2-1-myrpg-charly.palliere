@@ -17,6 +17,7 @@ typedef struct gun_s {
     sfVector2f direction;
     int damage;
     int ammo;
+    int fire_rate;
     sfClock *last_shot;
 } gun_t;
 

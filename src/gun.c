@@ -20,6 +20,7 @@ gun_t *gun_create(int ammo, int damage)
 
     gun->ammo = ammo;
     gun->damage = damage;
+    gun->fire_rate = 100000;
     gun->last_shot = sfClock_create();
     return gun;
 }

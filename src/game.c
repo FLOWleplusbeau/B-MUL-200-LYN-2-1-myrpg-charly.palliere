@@ -26,6 +26,7 @@ game_t *game_create(sfRenderWindow *window)
     game->bg_sprite = sfSprite_create();
     sfSprite_setTexture(game->bg_sprite, game->bg_texture, sfFalse);
     game->cam = camera_create(window, 1);
+    game->bullet_list = NULL;
     return game;
 }
 
@@ -56,7 +57,7 @@ static void game_update(game_t *game, sfRenderWindow *window)
 {
     player_update(game->player, window, game->cam->view);
     camera_update(game->cam, game->player->pos, window);
-    update_bullet_list(game->bullet_list);
+    game->bullet_list = update_bullet_list(game->bullet_list);
 }
 
 void game_loop(game_t *game, sfRenderWindow *window, sfEvent event)

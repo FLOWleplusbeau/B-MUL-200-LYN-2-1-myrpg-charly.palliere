@@ -32,9 +32,6 @@ bullet_t *bullet_create(sfVector2f pos, sfVector2f direction, int speed,
 
 void bullet_update(bullet_t *bullet)
 {
-    sfTime time = sfClock_getElapsedTime(bullet->clock);
-    float seconds = sfTime_asSeconds(time);
-
     bullet->pos.x += bullet->direction.x * bullet->speed;
     bullet->pos.y += bullet->direction.y * bullet->speed;
     sfRectangleShape_setPosition(bullet->sprite, bullet->pos);
