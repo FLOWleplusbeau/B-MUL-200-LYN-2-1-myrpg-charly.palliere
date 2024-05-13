@@ -31,20 +31,18 @@ bullet_list_t *destroy_bullet_by_id(bullet_list_t *list, int id)
     bullet_list_t *current = list;
     bullet_list_t *previous = NULL;
 
-    while (current != NULL) {
-        if (current->bullet->id == id) {
-            if (previous == NULL) {
-                list = current->next;
-            } else {
-                previous->next = current->next;
-            }
-            free(current->bullet);
-            free(current);
-            break;
-        }
+    while (current != NULL && current->bullet->id != id) {
         previous = current;
         current = current->next;
     }
+    if (current == NULL)
+        return list;
+    if (previous == NULL)
+        list = current->next;
+    else
+        previous->next = current->next;
+    free(current->bullet);
+    free(current);
     return list;
 }
 
@@ -84,8 +82,10 @@ void display_bullet_list(bullet_list_t *list, sfRenderWindow *window)
 void destroy_bullet_list(bullet_list_t *list)
 {
     bullet_list_t *current = list;
+    bullet_list_t *temp;
+
     while (current != NULL) {
-        bullet_list_t *temp = current;
+        temp = current;
         current = current->next;
         bullet_destroy(temp->bullet);
         free(temp);

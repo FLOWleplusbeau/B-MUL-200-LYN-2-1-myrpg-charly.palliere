@@ -26,7 +26,6 @@ game_t *game_create(sfRenderWindow *window)
     game->bg_sprite = sfSprite_create();
     sfSprite_setTexture(game->bg_sprite, game->bg_texture, sfFalse);
     game->cam = camera_create(window, 1);
-    game->bullet_list = add_bullet_to_bullet_list(NULL, bullet_create((sfVector2f){100, 100}, (sfVector2f){1, 0}, 1, 1));
     return game;
 }
 

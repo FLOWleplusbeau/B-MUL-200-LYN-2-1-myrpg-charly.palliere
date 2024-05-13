@@ -24,7 +24,8 @@ typedef struct bullet_s {
     int id;
 }bullet_t;
 
-bullet_t *bullet_create(sfVector2f pos, sfVector2f direction, int speed, int damage);
+bullet_t *bullet_create(sfVector2f pos, sfVector2f direction,
+    int speed, int damage);
 void bullet_update(bullet_t *bullet);
 void bullet_display(bullet_t *bullet, sfRenderWindow *window);
 void bullet_destroy(bullet_t *bullet);
@@ -35,7 +36,8 @@ typedef struct bullet_list_s {
 }bullet_list_t;
 
 bullet_list_t *destroy_bullet_by_id(bullet_list_t *list, int id);
-bullet_list_t *add_bullet_to_bullet_list(bullet_list_t *list, bullet_t *bullet);
+bullet_list_t *add_bullet_to_bullet_list(bullet_list_t *list,
+    bullet_t *bullet);
 void update_bullet_list(bullet_list_t *list);
 void display_bullet_list(bullet_list_t *list, sfRenderWindow *window);
 void destroy_bullet_list(bullet_list_t *list);

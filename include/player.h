@@ -21,7 +21,8 @@ typedef struct gun_s {
 } gun_t;
 
 gun_t *gun_create(int ammo, int damage);
-void gun_update_direction(gun_t *gun, sfVector2f playe_pos, sfVector2f mouse_pos, sfView *view);
+void gun_update_direction(gun_t *gun, sfVector2f playe_pos,
+    sfVector2f mouse_pos, sfView *view);
 void gun_destroy(gun_t *gun);
 
 typedef struct player_s {

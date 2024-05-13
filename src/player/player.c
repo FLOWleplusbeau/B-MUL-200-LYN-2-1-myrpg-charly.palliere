@@ -5,9 +5,9 @@
 ** player
 */
 
- #include "../include/my_rpg.h"
-#include "../include/player.h"
-#include "../include/utils.h"
+#include "../../include/my_rpg.h"
+#include "../../include/player.h"
+#include "../../include/utils.h"
 #include <SFML/Graphics/Color.h>
 #include <SFML/Graphics/RectangleShape.h>
 #include <SFML/Graphics/RenderWindow.h>
@@ -51,21 +51,12 @@ void player_handle_movement(player_t *player)
     player->direction = vector_normalize(player->direction);
 }
 
-void player_handle_shoot(player_t *player, game_t *game)
-{
-    bullet_t *bullet;
-
-    if (sfClock_getElapsedTime(player->gun->last_shot).microseconds < 500000)
-        return;
-    sfClock_restart(player->gun->last_shot);
-    bullet = bullet_create(player->pos, player->gun->direction, 5, player->gun->damage);
-    game->bullet_list = add_bullet_to_bullet_list(game->bullet_list, bullet);
-}
-
 void player_update(player_t *player, sfRenderWindow *window, sfView *view)
 {
-    sfVector2f mouse_pos = (sfVector2f){sfMouse_getPositionRenderWindow(window).x,
-        sfMouse_getPositionRenderWindow(window).y};
+    sfVector2f mouse_pos = (sfVector2f){
+        sfMouse_getPositionRenderWindow(window).x,
+        sfMouse_getPositionRenderWindow(window).y
+        };
 
     player->pos.x += player->direction.x * player->speed;
     player->pos.y += player->direction.y * player->speed;

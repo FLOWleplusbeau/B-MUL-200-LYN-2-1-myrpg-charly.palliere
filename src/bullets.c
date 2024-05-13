@@ -11,7 +11,8 @@
 #include <SFML/System/Vector2.h>
 #include <stdlib.h>
 
-bullet_t *bullet_create(sfVector2f pos, sfVector2f direction, int speed, int damage)
+bullet_t *bullet_create(sfVector2f pos, sfVector2f direction, int speed,
+    int damage)
 {
     bullet_t *bullet;
 
@@ -51,4 +52,3 @@ void bullet_destroy(bullet_t *bullet)
     sfClock_destroy(bullet->clock);
     free(bullet);
 }
-
