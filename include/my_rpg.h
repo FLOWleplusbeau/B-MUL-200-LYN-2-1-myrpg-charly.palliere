@@ -7,6 +7,7 @@
 #include "camera.h"
 #include "mylist.h"
 #include "player.h"
+#include "bullet.h"
 #include <SFML/Graphics/Types.h>
 
 #ifndef MY_HUNTER_H_
@@ -17,10 +18,13 @@ typedef struct game_s {
     sfTexture *bg_texture;
     sfSprite *bg_sprite;
     cam_t *cam;
+    bullet_list_t *bullet_list;
 }game_t;
 
 game_t *game_create(sfRenderWindow *window);
 void game_loop(game_t *game, sfRenderWindow *window, sfEvent event);
 void game_destroy(game_t *game);
+
+void player_handle_shoot(player_t *player, game_t *game);
 
 #endif /* !MY_HUNTER_H_ */

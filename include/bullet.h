@@ -1,0 +1,43 @@
+/*
+** EPITECH PROJECT, 2024
+** B-MUL-200-LYN-2-1-myrpg-charly.palliere
+** File description:
+** bullet
+*/
+
+#ifndef BULLET_H_
+    #define BULLET_H_
+
+    #include <SFML/Graphics/Rect.h>
+    #include <SFML/Graphics/Types.h>
+    #include <SFML/System/Types.h>
+    #include <SFML/System/Vector2.h>
+
+typedef struct bullet_s {
+    sfVector2f pos;
+    sfRectangleShape *sprite;
+    sfIntRect hitbox;
+    sfVector2f direction;
+    sfClock *clock;
+    int speed;
+    int damage;
+    int id;
+}bullet_t;
+
+bullet_t *bullet_create(sfVector2f pos, sfVector2f direction, int speed, int damage);
+void bullet_update(bullet_t *bullet);
+void bullet_display(bullet_t *bullet, sfRenderWindow *window);
+void bullet_destroy(bullet_t *bullet);
+
+typedef struct bullet_list_s {
+    bullet_t *bullet;
+    struct bullet_list_s *next;
+}bullet_list_t;
+
+bullet_list_t *destroy_bullet_by_id(bullet_list_t *list, int id);
+bullet_list_t *add_bullet_to_bullet_list(bullet_list_t *list, bullet_t *bullet);
+void update_bullet_list(bullet_list_t *list);
+void display_bullet_list(bullet_list_t *list, sfRenderWindow *window);
+void destroy_bullet_list(bullet_list_t *list);
+
+#endif /* !BULLET_H_ */

@@ -7,16 +7,29 @@
 #include <SFML/Graphics.h>
 #include <SFML/Audio.h>
 #include <SFML/Graphics/Types.h>
+#include <SFML/System/Types.h>
 #include <SFML/System/Vector2.h>
 
 #ifndef PLAYER_H_
     #define PLAYER_H_
+
+typedef struct gun_s {
+    sfVector2f direction;
+    int damage;
+    int ammo;
+    sfClock *last_shot;
+} gun_t;
+
+gun_t *gun_create(int ammo, int damage);
+void gun_update_direction(gun_t *gun, sfVector2f playe_pos, sfVector2f mouse_pos, sfView *view);
+void gun_destroy(gun_t *gun);
 
 typedef struct player_s {
     sfRectangleShape *sprite;
     sfIntRect hitbox;
     sfVector2f pos;
     sfVector2f direction;
+    gun_t *gun;
     int speed;
     int alive;
 }player_t;
@@ -24,7 +37,7 @@ typedef struct player_s {
 player_t *player_create(sfVector2f pos);
 void player_display(player_t *player, sfRenderWindow *window);
 void player_destroy(player_t *player);
-void player_update(player_t *player);
+void player_update(player_t *player, sfRenderWindow *window, sfView *view);
 void player_handle_movement(player_t *player);
 
 #endif /* !PLAYER_H_ */

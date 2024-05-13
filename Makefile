@@ -10,6 +10,9 @@ SRC	=	src/main.c	\
 		src/player.c	\
 		src/utils.c	\
 		src/camera.c	\
+		src/bullets.c	\
+		src/bullet_list.c	\
+		src/gun.c	\
 
 NAME = my_rpg
 

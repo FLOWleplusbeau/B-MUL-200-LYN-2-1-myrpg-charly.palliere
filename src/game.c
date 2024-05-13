@@ -14,6 +14,7 @@
 #include <SFML/Graphics/View.h>
 #include <SFML/System/Vector2.h>
 #include <SFML/Window/Keyboard.h>
+#include <SFML/Window/Mouse.h>
 #include <stdlib.h>
 
 game_t *game_create(sfRenderWindow *window)
@@ -25,6 +26,7 @@ game_t *game_create(sfRenderWindow *window)
     game->bg_sprite = sfSprite_create();
     sfSprite_setTexture(game->bg_sprite, game->bg_texture, sfFalse);
     game->cam = camera_create(window, 1);
+    game->bullet_list = add_bullet_to_bullet_list(NULL, bullet_create((sfVector2f){100, 100}, (sfVector2f){1, 0}, 1, 1));
     return game;
 }
 
@@ -34,6 +36,7 @@ static void game_display(game_t *game, sfRenderWindow *window)
     sfRenderWindow_setView(window, game->cam->view);
     sfRenderWindow_drawSprite(window, game->bg_sprite, NULL);
     player_display(game->player, window);
+    display_bullet_list(game->bullet_list, window);
     sfRenderWindow_display(window);
 }
 
@@ -45,13 +48,16 @@ static void game_do_event(sfRenderWindow* window, sfEvent event, game_t *game)
     }
     if (sfKeyboard_isKeyPressed(sfKeyEscape))
         sfRenderWindow_close(window);
+    if (sfMouse_isButtonPressed(sfMouseLeft))
+        player_handle_shoot(game->player, game);
     player_handle_movement(game->player);
 }
 
 static void game_update(game_t *game, sfRenderWindow *window)
 {
-    player_update(game->player);
+    player_update(game->player, window, game->cam->view);
     camera_update(game->cam, game->player->pos, window);
+    update_bullet_list(game->bullet_list);
 }
 
 void game_loop(game_t *game, sfRenderWindow *window, sfEvent event)
@@ -68,6 +74,7 @@ void game_destroy(game_t *game)
     player_destroy(game->player);
     sfTexture_destroy(game->bg_texture);
     sfSprite_destroy(game->bg_sprite);
+    destroy_bullet_list(game->bullet_list);
     camera_destroy(game->cam);
     free(game);
 }
