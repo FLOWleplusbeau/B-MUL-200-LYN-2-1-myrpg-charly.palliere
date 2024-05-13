@@ -19,13 +19,16 @@ gun_t *gun_create(int ammo, int damage)
     gun_t *gun = malloc(sizeof(gun_t));
 
     gun->ammo = ammo;
+    gun->max_ammo = ammo;
     gun->damage = damage;
     gun->fire_rate = 100000;
-    gun->last_shot = sfClock_create();
+    gun->reload_time = 500000;
+    gun->reloading = 0;
+    gun->clock = sfClock_create();
     return gun;
 }
 
-void gun_update_direction(gun_t *gun, sfVector2f playe_pos,
+static void gun_update_direction(gun_t *gun, sfVector2f playe_pos,
     sfVector2f mouse_pos, sfView *view)
 {
     sfVector2f view_center = sfView_getCenter(view);
@@ -38,8 +41,29 @@ void gun_update_direction(gun_t *gun, sfVector2f playe_pos,
     gun->direction = vector_normalize(gun->direction);
 }
 
+static void gun_update_reload(gun_t *gun)
+{
+    int time;
+
+    if (!gun->reloading)
+        return;
+    time = sfClock_getElapsedTime(gun->clock).microseconds;
+    if (time > gun->reload_time){
+        sfClock_restart(gun->clock);
+        gun->ammo = gun->max_ammo;
+        gun->reloading = 0;
+    }
+}
+
+void gun_update(gun_t *gun, sfVector2f playe_pos,
+    sfVector2f mouse_pos, sfView *view)
+{
+    gun_update_direction(gun, playe_pos, mouse_pos, view);
+    gun_update_reload(gun);
+}
+
 void gun_destroy(gun_t *gun)
 {
-    sfClock_destroy(gun->last_shot);
+    sfClock_destroy(gun->clock);
     free(gun);
 }

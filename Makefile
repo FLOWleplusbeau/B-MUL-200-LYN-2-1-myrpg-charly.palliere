@@ -9,6 +9,7 @@ SRC	=	src/main.c	\
 		src/game.c	\
 		src/player/player.c	\
 		src/player/shoot.c	\
+		src/player/input.c	\
 		src/utils.c	\
 		src/camera.c	\
 		src/bullets.c	\

@@ -50,7 +50,7 @@ static void game_do_event(sfRenderWindow* window, sfEvent event, game_t *game)
         sfRenderWindow_close(window);
     if (sfMouse_isButtonPressed(sfMouseLeft))
         player_handle_shoot(game->player, game);
-    player_handle_movement(game->player);
+    player_handle_input(game->player, game);
 }
 
 static void game_update(game_t *game, sfRenderWindow *window)

@@ -36,21 +36,6 @@ void player_display(player_t *player, sfRenderWindow *window)
     sfRenderWindow_drawRectangleShape(window, player->sprite, NULL);
 }
 
-void player_handle_movement(player_t *player)
-{
-    player->direction.x = 0;
-    player->direction.y = 0;
-    if (sfKeyboard_isKeyPressed(sfKeyZ))
-        player->direction.y += -1;
-    if (sfKeyboard_isKeyPressed(sfKeyS))
-        player->direction.y += 1;
-    if (sfKeyboard_isKeyPressed(sfKeyD))
-        player->direction.x += 1;
-    if (sfKeyboard_isKeyPressed(sfKeyQ))
-        player->direction.x += -1;
-    player->direction = vector_normalize(player->direction);
-}
-
 void player_update(player_t *player, sfRenderWindow *window, sfView *view)
 {
     sfVector2f mouse_pos = (sfVector2f){
@@ -61,7 +46,7 @@ void player_update(player_t *player, sfRenderWindow *window, sfView *view)
     player->pos.x += player->direction.x * player->speed;
     player->pos.y += player->direction.y * player->speed;
     sfRectangleShape_setPosition(player->sprite, player->pos);
-    gun_update_direction(player->gun, player->pos, mouse_pos, view);
+    gun_update(player->gun, player->pos, mouse_pos, view);
 }
 
 void player_destroy(player_t *player)

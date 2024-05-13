@@ -13,16 +13,21 @@
 #ifndef PLAYER_H_
     #define PLAYER_H_
 
+typedef struct game_s game_t;
+
 typedef struct gun_s {
     sfVector2f direction;
     int damage;
+    int max_ammo;
     int ammo;
     int fire_rate;
-    sfClock *last_shot;
+    int reload_time;
+    int reloading;
+    sfClock *clock;
 } gun_t;
 
 gun_t *gun_create(int ammo, int damage);
-void gun_update_direction(gun_t *gun, sfVector2f playe_pos,
+void gun_update(gun_t *gun, sfVector2f playe_pos,
     sfVector2f mouse_pos, sfView *view);
 void gun_destroy(gun_t *gun);
 
@@ -40,6 +45,6 @@ player_t *player_create(sfVector2f pos);
 void player_display(player_t *player, sfRenderWindow *window);
 void player_destroy(player_t *player);
 void player_update(player_t *player, sfRenderWindow *window, sfView *view);
-void player_handle_movement(player_t *player);
+void player_handle_input(player_t *player, game_t *game);
 
 #endif /* !PLAYER_H_ */
