@@ -13,6 +13,9 @@
 #ifndef PLAYER_H_
     #define PLAYER_H_
 
+    #define PLAYER_TEXTURE_WIDTH 32
+    #define PLAYER_TEXTURE_HEIGHT 32
+
 typedef struct game_s game_t;
 
 typedef struct gun_s {
@@ -36,6 +39,7 @@ typedef struct player_s {
     sfTexture *texture;
     sfIntRect texture_rect;
     sfIntRect hitbox;
+    sfClock *texture_clock;
     sfVector2f pos;
     sfVector2f last_pos;
     sfVector2f direction;
