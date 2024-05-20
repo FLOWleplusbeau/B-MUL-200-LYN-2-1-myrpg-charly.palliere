@@ -37,4 +37,3 @@ int check_collision_player_obstacle(player_t *player, obstacle_list_t *list)
     }
     return 0;
 }
-

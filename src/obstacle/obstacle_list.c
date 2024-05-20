@@ -9,7 +9,8 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-obstacle_list_t *add_obstacle_to_obstacle_list(obstacle_list_t *list, obstacle_t *obstacle)
+obstacle_list_t *add_obstacle_to_obstacle_list(obstacle_list_t *list,
+    obstacle_t *obstacle)
 {
     obstacle_list_t *new_node;
 
