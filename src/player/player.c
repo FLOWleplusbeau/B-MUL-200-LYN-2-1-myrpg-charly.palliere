@@ -31,11 +31,13 @@ player_t *player_create(sfVector2f pos)
     player->sprite = sfSprite_create();
     player->texture = sfTexture_createFromFile("assets/player.png", NULL);
     sfSprite_setTexture(player->sprite, player->texture, sfFalse);
-    player->texture_rect = (sfIntRect){0, 0, PLAYER_TEXTURE_WIDTH, PLAYER_TEXTURE_HEIGHT};
+    player->texture_rect = (sfIntRect){0, 0,
+        PLAYER_TEXTURE_WIDTH, PLAYER_TEXTURE_HEIGHT};
     sfSprite_setTextureRect(player->sprite, player->texture_rect);
     sfSprite_setScale(player->sprite, (sfVector2f){4, 4});
     player->texture_clock = sfClock_create();
-    player->hitbox = (sfIntRect){pos.x, pos.y, PLAYER_TEXTURE_WIDTH * 4, PLAYER_TEXTURE_HEIGHT * 4};
+    player->hitbox = (sfIntRect){pos.x, pos.y,
+        PLAYER_TEXTURE_WIDTH * 4, PLAYER_TEXTURE_HEIGHT * 4};
     player->last_pos = pos;
     player->gun = gun_create(10, 5);
     return player;
@@ -55,7 +57,7 @@ void player_set_pos(player_t *player, sfVector2f pos)
     player->hitbox.left = player->pos.x;
 }
 
-static void player_update_texture_rect_direction(player_t *player)
+static int player_update_texture_rect_direction_x(player_t *player)
 {
     if (player->direction.x > 0){
         if (player->direction.y > 0)
@@ -64,7 +66,7 @@ static void player_update_texture_rect_direction(player_t *player)
             player->texture_rect.top = PLAYER_TEXTURE_HEIGHT * 2;
         if (player->direction.y < 0)
             player->texture_rect.top = PLAYER_TEXTURE_HEIGHT * 3;
-        return;
+        return 1;
     }
     if (player->direction.x < 0){
         if (player->direction.y < 0)
@@ -73,8 +75,15 @@ static void player_update_texture_rect_direction(player_t *player)
             player->texture_rect.top = PLAYER_TEXTURE_HEIGHT * 6;
         if (player->direction.y > 0)
             player->texture_rect.top = PLAYER_TEXTURE_HEIGHT * 7;
-        return;
+        return 1;
     }
+    return 0;
+}
+
+static void player_update_texture_rect_direction(player_t *player)
+{
+    if (player_update_texture_rect_direction_x(player))
+        return;
     if (player->direction.y > 0)
         player->texture_rect.top = PLAYER_TEXTURE_HEIGHT * 0;
     if (player->direction.y < 0)
@@ -100,12 +109,15 @@ void player_update(player_t *player, sfRenderWindow *window, sfView *view)
     sfVector2f mouse_pos = (sfVector2f){
         sfMouse_getPositionRenderWindow(window).x,
         sfMouse_getPositionRenderWindow(window).y
-        };
+    };
+
     if (sfClock_getElapsedTime(player->texture_clock).microseconds > 100000){
         player_update_texture_rect(player);
         sfClock_restart(player->texture_clock);
     }
-    player_set_pos(player, (sfVector2f){player->pos.x + player->speed * player->direction.x, player->pos.y + player->speed * player->direction.y});
+    player_set_pos(player, (sfVector2f){
+            player->pos.x + player->speed * player->direction.x,
+            player->pos.y + player->speed * player->direction.y});
     sfSprite_setPosition(player->sprite, player->pos);
     gun_update(player->gun, player->pos, mouse_pos, view);
 }

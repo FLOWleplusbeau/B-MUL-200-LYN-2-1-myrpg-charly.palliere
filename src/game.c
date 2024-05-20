@@ -27,7 +27,8 @@ game_t *game_create(sfRenderWindow *window)
     game->cam = camera_create(window, 1);
     game->bullet_list = NULL;
     game->obstacle_list = NULL;
-    game->obstacle_list = add_obstacle_to_obstacle_list(game->obstacle_list, obstacle_create((sfVector2f){230, 230}));
+    game->obstacle_list = add_obstacle_to_obstacle_list(game->obstacle_list,
+        obstacle_create((sfVector2f){230, 230}));
     return game;
 }
 

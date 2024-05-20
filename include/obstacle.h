@@ -27,7 +27,8 @@ typedef struct obstacle_list_s {
     struct obstacle_list_s *next;
 }obstacle_list_t;
 
-obstacle_list_t *add_obstacle_to_obstacle_list(obstacle_list_t *list, obstacle_t *obstacle);
+obstacle_list_t *add_obstacle_to_obstacle_list(obstacle_list_t *list,
+    obstacle_t *obstacle);
 void obstacle_list_display(obstacle_list_t *list, sfRenderWindow *window);
 void obstacle_list_destroy(obstacle_list_t *list);
 void obstacle_list_remove(obstacle_list_t *list, obstacle_t *obstacle);
