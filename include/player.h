@@ -32,7 +32,9 @@ void gun_update(gun_t *gun, sfVector2f playe_pos,
 void gun_destroy(gun_t *gun);
 
 typedef struct player_s {
-    sfRectangleShape *sprite;
+    sfSprite *sprite;
+    sfTexture *texture;
+    sfIntRect texture_rect;
     sfIntRect hitbox;
     sfVector2f pos;
     sfVector2f last_pos;
