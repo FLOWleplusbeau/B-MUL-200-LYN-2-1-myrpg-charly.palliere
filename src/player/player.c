@@ -26,6 +26,8 @@ player_t *player_create(sfVector2f pos)
     player->alive = 1;
     player->sprite = sfRectangleShape_create();
     sfRectangleShape_setSize(player->sprite, (sfVector2f){30, 60});
+    player->hitbox = (sfIntRect){pos.x, pos.y, 30, 60};
+    player->last_pos = pos;
     sfRectangleShape_setFillColor(player->sprite, sfWhite);
     player->gun = gun_create(10, 5);
     return player;
@@ -36,6 +38,14 @@ void player_display(player_t *player, sfRenderWindow *window)
     sfRenderWindow_drawRectangleShape(window, player->sprite, NULL);
 }
 
+void player_set_pos(player_t *player, sfVector2f pos)
+{
+    player->last_pos = player->pos;
+    player->pos = pos;
+    sfRectangleShape_setPosition(player->sprite, player->pos);
+    player->hitbox = (sfIntRect){pos.x, pos.y, 30, 60};
+}
+
 void player_update(player_t *player, sfRenderWindow *window, sfView *view)
 {
     sfVector2f mouse_pos = (sfVector2f){
@@ -43,8 +53,7 @@ void player_update(player_t *player, sfRenderWindow *window, sfView *view)
         sfMouse_getPositionRenderWindow(window).y
         };
 
-    player->pos.x += player->direction.x * player->speed;
-    player->pos.y += player->direction.y * player->speed;
+    player_set_pos(player, (sfVector2f){player->pos.x + player->speed * player->direction.x, player->pos.y + player->speed * player->direction.y});
     sfRectangleShape_setPosition(player->sprite, player->pos);
     gun_update(player->gun, player->pos, mouse_pos, view);
 }

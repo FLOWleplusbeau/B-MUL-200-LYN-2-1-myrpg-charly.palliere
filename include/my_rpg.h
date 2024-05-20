@@ -16,8 +16,6 @@
 
 typedef struct game_s {
     player_t *player;
-    sfTexture *bg_texture;
-    sfSprite *bg_sprite;
     cam_t *cam;
     bullet_list_t *bullet_list;
     obstacle_list_t *obstacle_list;
