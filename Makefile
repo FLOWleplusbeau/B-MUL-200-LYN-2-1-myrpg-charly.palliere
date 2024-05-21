@@ -16,6 +16,7 @@ SRC	=	src/main.c	\
 		src/bullet_list.c	\
 		src/gun.c	\
 		src/menu.c	\
+		src/event/buttons.c \
 
 NAME = my_rpg
 

@@ -49,6 +49,7 @@ static int do_menu(void)
 
     main_menu = sfRenderWindow_create(mode, "Space Breakout", sfClose | sfResize, 0);
     sfRenderWindow_setFramerateLimit(main_menu, 60);
+    init_button(menu);
     while (sfRenderWindow_isOpen(main_menu)) {
         menu_loop(menu, main_menu, event);
     }
