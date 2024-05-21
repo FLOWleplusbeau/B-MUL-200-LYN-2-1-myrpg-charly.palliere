@@ -28,14 +28,17 @@ menu_t *menu_create(void)
 
     menu->bg_txt = sfTexture_createFromFile("assets/menu/bg.png", 0);
     menu->start->txt = sfTexture_createFromFile("assets/menu/start750.png", 0);
+    menu->opts->txt = sfTexture_createFromFile("assets/menu/option750.png", 0);
     menu->bg_sprt = sfSprite_create();
     menu->start->sprt = sfSprite_create();
+    menu->opts->sprt = sfSprite_create();
     sfSprite_setTexture(menu->bg_sprt, menu->bg_txt, sfFalse);
     sfSprite_setTexture(menu->start->sprt, menu->start->txt, sfTrue);
-
+    sfSprite_setTexture(menu->opts->sprt, menu->opts->txt, sfTrue);
     menu->start->state = NONE;
     menu->opts->state = NONE;
     menu->start->rect = sfRectangleShape_create();
+    menu->opts->rect = sfRectangleShape_create();
     return menu;
 }
 
@@ -47,6 +50,12 @@ void init_button(menu_t *menu)
     menu->start->anim.top = 0;
     menu->start->anim.width = 250;
     menu->start->anim.height = 150;
+    menu->opts->pos.x = 1920 / 2;
+    menu->opts->pos.y = 1080 / 2 + 150;
+    menu->opts->anim.left = 0;
+    menu->opts->anim.top = 0;
+    menu->opts->anim.width = 250;
+    menu->opts->anim.height = 150;
 }
 
 static void menu_do_event(sfRenderWindow* main_menu, sfEvent event, menu_t *menu)
@@ -55,6 +64,7 @@ static void menu_do_event(sfRenderWindow* main_menu, sfEvent event, menu_t *menu
         if (event.type == sfEvtClosed)
             sfRenderWindow_close(main_menu);
         button_event(menu->start, &event);
+        button_event(menu->opts, &event);
     }
 }
 
@@ -63,6 +73,9 @@ static void draw_sprite(menu_t *menu, sfRenderWindow *main_menu)
     sfSprite_setPosition(menu->start->sprt, menu->start->pos);
     sfSprite_setTextureRect(menu->start->sprt, menu->start->anim);
     sfRenderWindow_drawSprite(main_menu, menu->start->sprt, NULL);
+    sfSprite_setPosition(menu->opts->sprt, menu->opts->pos);
+    sfSprite_setTextureRect(menu->opts->sprt, menu->opts->anim);
+    sfRenderWindow_drawSprite(main_menu, menu->opts->sprt, NULL);
 }
 
 static void menu_display(menu_t *menu, sfRenderWindow *main_menu)
