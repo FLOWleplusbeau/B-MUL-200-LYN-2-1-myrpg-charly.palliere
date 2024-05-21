@@ -21,9 +21,17 @@ typedef struct game_s {
     bullet_list_t *bullet_list;
 }game_t;
 
+typedef struct menu_s {
+    sfTexture *bg_txt;
+    sfSprite *bg_sprt;
+}menu_t;
+
 game_t *game_create(sfRenderWindow *window);
+menu_t *menu_create(void);
 void game_loop(game_t *game, sfRenderWindow *window, sfEvent event);
+void menu_loop(menu_t *menu, sfRenderWindow *main_menu, sfEvent event);
 void game_destroy(game_t *game);
+void menu_destroy(menu_t *menu);
 
 void player_handle_shoot(player_t *player, game_t *game);
 

@@ -6,6 +6,7 @@
 */
 #include <SFML/Audio.h>
 #include <SFML/Graphics.h>
+#include <SFML/Graphics/RenderWindow.h>
 #include <SFML/Window/Window.h>
 #include "../include/my.h"
 #include "../include/my_rpg.h"
@@ -27,17 +28,32 @@ static int do_game(void)
     sfVideoMode mode = {1920, 1080, 32};
     sfRenderWindow *window;
     sfEvent event;
-    game_t *game;
+    game_t *game = game_create(window);
 
-    window = sfRenderWindow_create(mode, "Space Breakout",
-        sfClose | sfFullscreen, 0);
+    window = sfRenderWindow_create(mode, "Space Breakout", sfClose | sfFullscreen, 0);
     sfRenderWindow_setFramerateLimit(window, 60);
-    game = game_create(window);
     while (sfRenderWindow_isOpen(window)){
         game_loop(game, window, event);
     }
     game_destroy(game);
     sfRenderWindow_destroy(window);
+    return 0;
+}
+
+static int do_menu(void)
+{
+    sfVideoMode mode = {1920, 1080, 32};
+    sfRenderWindow *main_menu;
+    sfEvent event;
+    menu_t *menu = menu_create();
+
+    main_menu = sfRenderWindow_create(mode, "Space Breakout", sfClose | sfResize, 0);
+    sfRenderWindow_setFramerateLimit(main_menu, 60);
+    while (sfRenderWindow_isOpen(main_menu)) {
+        menu_loop(menu, main_menu, event);
+    }
+    menu_destroy(menu);
+    sfRenderWindow_destroy(main_menu);
     return 0;
 }
 
@@ -48,7 +64,7 @@ int main(int ac, char **av)
     if (ac == 2 && my_strcmp(av[1], "-h") == 0){
         put_description();
     } else {
-        return_code = do_game();
+        return_code = do_menu();
     }
     return return_code;
 }
