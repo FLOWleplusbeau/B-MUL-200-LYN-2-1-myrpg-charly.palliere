@@ -19,12 +19,24 @@
 #include <stdlib.h>
 
 
+inventory_t *create_inv(void)
+{
+    inventory_t *inventory;
+
+    inventory = malloc(sizeof(inventory_t));
+    inventory->is_open = 0;
+    inventory->inventory_texture = sfTexture_createFromFile("/home/charly/Documents/B-MUL-200-LYN-2-1-myrpg-charly.palliere/assets/inventory.png", NULL);
+    inventory->inventory_sprite = sfSprite_create();
+    return inventory;
+}
+
 game_t *game_create(sfRenderWindow *window)
 {
     game_t *game = malloc(sizeof(game_t));
 
     game->player = player_create((sfVector2f){100, 100});
     game->cam = camera_create(window, 1);
+    game->inventory = create_inv();
     game->bullet_list = NULL;
     game->obstacle_list = NULL;
     game->obstacle_list = add_obstacle_to_obstacle_list(game->obstacle_list,
@@ -39,6 +51,7 @@ static void game_display(game_t *game, sfRenderWindow *window)
     player_display(game->player, window);
     obstacle_list_display(game->obstacle_list, window);
     display_bullet_list(game->bullet_list, window);
+    render_inventory(game, game->inventory, window);
     sfRenderWindow_display(window);
 }
 
@@ -52,7 +65,7 @@ static void game_do_event(sfRenderWindow* window, sfEvent event, game_t *game)
         sfRenderWindow_close(window);
     if (sfMouse_isButtonPressed(sfMouseLeft))
         player_handle_shoot(game->player, game);
-    player_handle_input(game->player, game);
+    player_handle_input(game->player, game, window);
 }
 
 static void game_update(game_t *game, sfRenderWindow *window)

@@ -1,0 +1,30 @@
+/*
+** EPITECH PROJECT, 2024
+** B-MUL-200-LYN-2-1-myrpg-charly.palliere
+** File description:
+** inventory.h
+*/
+
+#ifndef INVENTORY_H_
+    #define INVENTORY_H_
+    #include <SFML/Graphics/Color.h>
+    #include <SFML/Graphics/RenderWindow.h>
+    #include <SFML/Graphics/Sprite.h>
+    #include <SFML/Graphics/Texture.h>
+    #include <SFML/Graphics/Types.h>
+    #include <SFML/Graphics/View.h>
+    #include <SFML/System/Vector2.h>
+    #include <SFML/Window/Keyboard.h>
+    #include <SFML/Window/Mouse.h>
+
+typedef struct game_s game_t;
+
+typedef struct inventory_s {
+    int is_open;
+    sfSprite *inventory_sprite;
+    sfTexture *inventory_texture;
+} inventory_t;
+
+void render_inventory(game_t *game, inventory_t *inventory, sfRenderWindow *window);
+
+#endif /* !INVENTORY_H_ */
