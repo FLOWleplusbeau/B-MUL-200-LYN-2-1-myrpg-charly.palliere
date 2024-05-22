@@ -15,6 +15,8 @@
 
     #define PLAYER_TEXTURE_WIDTH 32
     #define PLAYER_TEXTURE_HEIGHT 32
+    #define PLAYER_TOTAL_WIDTH 128
+    #define PLAYER_TOTAL_HEIGHT 128
 
 typedef struct game_s game_t;
 

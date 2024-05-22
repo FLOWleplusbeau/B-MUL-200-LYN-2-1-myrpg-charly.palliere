@@ -55,10 +55,10 @@ static void gun_update_reload(gun_t *gun)
     }
 }
 
-void gun_update(gun_t *gun, sfVector2f playe_pos,
+void gun_update(gun_t *gun, sfVector2f player_pos,
     sfVector2f mouse_pos, sfView *view)
 {
-    gun_update_direction(gun, playe_pos, mouse_pos, view);
+    gun_update_direction(gun, player_pos, mouse_pos, view);
     gun_update_reload(gun);
 }
 
