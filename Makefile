@@ -9,11 +9,13 @@ SRC	=	src/main.c	\
 		src/game.c	\
 		src/player/player.c	\
 		src/player/input.c	\
+		src/player/shoot.c	\
 		src/utils.c	\
 		src/camera.c	\
 		src/bullets.c	\
 		src/bullet_list.c	\
-		src/gun.c	\
+		src/gun/gun.c	\
+		src/gun/blueprint.c	\
 		src/obstacle/obstacle.c	\
 		src/obstacle/obstacle_list.c	\
 		src/obstacle/collision.c	\

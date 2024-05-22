@@ -19,24 +19,7 @@
     #define PLAYER_TOTAL_HEIGHT 128
 
 typedef struct game_s game_t;
-
-typedef struct gun_s {
-    sfVector2f pos;
-    sfVector2f direction;
-    int damage;
-    int max_ammo;
-    int ammo;
-    int fire_rate;
-    int reload_time;
-    int reloading;
-    sfClock *clock;
-} gun_t;
-
-gun_t *gun_create(int ammo, int damage);
-void gun_update(gun_t *gun, sfVector2f playe_pos,
-    sfVector2f mouse_pos, sfView *view);
-void gun_destroy(gun_t *gun);
-void gun_shoot(gun_t *gun, game_t *game);
+typedef struct gun_s gun_t;
 
 typedef struct player_s {
     sfSprite *sprite;

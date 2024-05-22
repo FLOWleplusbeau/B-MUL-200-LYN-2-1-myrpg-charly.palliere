@@ -5,24 +5,25 @@
 ** gun
 */
 
-#include "../include/my_rpg.h"
+#include "../../include/my_rpg.h"
 #include <SFML/Graphics/Types.h>
 #include <SFML/Graphics/View.h>
 #include <SFML/System/Clock.h>
 #include <SFML/System/Types.h>
 #include <SFML/System/Vector2.h>
 #include <stdlib.h>
-#include "../include/utils.h"
+#include "../../include/utils.h"
 
-gun_t *gun_create(int ammo, int damage)
+gun_t *gun_create(gun_blueprint_t *blueprint)
 {
     gun_t *gun = malloc(sizeof(gun_t));
 
-    gun->ammo = ammo;
-    gun->max_ammo = ammo;
-    gun->damage = damage;
-    gun->fire_rate = 100000;
-    gun->reload_time = 500000;
+    gun->ammo = blueprint->max_ammo;
+    gun->max_ammo = blueprint->max_ammo;
+    gun->damage = blueprint->damage;
+    gun->fire_rate = blueprint->fire_rate;
+    gun->reload_time = blueprint->reload_time;
+    gun->bullet_speed = blueprint->bullet_speed;
     gun->reloading = 0;
     gun->clock = sfClock_create();
     return gun;

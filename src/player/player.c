@@ -48,7 +48,7 @@ player_t *player_create(sfVector2f pos)
     player->alive = 1;
     player->texture_clock = sfClock_create();
     player->last_pos = pos;
-    player->gun = gun_create(10, 5);
+    player->gun = gun_create(get_gun_blueprint("pistol"));
     player_create_sprite(player, pos);
     return player;
 }
@@ -129,7 +129,8 @@ void player_update(player_t *player, sfRenderWindow *window, sfView *view)
             player->pos.x + player->speed * player->direction.x,
             player->pos.y + player->speed * player->direction.y});
     sfSprite_setPosition(player->sprite, player->pos);
-    gun_update(player->gun, player->pos, mouse_pos, view);
+    if (player->gun != NULL)
+        gun_update(player->gun, player->pos, mouse_pos, view);
 }
 
 void player_destroy(player_t *player)
@@ -138,11 +139,4 @@ void player_destroy(player_t *player)
     sfTexture_destroy(player->texture);
     sfClock_destroy(player->texture_clock);
     free(player);
-}
-
-void player_handle_shoot(player_t *player, game_t *game)
-{
-    if (player->gun == NULL)
-        return;
-    gun_shoot(player->gun, game);
 }
