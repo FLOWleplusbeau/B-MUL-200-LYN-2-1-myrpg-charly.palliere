@@ -16,6 +16,7 @@
     #include <SFML/System/Vector2.h>
     #include <SFML/Window/Keyboard.h>
     #include <SFML/Window/Mouse.h>
+    #include <SFML/System/Clock.h>
 
 typedef struct game_s game_t;
 
@@ -23,6 +24,11 @@ typedef struct inventory_s {
     int is_open;
     sfSprite *inventory_sprite;
     sfTexture *inventory_texture;
+    sfClock *inv_pressed_clock;
+    char *slot_one;
+    char *slot_two;
+    char *slot_tree;
+    char *slot_four;
 } inventory_t;
 
 void render_inventory(game_t *game, inventory_t *inventory, sfRenderWindow *window);

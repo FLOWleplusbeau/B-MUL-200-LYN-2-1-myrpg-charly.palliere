@@ -12,6 +12,7 @@
 #include <SFML/Graphics/Texture.h>
 #include <SFML/Graphics/Types.h>
 #include <SFML/Graphics/View.h>
+#include <SFML/System/Clock.h>
 #include <SFML/System/Vector2.h>
 #include <SFML/Window/Keyboard.h>
 #include <SFML/Window/Mouse.h>
@@ -27,6 +28,7 @@ inventory_t *create_inv(void)
     inventory->is_open = 0;
     inventory->inventory_texture = sfTexture_createFromFile("/home/charly/Documents/B-MUL-200-LYN-2-1-myrpg-charly.palliere/assets/inventory.png", NULL);
     inventory->inventory_sprite = sfSprite_create();
+    inventory->inv_pressed_clock = sfClock_create();
     return inventory;
 }
 

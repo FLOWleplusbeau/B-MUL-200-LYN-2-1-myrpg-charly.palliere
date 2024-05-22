@@ -7,6 +7,7 @@
 #include "../../include/my_rpg.h"
 #include "../../include/player.h"
 #include "../../include/utils.h"
+#include <SFML/System/Clock.h>
 #include <SFML/System/Vector2.h>
 #include <SFML/Window/Keyboard.h>
 #include <stdio.h>
@@ -50,16 +51,20 @@ static void player_handle_reload(player_t *player)
 void handle_inventory(inventory_t *inventory)
 {
     if (sfKeyboard_isKeyPressed(sfKeyE)) {
-        if (inventory->is_open == 1)
+        if (inventory->is_open == 1 && (sfClock_getElapsedTime(inventory->inv_pressed_clock).microseconds > 100000)) {
+            sfClock_restart(inventory->inv_pressed_clock);
             inventory->is_open = 0;
-        else
+        } if ((inventory->is_open == 0) && (sfClock_getElapsedTime(inventory->inv_pressed_clock).microseconds > 100000)) {
+            sfClock_restart(inventory->inv_pressed_clock);
             inventory->is_open = 1;
+        }
     }
 }
 
 void player_handle_input(player_t *player, game_t *game, sfRenderWindow *window)
 {
-    player_handle_movement(player);
+    if (!(game->inventory->is_open == 1))
+        player_handle_movement(player);
     player_handle_reload(player);
     handle_inventory(game->inventory);
     if (sfKeyboard_isKeyPressed(sfKeySpace))
