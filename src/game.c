@@ -25,7 +25,7 @@ game_t *game_create(sfRenderWindow *window)
     game_t *game = malloc(sizeof(game_t));
 
     game->map = gen_map();
-    game->player = player_create((sfVector2f){100, 100});
+    game->player = player_create((sfVector2f){4100, 6500});
     game->cam = camera_create(window, 1);
     game->bullet_list = NULL;
     game->obstacle_list = NULL;
