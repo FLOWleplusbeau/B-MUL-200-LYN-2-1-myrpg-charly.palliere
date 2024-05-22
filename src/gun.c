@@ -5,7 +5,7 @@
 ** gun
 */
 
-#include "../include/player.h"
+#include "../include/my_rpg.h"
 #include <SFML/Graphics/Types.h>
 #include <SFML/Graphics/View.h>
 #include <SFML/System/Clock.h>
@@ -60,10 +60,27 @@ void gun_update(gun_t *gun, sfVector2f player_pos,
 {
     gun_update_direction(gun, player_pos, mouse_pos, view);
     gun_update_reload(gun);
+    gun->pos = (sfVector2f){
+        player_pos.x + (PLAYER_TOTAL_WIDTH / 2) + gun->direction.x * 20,
+        player_pos.y + (PLAYER_TOTAL_HEIGHT / 2) + gun->direction.y * 20};
 }
 
 void gun_destroy(gun_t *gun)
 {
     sfClock_destroy(gun->clock);
     free(gun);
+}
+
+void gun_shoot(gun_t *gun, game_t *game)
+{
+    bullet_t *bullet;
+    int time = sfClock_getElapsedTime(gun->clock).microseconds;
+
+    if (time < gun->fire_rate || gun->ammo <= 0)
+        return;
+    sfClock_restart(gun->clock);
+    bullet = bullet_create(gun->pos, gun->direction,
+        5, gun->damage);
+    game->bullet_list = add_bullet_to_bullet_list(game->bullet_list, bullet);
+    gun->ammo--;
 }

@@ -139,3 +139,10 @@ void player_destroy(player_t *player)
     sfClock_destroy(player->texture_clock);
     free(player);
 }
+
+void player_handle_shoot(player_t *player, game_t *game)
+{
+    if (player->gun == NULL)
+        return;
+    gun_shoot(player->gun, game);
+}
