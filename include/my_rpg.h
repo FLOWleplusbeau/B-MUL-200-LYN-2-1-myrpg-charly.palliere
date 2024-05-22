@@ -4,16 +4,29 @@
 ** File description:
 ** my_hunter
 */
-#include "camera.h"
-#include "mylist.h"
-#include "player.h"
-#include "bullet.h"
-#include <SFML/Graphics/Types.h>
 
 #ifndef MY_HUNTER_H_
     #define MY_HUNTER_H_
 
+    #include <unistd.h>
+    #include <stdlib.h>
+    #include <stdio.h>
+    #include <fcntl.h>
+    #include <sys/stat.h>
+    #include <SFML/Graphics/Types.h>
+    #include <SFML/Audio.h>
+    #include <SFML/Graphics.h>
+    #include <SFML/Window/Window.h>
+
+    #include "my.h"
+    #include "map.h"
+    #include "camera.h"
+    #include "mylist.h"
+    #include "player.h"
+    #include "bullet.h"
+
 typedef struct game_s {
+    map_t *map;
     player_t *player;
     sfTexture *bg_texture;
     sfSprite *bg_sprite;

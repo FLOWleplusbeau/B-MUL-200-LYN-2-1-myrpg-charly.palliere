@@ -6,6 +6,7 @@
 */
 
 #include "../include/my_rpg.h"
+#include "../include/map.h"
 #include <SFML/Graphics/Color.h>
 #include <SFML/Graphics/RenderWindow.h>
 #include <SFML/Graphics/Sprite.h>
@@ -21,6 +22,7 @@ game_t *game_create(sfRenderWindow *window)
 {
     game_t *game = malloc(sizeof(game_t));
 
+    game->map = gen_map();
     game->player = player_create((sfVector2f){100, 100});
     game->bg_texture = sfTexture_createFromFile("assets/bg.png", 0);
     game->bg_sprite = sfSprite_create();
@@ -34,6 +36,9 @@ static void game_display(game_t *game, sfRenderWindow *window)
 {
     sfRenderWindow_clear(window, sfBlack);
     sfRenderWindow_setView(window, game->cam->view);
+    for (int i = 0; i < MAP_SIZE; i++)
+        for (int j = 0; j < MAP_SIZE; j++)
+            sfRenderWindow_drawSprite(window, game->map->calc[i][j], NULL);
     sfRenderWindow_drawSprite(window, game->bg_sprite, NULL);
     player_display(game->player, window);
     display_bullet_list(game->bullet_list, window);
@@ -72,6 +77,10 @@ void game_loop(game_t *game, sfRenderWindow *window, sfEvent event)
 void game_destroy(game_t *game)
 {
     player_destroy(game->player);
+    for (int i = 0; i < MAP_SIZE; i++)
+        for (int j = 0; j < MAP_SIZE; j++)
+            sfSprite_destroy(game->map->calc[i][j]);
+    sfTexture_destroy(game->map->tileset);
     sfTexture_destroy(game->bg_texture);
     sfSprite_destroy(game->bg_sprite);
     destroy_bullet_list(game->bullet_list);
