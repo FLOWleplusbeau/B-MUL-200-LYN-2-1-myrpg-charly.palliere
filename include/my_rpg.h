@@ -10,6 +10,7 @@
 #include "bullet.h"
 #include "obstacle.h"
 #include "inventory.h"
+#include "gun.h"
 #include <SFML/Graphics/Types.h>
 
 #ifndef MY_HUNTER_H_

@@ -16,11 +16,13 @@ void render_inventory(game_t *game, inventory_t *inventory, sfRenderWindow *wind
 {
     sfVector2f scale_inv = {2, 2};
     sfVector2f pos_inv = {game->player->pos.x - 575, game->player->pos.y - 300};
+    sfIntRect rect_inv = {0, 0, 626, 352};
 
     if (inventory->is_open == 1) {
         sfSprite_setTexture(inventory->inventory_sprite, inventory->inventory_texture, sfTrue);
         sfSprite_setScale(inventory->inventory_sprite, scale_inv);
         sfSprite_setPosition(inventory->inventory_sprite, pos_inv);
+        sfSprite_setTextureRect(inventory->inventory_sprite, rect_inv);
         sfRenderWindow_drawSprite(window, inventory->inventory_sprite, NULL);
     }
 }
@@ -65,8 +67,10 @@ void player_handle_input(player_t *player, game_t *game, sfRenderWindow *window)
 {
     if (!(game->inventory->is_open == 1))
         player_handle_movement(player);
-    player_handle_reload(player);
+    if (!(game->inventory->is_open == 1))
+        player_handle_reload(player);
     handle_inventory(game->inventory);
-    if (sfKeyboard_isKeyPressed(sfKeySpace))
-        player_handle_shoot(player, game);
+    if (sfKeyboard_isKeyPressed(sfKeySpace) || sfMouse_isButtonPressed(sfMouseLeft))
+        if (!(game->inventory->is_open == 1))
+            player_handle_shoot(player, game);
 }
