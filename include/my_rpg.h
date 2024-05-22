@@ -29,6 +29,7 @@ typedef struct menu_s {
     sfSprite *bg_sprt;
     button_t *start;
     button_t *opts;
+    button_t *back;
 }menu_t;
 
 typedef struct settings_s {
