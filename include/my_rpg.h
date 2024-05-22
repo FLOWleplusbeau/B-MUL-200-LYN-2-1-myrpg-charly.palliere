@@ -4,6 +4,12 @@
 ** File description:
 ** my_hunter
 */
+#include "camera.h"
+#include "mylist.h"
+#include "player.h"
+#include "bullet.h"
+#include "obstacle.h"
+#include <SFML/Graphics/Types.h>
 
 #ifndef MY_HUNTER_H_
     #define MY_HUNTER_H_
@@ -28,10 +34,9 @@
 typedef struct game_s {
     map_t *map;
     player_t *player;
-    sfTexture *bg_texture;
-    sfSprite *bg_sprite;
     cam_t *cam;
     bullet_list_t *bullet_list;
+    obstacle_list_t *obstacle_list;
 }game_t;
 
 game_t *game_create(sfRenderWindow *window);

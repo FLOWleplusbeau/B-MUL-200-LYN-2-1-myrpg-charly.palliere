@@ -8,14 +8,36 @@
 #include "../../include/my_rpg.h"
 #include "../../include/player.h"
 #include "../../include/utils.h"
+#include <SFML/Config.h>
 #include <SFML/Graphics/Color.h>
 #include <SFML/Graphics/RectangleShape.h>
 #include <SFML/Graphics/RenderWindow.h>
+#include <SFML/Graphics/Sprite.h>
+#include <SFML/Graphics/Texture.h>
 #include <SFML/Graphics/Types.h>
+#include <SFML/System/Clock.h>
 #include <SFML/System/Vector2.h>
 #include <SFML/Window/Keyboard.h>
 #include <stdio.h>
 #include <stdlib.h>
+
+static void player_create_sprite(player_t *player, sfVector2f pos)
+{
+    int h_ratio = PLAYER_TOTAL_HEIGHT / PLAYER_TEXTURE_HEIGHT;
+    int w_ratio = PLAYER_TOTAL_WIDTH / PLAYER_TEXTURE_WIDTH;
+
+    player->sprite = sfSprite_create();
+    player->texture = sfTexture_createFromFile("assets/player.png", NULL);
+    sfSprite_setTexture(player->sprite, player->texture, sfFalse);
+    player->texture_rect = (sfIntRect){0, 0,
+        PLAYER_TEXTURE_WIDTH, PLAYER_TEXTURE_HEIGHT};
+    sfSprite_setTextureRect(player->sprite, player->texture_rect);
+    sfSprite_setScale(player->sprite, (sfVector2f){w_ratio, h_ratio});
+    player->hitbox = (sfIntRect){
+        pos.x + (PLAYER_TOTAL_WIDTH / 4),
+        pos.y + (PLAYER_TOTAL_HEIGHT / 4),
+        PLAYER_TOTAL_WIDTH / 2, PLAYER_TOTAL_HEIGHT / 2};
+}
 
 player_t *player_create(sfVector2f pos)
 {
@@ -24,16 +46,72 @@ player_t *player_create(sfVector2f pos)
     player->pos = pos;
     player->speed = 3;
     player->alive = 1;
-    player->sprite = sfRectangleShape_create();
-    sfRectangleShape_setSize(player->sprite, (sfVector2f){30, 60});
-    sfRectangleShape_setFillColor(player->sprite, sfWhite);
+    player->texture_clock = sfClock_create();
+    player->last_pos = pos;
     player->gun = gun_create(10, 5);
+    player_create_sprite(player, pos);
     return player;
 }
 
 void player_display(player_t *player, sfRenderWindow *window)
 {
-    sfRenderWindow_drawRectangleShape(window, player->sprite, NULL);
+    sfRenderWindow_drawSprite(window, player->sprite, NULL);
+}
+
+void player_set_pos(player_t *player, sfVector2f pos)
+{
+    player->last_pos = player->pos;
+    player->pos = pos;
+    sfSprite_setPosition(player->sprite, player->pos);
+    player->hitbox.top = player->pos.y + (PLAYER_TOTAL_WIDTH / 4);
+    player->hitbox.left = player->pos.x + (PLAYER_TOTAL_HEIGHT / 4);
+}
+
+static int player_update_texture_rect_direction_x(player_t *player)
+{
+    if (player->direction.x > 0){
+        if (player->direction.y > 0)
+            player->texture_rect.top = PLAYER_TEXTURE_HEIGHT * 1;
+        if (player->direction.y == 0)
+            player->texture_rect.top = PLAYER_TEXTURE_HEIGHT * 2;
+        if (player->direction.y < 0)
+            player->texture_rect.top = PLAYER_TEXTURE_HEIGHT * 3;
+        return 1;
+    }
+    if (player->direction.x < 0){
+        if (player->direction.y < 0)
+            player->texture_rect.top = PLAYER_TEXTURE_HEIGHT * 5;
+        if (player->direction.y == 0)
+            player->texture_rect.top = PLAYER_TEXTURE_HEIGHT * 6;
+        if (player->direction.y > 0)
+            player->texture_rect.top = PLAYER_TEXTURE_HEIGHT * 7;
+        return 1;
+    }
+    return 0;
+}
+
+static void player_update_texture_rect_direction(player_t *player)
+{
+    if (player_update_texture_rect_direction_x(player))
+        return;
+    if (player->direction.y > 0)
+        player->texture_rect.top = PLAYER_TEXTURE_HEIGHT * 0;
+    if (player->direction.y < 0)
+        player->texture_rect.top = PLAYER_TEXTURE_HEIGHT * 4;
+    if (player->direction.y == 0 && player->direction.x == 0)
+        player->texture_rect.top = 0;
+}
+
+static void player_update_texture_rect(player_t *player)
+{
+    player_update_texture_rect_direction(player);
+    if (player->texture_rect.left >= PLAYER_TEXTURE_WIDTH * 4)
+        player->texture_rect.left = 0;
+    else
+        player->texture_rect.left += PLAYER_TEXTURE_WIDTH;
+    if (player->direction.x == 0 && player->direction.y == 0)
+        player->texture_rect.left = 0;
+    sfSprite_setTextureRect(player->sprite, player->texture_rect);
 }
 
 void player_update(player_t *player, sfRenderWindow *window, sfView *view)
@@ -41,16 +119,23 @@ void player_update(player_t *player, sfRenderWindow *window, sfView *view)
     sfVector2f mouse_pos = (sfVector2f){
         sfMouse_getPositionRenderWindow(window).x,
         sfMouse_getPositionRenderWindow(window).y
-        };
+    };
 
-    player->pos.x += player->direction.x * player->speed;
-    player->pos.y += player->direction.y * player->speed;
-    sfRectangleShape_setPosition(player->sprite, player->pos);
+    if (sfClock_getElapsedTime(player->texture_clock).microseconds > 100000){
+        player_update_texture_rect(player);
+        sfClock_restart(player->texture_clock);
+    }
+    player_set_pos(player, (sfVector2f){
+            player->pos.x + player->speed * player->direction.x,
+            player->pos.y + player->speed * player->direction.y});
+    sfSprite_setPosition(player->sprite, player->pos);
     gun_update(player->gun, player->pos, mouse_pos, view);
 }
 
 void player_destroy(player_t *player)
 {
-    sfRectangleShape_destroy(player->sprite);
+    sfSprite_destroy(player->sprite);
+    sfTexture_destroy(player->texture);
+    sfClock_destroy(player->texture_clock);
     free(player);
 }

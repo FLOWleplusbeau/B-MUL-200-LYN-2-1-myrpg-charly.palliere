@@ -13,6 +13,11 @@
 #ifndef PLAYER_H_
     #define PLAYER_H_
 
+    #define PLAYER_TEXTURE_WIDTH 32
+    #define PLAYER_TEXTURE_HEIGHT 32
+    #define PLAYER_TOTAL_WIDTH 128
+    #define PLAYER_TOTAL_HEIGHT 128
+
 typedef struct game_s game_t;
 
 typedef struct gun_s {
@@ -32,9 +37,13 @@ void gun_update(gun_t *gun, sfVector2f playe_pos,
 void gun_destroy(gun_t *gun);
 
 typedef struct player_s {
-    sfRectangleShape *sprite;
+    sfSprite *sprite;
+    sfTexture *texture;
+    sfIntRect texture_rect;
     sfIntRect hitbox;
+    sfClock *texture_clock;
     sfVector2f pos;
+    sfVector2f last_pos;
     sfVector2f direction;
     gun_t *gun;
     int speed;
@@ -46,5 +55,6 @@ void player_display(player_t *player, sfRenderWindow *window);
 void player_destroy(player_t *player);
 void player_update(player_t *player, sfRenderWindow *window, sfView *view);
 void player_handle_input(player_t *player, game_t *game);
+void player_set_pos(player_t *player, sfVector2f pos);
 
 #endif /* !PLAYER_H_ */

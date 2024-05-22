@@ -17,6 +17,9 @@ SRC	=	src/main.c	\
 		src/gun.c	\
 		src/map/tiling.c	\
 		src/map/maping.c	\
+		src/obstacle/obstacle.c	\
+		src/obstacle/obstacle_list.c	\
+		src/obstacle/collision.c	\
 
 NAME = my_rpg
 
