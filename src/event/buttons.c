@@ -14,6 +14,7 @@
 #include <SFML/Graphics/Texture.h>
 #include <SFML/Graphics/Types.h>
 #include <SFML/System/Vector2.h>
+#include <SFML/Window/Event.h>
 #include <SFML/Window/Keyboard.h>
 #include <SFML/Window/Mouse.h>
 #include <stdio.h>
@@ -44,6 +45,15 @@ static sfBool on_click(sfEvent *event, button_t *button)
     return sfFalse;
 }
 
+void check_click(menu_t *menu, settings_t *settings, sfEvent event)
+{
+    if (menu->start->state == PRESSED) {
+        printf("launch game\n");
+    }
+    if (menu->opts->state == PRESSED) {
+        settings_loop(settings, event, menu);
+    }
+}
 
 void button_event(button_t *button, sfEvent *event)
 {

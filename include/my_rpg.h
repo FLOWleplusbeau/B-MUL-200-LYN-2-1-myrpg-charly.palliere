@@ -9,7 +9,9 @@
 #include "player.h"
 #include "bullet.h"
 #include "menu.h"
+#include <SFML/Config.h>
 #include <SFML/Graphics/Types.h>
+#include <SFML/System/Vector2.h>
 
 #ifndef MY_HUNTER_H_
     #define MY_HUNTER_H_
@@ -29,15 +31,26 @@ typedef struct menu_s {
     button_t *opts;
 }menu_t;
 
+typedef struct settings_s {
+    sfRenderWindow *window;
+    sfVector2u size;
+    sfBool isFull;
+    int sound;
+    int music;
+}settings_t;
+
 
 game_t *game_create(sfRenderWindow *window);
 menu_t *menu_create(void);
+settings_t *init_settings();
 
 void init_button(menu_t *menu);
 void button_event(button_t *button, sfEvent *event);
+void check_click(menu_t *menu, settings_t *settings, sfEvent event);
 
 void game_loop(game_t *game, sfRenderWindow *window, sfEvent event);
-void menu_loop(menu_t *menu, sfRenderWindow *main_menu, sfEvent event);
+void menu_loop(menu_t *menu, sfEvent event, settings_t *settings);
+void settings_loop(settings_t *settings, sfEvent event, menu_t *menu);
 
 void game_destroy(game_t *game);
 void menu_destroy(menu_t *menu);

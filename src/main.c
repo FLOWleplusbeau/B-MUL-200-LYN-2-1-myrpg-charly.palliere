@@ -7,6 +7,9 @@
 #include <SFML/Audio.h>
 #include <SFML/Graphics.h>
 #include <SFML/Graphics/RenderWindow.h>
+#include <SFML/Graphics/Types.h>
+#include <SFML/System/Vector2.h>
+#include <SFML/Window/VideoMode.h>
 #include <SFML/Window/Window.h>
 #include "../include/my.h"
 #include "../include/my_rpg.h"
@@ -42,19 +45,18 @@ static int do_game(void)
 
 static int do_menu(void)
 {
-    sfVideoMode mode = {1920, 1080, 32};
-    sfRenderWindow *main_menu;
     sfEvent event;
     menu_t *menu = menu_create();
+    settings_t *settings = init_settings();
 
-    main_menu = sfRenderWindow_create(mode, "Space Breakout", sfClose | sfResize, 0);
-    sfRenderWindow_setFramerateLimit(main_menu, 60);
+    settings->window = sfRenderWindow_create((sfVideoMode){settings->size.x, settings->size.y, 32}, "Space Breakout", sfClose, 0);
+    sfRenderWindow_setFramerateLimit(settings->window, 60);
     init_button(menu);
-    while (sfRenderWindow_isOpen(main_menu)) {
-        menu_loop(menu, main_menu, event);
+    while (sfRenderWindow_isOpen(settings->window)) {
+        menu_loop(menu, event, settings);
     }
     menu_destroy(menu);
-    sfRenderWindow_destroy(main_menu);
+    sfRenderWindow_destroy(settings->window);
     return 0;
 }
 

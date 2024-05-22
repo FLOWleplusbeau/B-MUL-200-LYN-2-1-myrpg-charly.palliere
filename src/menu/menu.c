@@ -5,9 +5,10 @@
 ** menu
 */
 
-#include "../include/my_rpg.h"
+#include "../../include/my_rpg.h"
 #include <SFML/Config.h>
 #include <SFML/Graphics/Color.h>
+#include <SFML/Graphics/Rect.h>
 #include <SFML/Graphics/RectangleShape.h>
 #include <SFML/Graphics/RenderTexture.h>
 #include <SFML/Graphics/RenderWindow.h>
@@ -23,9 +24,9 @@
 menu_t *menu_create(void)
 {
     menu_t *menu = malloc(sizeof(menu_t));
+
     menu->opts = malloc(sizeof(button_t));
     menu->start = malloc(sizeof(button_t));
-
     menu->bg_txt = sfTexture_createFromFile("assets/menu/bg.png", 0);
     menu->start->txt = sfTexture_createFromFile("assets/menu/start750.png", 0);
     menu->opts->txt = sfTexture_createFromFile("assets/menu/option750.png", 0);
@@ -44,46 +45,40 @@ menu_t *menu_create(void)
 
 void init_button(menu_t *menu)
 {
-    menu->start->pos.x = 1920 / 2;
-    menu->start->pos.y = 1080 / 2;
-    menu->start->anim.left = 0;
-    menu->start->anim.top = 0;
-    menu->start->anim.width = 250;
-    menu->start->anim.height = 150;
-    menu->opts->pos.x = 1920 / 2;
-    menu->opts->pos.y = 1080 / 2 + 150;
-    menu->opts->anim.left = 0;
-    menu->opts->anim.top = 0;
-    menu->opts->anim.width = 250;
-    menu->opts->anim.height = 150;
+    menu->start->pos = (sfVector2f){1920 / 2, 1080 / 2};
+    menu->start->anim = (sfIntRect){0, 0, 250, 150};
+    menu->opts->pos = (sfVector2f){1920 / 2, 1080 / 2 + 150};
+    menu->opts->anim = (sfIntRect){0, 0, 250, 150};
 }
 
-static void menu_do_event(sfRenderWindow* main_menu, sfEvent event, menu_t *menu)
+static void menu_do_event(sfEvent event, menu_t *menu,
+    settings_t *settigs)
 {
-    while (sfRenderWindow_pollEvent(main_menu, &event)){
+    while (sfRenderWindow_pollEvent(settigs->window, &event)){
         if (event.type == sfEvtClosed)
-            sfRenderWindow_close(main_menu);
+            sfRenderWindow_close(settigs->window);
         button_event(menu->start, &event);
         button_event(menu->opts, &event);
+        check_click(menu, settigs, event);
     }
 }
 
-static void draw_sprite(menu_t *menu, sfRenderWindow *main_menu)
+static void draw_sprite(menu_t *menu, settings_t *settings)
 {
     sfSprite_setPosition(menu->start->sprt, menu->start->pos);
     sfSprite_setTextureRect(menu->start->sprt, menu->start->anim);
-    sfRenderWindow_drawSprite(main_menu, menu->start->sprt, NULL);
+    sfRenderWindow_drawSprite(settings->window, menu->start->sprt, NULL);
     sfSprite_setPosition(menu->opts->sprt, menu->opts->pos);
     sfSprite_setTextureRect(menu->opts->sprt, menu->opts->anim);
-    sfRenderWindow_drawSprite(main_menu, menu->opts->sprt, NULL);
+    sfRenderWindow_drawSprite(settings->window, menu->opts->sprt, NULL);
 }
 
-static void menu_display(menu_t *menu, sfRenderWindow *main_menu)
+static void menu_display(menu_t *menu, settings_t *settings)
 {
-    sfRenderWindow_clear(main_menu, sfBlack);
-    sfRenderWindow_drawSprite(main_menu, menu->bg_sprt, NULL);
-    draw_sprite(menu, main_menu);
-    sfRenderWindow_display(main_menu);
+    sfRenderWindow_clear(settings->window, sfBlack);
+    sfRenderWindow_drawSprite(settings->window, menu->bg_sprt, NULL);
+    draw_sprite(menu, settings);
+    sfRenderWindow_display(settings->window);
 }
 
 static void menu_update(menu_t *menu)
@@ -91,13 +86,12 @@ static void menu_update(menu_t *menu)
     return;
 }
 
-void menu_loop(menu_t *menu, sfRenderWindow *main_menu, sfEvent event)
+void menu_loop(menu_t *menu, sfEvent event, settings_t *settings)
 {
-    while (sfRenderWindow_isOpen(main_menu)){
-        menu_do_event(main_menu, event, menu);
-        menu_update(menu);
-        menu_display(menu, main_menu);
-    }
+    menu_do_event(event, menu, settings);
+    menu_update(menu);
+    menu_display(menu, settings);
+
 }
 
 void menu_destroy(menu_t *menu)
