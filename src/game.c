@@ -6,6 +6,7 @@
 */
 
 #include "../include/my_rpg.h"
+#include "../include/map.h"
 #include <SFML/Graphics/Color.h>
 #include <SFML/Graphics/RenderWindow.h>
 #include <SFML/Graphics/Sprite.h>
@@ -46,25 +47,19 @@ game_t *game_create(sfRenderWindow *window)
 {
     game_t *game = malloc(sizeof(game_t));
 
-    game->player = player_create((sfVector2f){100, 100});
-    game->cam = camera_create(window, 1);
+    game->map = gen_map();
+    game->player = player_create((sfVector2f){4100, 6500});
+    game->cam = camera_create(window, 2);
     game->inventory = create_inv();
     game->bullet_list = NULL;
     game->obstacle_list = NULL;
+    game->mob_list = NULL;
+    game->mob_list = add_mob_to_mob_list(game->mob_list,
+        mob_create((sfVector2f){300, 300}));
     game->obstacle_list = add_obstacle_to_obstacle_list(game->obstacle_list,
         obstacle_create((sfVector2f){230, 230}));
+    def_collide(game, game->map);
     return game;
-}
-
-static void game_display(game_t *game, sfRenderWindow *window)
-{
-    sfRenderWindow_clear(window, sfBlack);
-    sfRenderWindow_setView(window, game->cam->view);
-    player_display(game->player, window);
-    obstacle_list_display(game->obstacle_list, window);
-    display_bullet_list(game->bullet_list, window);
-    render_inventory(game, game->inventory, window);
-    sfRenderWindow_display(window);
 }
 
 static void game_do_event(sfRenderWindow* window, sfEvent event, game_t *game)
@@ -73,10 +68,24 @@ static void game_do_event(sfRenderWindow* window, sfEvent event, game_t *game)
         if (event.type == sfEvtClosed)
             sfRenderWindow_close(window);
     }
-    if (sfKeyboard_isKeyPressed(sfKeyEscape))
+    if (sfKeyboard_isKeyPressed(sfKeyEscape)) {
         sfRenderWindow_close(window);
+        sfRenderWindow_destroy(window);
+        exit(0);
+    }
     player_handle_input(game->player, game, window);
     handle_event_inv(game, window);
+}
+
+void game_display(game_t *game, sfRenderWindow *window)
+{
+    sfRenderWindow_clear(window, sfBlack);
+    sfRenderWindow_setView(window, game->cam->view);
+    map_display(game, window);
+    player_display(game->player, window);
+    mob_list_display(game->mob_list, window);
+    display_bullet_list(game->bullet_list, window);
+    sfRenderWindow_display(window);
 }
 
 static void game_update(game_t *game, sfRenderWindow *window)
@@ -85,6 +94,10 @@ static void game_update(game_t *game, sfRenderWindow *window)
     check_collision_player_obstacle(game->player, game->obstacle_list);
     camera_update(game->cam, game->player->pos, window);
     game->bullet_list = update_bullet_list(game->bullet_list);
+    mob_list_update(game->mob_list, window, game);
+    check_collision_bullet_mob(game);
+    check_collision_bullet_obstacle(game);
+    check_collision_bullet_player(game);
 }
 
 void game_loop(game_t *game, sfRenderWindow *window, sfEvent event)
@@ -99,8 +112,11 @@ void game_loop(game_t *game, sfRenderWindow *window, sfEvent event)
 void game_destroy(game_t *game)
 {
     player_destroy(game->player);
+    map_destroy(game);
+    sfTexture_destroy(game->map->tileset);
     destroy_bullet_list(game->bullet_list);
     obstacle_list_destroy(game->obstacle_list);
+    mob_list_destroy(game->mob_list);
     camera_destroy(game->cam);
     free(game);
 }

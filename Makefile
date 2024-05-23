@@ -5,55 +5,61 @@
 ## Makefile
 ##
 
-SRC	=	src/main.c							\
-		src/game.c							\
-		src/utils.c							\
-		src/camera.c						\
-		src/bullets.c						\
-		src/bullet_list.c					\
-		src/player/player.c					\
-		src/player/input.c					\
-		src/player/shoot.c					\
-		src/gun/gun.c						\
-		src/gun/blueprint.c					\
-		src/obstacle/obstacle.c				\
-		src/obstacle/obstacle_list.c		\
-		src/obstacle/collision.c			\
+SRC	=	src/main.c	\
+		src/game.c	\
+		src/player/player.c	\
+		src/player/input.c	\
+		src/player/shoot.c	\
+		src/utils.c	\
+		src/camera.c	\
+		src/bullet/bullets.c	\
+		src/bullet/bullet_list.c	\
+		src/bullet/collision.c	\
+		src/map/tiling.c	\
+		src/map/maping.c	\
+		src/map/def_collisions.c	\
+		src/map/map.c	\
+		src/gun/gun.c	\
+		src/gun/blueprint.c	\
+		src/obstacle/obstacle.c	\
+		src/obstacle/obstacle_list.c	\
+		src/obstacle/collision.c	\
+		src/event/buttons.c	\
+		src/event/resolution.c	\
+		src/menu/menu.c	\
+		src/menu/settings.c	\
+		src/inventory/handle_event.c	\
 		src/inventory/render_inventory.c	\
-		src/inventory/handle_event.c		\
+		src/mobs/mob.c	\
+		src/mobs/mob_list.c	\
 
-CC	=	gcc
 
-EXEC = my_rpg
-
-OBJ	=	$(SRC:.c=.o)
+NAME = my_rpg
 
 LIB_SRC	= 	$(wildcard	lib/my/*.c)
 
 LIB_OBJ	=	$(LIB_SRC:.c=.o)
 
-LIB_FLAG	+=	-L./ -lmy
+LIB_NAME	=	libmy.a
 
-CSFML_FLAG	+=	-lcsfml-graphics -lcsfml-system -lcsfml-window -lcsfml-audio
+LIB_FLAG	=	-L./ -lmy
 
-MATH_FLAG	+=	-lm
+CSFML_FLAG	=	-lcsfml-graphics -lcsfml-system -lcsfml-window -lcsfml-audio
 
-all:	make_lib	$(EXEC)
+MATH_FLAG	=	-lm
 
-make_lib:
-	make -C lib/my
+all:	make_lib	compile
 
-$(EXEC):	${OBJ}
-	$(CC) -o $(EXEC) $(OBJ) $(LIB_FLAG) $(CSFML_FLAG) $(MATH_FLAG)
+make_lib:	$(LIB_OBJ)
+	ar	rc	$(LIB_NAME)	lib/my/*.o
+
+compile:
+	gcc -g3 -o $(NAME) $(SRC) $(LIB_FLAG) $(CSFML_FLAG) $(MATH_FLAG)
 
 clean:
-	rm -f $(OBJ) *.gch vgcore.*
-	make clean -C lib/my
+	rm -f $(LIB_OBJ)
 
 fclean: clean
-	rm -f $(EXEC)
-	make fclean -C lib/my
+	rm -f $(LIB_NAME) $(NAME)
 
 re:	fclean	all
-
-.PHONY:	all	clean	fclean	re

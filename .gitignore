@@ -71,4 +71,3 @@ dkms.conf
 
 # Executables
 my_rpg
-include/my.h

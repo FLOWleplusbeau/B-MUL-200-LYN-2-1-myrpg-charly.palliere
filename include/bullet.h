@@ -15,6 +15,13 @@
 
     #define MAX_BULLET_TIME 5000000
 
+typedef struct game_s game_t;
+
+enum bullet_type {
+    PLAYER_BULLET,
+    MOB_BULLET
+};
+
 typedef struct bullet_s {
     sfVector2f pos;
     sfRectangleShape *sprite;
@@ -24,6 +31,8 @@ typedef struct bullet_s {
     int speed;
     int damage;
     int id;
+    enum bullet_type type;
+    int destroy;
 }bullet_t;
 
 bullet_t *bullet_create(sfVector2f pos, sfVector2f direction,
@@ -31,17 +40,23 @@ bullet_t *bullet_create(sfVector2f pos, sfVector2f direction,
 void bullet_update(bullet_t *bullet);
 void bullet_display(bullet_t *bullet, sfRenderWindow *window);
 void bullet_destroy(bullet_t *bullet);
+void set_bullet_type(bullet_t *bullet, enum bullet_type type);
 
 typedef struct bullet_list_s {
     bullet_t *bullet;
     struct bullet_list_s *next;
 }bullet_list_t;
 
-bullet_list_t *destroy_bullet_by_id(bullet_list_t *list, int id);
+bullet_list_t *destroy_bullet_in_list(bullet_list_t *list, bullet_t *bullet);
 bullet_list_t *add_bullet_to_bullet_list(bullet_list_t *list,
     bullet_t *bullet);
 bullet_list_t *update_bullet_list(bullet_list_t *list);
 void display_bullet_list(bullet_list_t *list, sfRenderWindow *window);
 void destroy_bullet_list(bullet_list_t *list);
+
+// collisions
+void check_collision_bullet_mob(game_t *game);
+void check_collision_bullet_player(game_t *game);
+void check_collision_bullet_obstacle(game_t *game);
 
 #endif /* !BULLET_H_ */

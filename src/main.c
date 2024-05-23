@@ -6,9 +6,14 @@
 */
 #include <SFML/Audio.h>
 #include <SFML/Graphics.h>
+#include <SFML/Graphics/RenderWindow.h>
+#include <SFML/Graphics/Types.h>
+#include <SFML/System/Vector2.h>
+#include <SFML/Window/Event.h>
+#include <SFML/Window/VideoMode.h>
 #include <SFML/Window/Window.h>
-#include "../include/my.h"
 #include "../include/my_rpg.h"
+#include "../include/my.h"
 
 static void put_description(void)
 {
@@ -22,23 +27,35 @@ static void put_description(void)
     my_putstr("    -Enter = CONTINUE\n");
 }
 
-static int do_game(void)
+int do_game(settings_t *settings, sfEvent event)
 {
-    sfVideoMode mode = {1920, 1080, 32};
-    sfRenderWindow *window;
-    sfEvent event;
-    game_t *game;
+    game_t *game = game_create(settings->window);
 
-    window = sfRenderWindow_create(mode, "Space Breakout",
-        sfClose | sfFullscreen, 0);
-    sfRenderWindow_setFramerateLimit(window, 60);
-    game = game_create(window);
-    game->window = window;
-    while (sfRenderWindow_isOpen(window)){
-        game_loop(game, window, event);
+    game = game_create(settings->window);
+    game->window = settings->window;
+    while (sfRenderWindow_isOpen(settings->window)){
+        game_loop(game, settings->window, event);
     }
     game_destroy(game);
-    sfRenderWindow_destroy(window);
+    sfRenderWindow_destroy(settings->window);
+    return 0;
+}
+
+static int do_menu(void)
+{
+    sfEvent event;
+    menu_t *menu = menu_create();
+    settings_t *settings = init_settings(menu);
+
+    settings->window = sfRenderWindow_create(settings->size,
+    "Space Breakout", sfClose, 0);
+    sfRenderWindow_setFramerateLimit(settings->window, 60);
+    init_button(menu);
+    while (sfRenderWindow_isOpen(settings->window)) {
+        menu_loop(menu, event, settings);
+    }
+    menu_destroy(menu);
+    sfRenderWindow_destroy(settings->window);
     return 0;
 }
 
@@ -49,7 +66,7 @@ int main(int ac, char **av)
     if (ac == 2 && my_strcmp(av[1], "-h") == 0){
         put_description();
     } else {
-        return_code = do_game();
+        return_code = do_menu();
     }
     return return_code;
 }

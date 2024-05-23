@@ -8,16 +8,6 @@
 #include "../../include/my_rpg.h"
 #include "../../include/player.h"
 #include "../../include/utils.h"
-#include <SFML/Config.h>
-#include <SFML/Graphics/Color.h>
-#include <SFML/Graphics/RectangleShape.h>
-#include <SFML/Graphics/RenderWindow.h>
-#include <SFML/Graphics/Sprite.h>
-#include <SFML/Graphics/Texture.h>
-#include <SFML/Graphics/Types.h>
-#include <SFML/System/Clock.h>
-#include <SFML/System/Vector2.h>
-#include <SFML/Window/Keyboard.h>
 #include <stdio.h>
 #include <stdlib.h>
 
@@ -34,8 +24,8 @@ static void player_create_sprite(player_t *player, sfVector2f pos)
     sfSprite_setTextureRect(player->sprite, player->texture_rect);
     sfSprite_setScale(player->sprite, (sfVector2f){w_ratio, h_ratio});
     player->hitbox = (sfIntRect){
-        pos.x + (PLAYER_TOTAL_WIDTH / 4),
-        pos.y + (PLAYER_TOTAL_HEIGHT / 4),
+        pos.x + ((float)PLAYER_TOTAL_WIDTH / 4),
+        pos.y + ((float)PLAYER_TOTAL_HEIGHT / 4),
         PLAYER_TOTAL_WIDTH / 2, PLAYER_TOTAL_HEIGHT / 2};
 }
 
@@ -46,16 +36,26 @@ player_t *player_create(sfVector2f pos)
     player->pos = pos;
     player->speed = 3;
     player->alive = 1;
+    player->health = 100;
     player->texture_clock = sfClock_create();
     player->last_pos = pos;
-    player->gun = gun_create(get_gun_blueprint("pistol"));
+    player->gun = gun_create(get_gun_blueprint("smg"));
     player_create_sprite(player, pos);
     return player;
 }
 
 void player_display(player_t *player, sfRenderWindow *window)
 {
+    float angle;
+
+    if (player->gun != NULL)
+        angle = vector_get_angle(player->gun->direction);
+    if (player->gun != NULL && angle < 0)
+        sfRenderWindow_drawSprite(window, player->gun->sprite, NULL);
     sfRenderWindow_drawSprite(window, player->sprite, NULL);
+    if (player->gun != NULL && angle >= 0)
+        sfRenderWindow_drawSprite(window, player->gun->sprite, NULL);
+    display_hitbox(player->hitbox, window);
 }
 
 void player_set_pos(player_t *player, sfVector2f pos)
@@ -63,8 +63,8 @@ void player_set_pos(player_t *player, sfVector2f pos)
     player->last_pos = player->pos;
     player->pos = pos;
     sfSprite_setPosition(player->sprite, player->pos);
-    player->hitbox.top = player->pos.y + (PLAYER_TOTAL_WIDTH / 4);
-    player->hitbox.left = player->pos.x + (PLAYER_TOTAL_HEIGHT / 4);
+    player->hitbox.top = player->pos.y + ((float)PLAYER_TOTAL_WIDTH / 4);
+    player->hitbox.left = player->pos.x + ((float)PLAYER_TOTAL_HEIGHT / 4);
 }
 
 static int player_update_texture_rect_direction_x(player_t *player)
@@ -116,11 +116,6 @@ static void player_update_texture_rect(player_t *player)
 
 void player_update(player_t *player, sfRenderWindow *window, sfView *view)
 {
-    sfVector2f mouse_pos = (sfVector2f){
-        sfMouse_getPositionRenderWindow(window).x,
-        sfMouse_getPositionRenderWindow(window).y
-    };
-
     if (sfClock_getElapsedTime(player->texture_clock).microseconds > 100000){
         player_update_texture_rect(player);
         sfClock_restart(player->texture_clock);
@@ -130,7 +125,7 @@ void player_update(player_t *player, sfRenderWindow *window, sfView *view)
             player->pos.y + player->speed * player->direction.y});
     sfSprite_setPosition(player->sprite, player->pos);
     if (player->gun != NULL)
-        gun_update(player->gun, player->pos, mouse_pos, view);
+        gun_update(player->gun, player->pos, window, view);
 }
 
 void player_destroy(player_t *player)

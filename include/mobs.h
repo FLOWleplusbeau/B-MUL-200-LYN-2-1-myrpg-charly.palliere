@@ -1,0 +1,57 @@
+/*
+** EPITECH PROJECT, 2024
+** B-MUL-200-LYN-2-1-myrpg-charly.palliere
+** File description:
+** mobs
+*/
+
+#include <SFML/Graphics.h>
+#include <SFML/Audio.h>
+#include <SFML/Graphics/Types.h>
+#include <SFML/System/Types.h>
+#include <SFML/System/Vector2.h>
+
+#ifndef MOBS_H_
+    #define MOBS_H_
+
+    #define MOB_TEXTURE_WIDTH 32
+    #define MOB_TEXTURE_HEIGHT 32
+    #define MOB_TOTAL_WIDTH 128
+    #define MOB_TOTAL_HEIGHT 128
+
+typedef struct game_s game_t;
+typedef struct mob_s mob_t;
+
+typedef struct mob_list_s {
+    struct mob_s *mob;
+    struct mob_list_s *next;
+}mob_list_t;
+
+mob_list_t *add_mob_to_mob_list(mob_list_t *list,
+    mob_t *mob);
+void mob_list_display(mob_list_t *list, sfRenderWindow *window);
+void mob_list_destroy(mob_list_t *list);
+void mob_list_remove(mob_list_t *list, mob_t *mob);
+void mob_list_update(mob_list_t *list, sfRenderWindow *window, game_t *game);
+
+typedef struct mob_s {
+    sfSprite *sprite;
+    sfTexture *texture;
+    sfIntRect texture_rect;
+    sfIntRect hitbox;
+    sfClock *texture_clock;
+    sfVector2f pos;
+    sfVector2f last_pos;
+    sfVector2f direction;
+    sfClock *shoot_clock;
+    int speed;
+    int alive;
+    int health;
+}mob_t;
+
+mob_t *mob_create(sfVector2f pos);
+void mob_update(mob_t *mob, sfRenderWindow *window, game_t *game);
+void mob_display(mob_t *mob, sfRenderWindow *window);
+void mob_destroy(mob_t *mob);
+
+#endif /* !MOBS_H_ */

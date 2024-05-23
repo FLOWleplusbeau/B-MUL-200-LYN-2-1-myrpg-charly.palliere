@@ -23,6 +23,7 @@ typedef struct gun_blueprint_s {
     int fire_rate;
     int reload_time;
     int bullet_speed;
+    char texture_path[256];
 } gun_blueprint_t;
 
 gun_blueprint_t *get_gun_blueprint(char *name);
@@ -30,6 +31,8 @@ gun_blueprint_t *get_gun_blueprint(char *name);
 typedef struct gun_s {
     sfVector2f pos;
     sfVector2f direction;
+    sfSprite *sprite;
+    sfTexture *texture;
     int damage;
     int max_ammo;
     int ammo;
@@ -41,8 +44,8 @@ typedef struct gun_s {
 } gun_t;
 
 gun_t *gun_create(gun_blueprint_t *blueprint);
-void gun_update(gun_t *gun, sfVector2f playe_pos,
-    sfVector2f mouse_pos, sfView *view);
+void gun_update(gun_t *gun, sfVector2f player_pos,
+    sfRenderWindow *window, sfView *view);
 void gun_destroy(gun_t *gun);
 void gun_shoot(gun_t *gun, game_t *game);
 
