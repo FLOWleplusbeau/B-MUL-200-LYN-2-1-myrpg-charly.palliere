@@ -45,5 +45,7 @@ int my_putnbr_base(int nbr, char const *base);
 int my_show_word_array(char *const *tab);
 char **my_str_to_word_array(char const *str);
 char *my_strdup(char const *src);
+char **my_str_in_array(const char *str);
+char **my_str_in_array_virg(const char *str);
 
 #endif /* !MY_H_ */

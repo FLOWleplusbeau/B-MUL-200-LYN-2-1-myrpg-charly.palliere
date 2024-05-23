@@ -7,6 +7,7 @@
 
 SRC	=	src/main.c	\
 		src/game.c	\
+		src/display.c	\
 		src/player/player.c	\
 		src/player/input.c	\
 		src/player/shoot.c	\
@@ -15,6 +16,9 @@ SRC	=	src/main.c	\
 		src/bullet/bullets.c	\
 		src/bullet/bullet_list.c	\
 		src/bullet/collision.c	\
+		src/map/tiling.c	\
+		src/map/maping.c	\
+		src/map/def_collisions.c	\
 		src/gun/gun.c	\
 		src/gun/blueprint.c	\
 		src/obstacle/obstacle.c	\
