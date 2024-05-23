@@ -24,8 +24,8 @@ static void mob_create_sprite(mob_t *mob)
     sfSprite_setTextureRect(mob->sprite, mob->texture_rect);
     sfSprite_setScale(mob->sprite, (sfVector2f){w_ratio, h_ratio});
     mob->hitbox = (sfIntRect){
-        mob->pos.x + (MOB_TOTAL_WIDTH / 4),
-        mob->pos.y + (MOB_TOTAL_HEIGHT / 4),
+        mob->pos.x + ((float)MOB_TOTAL_WIDTH / 4),
+        mob->pos.y + ((float)MOB_TOTAL_HEIGHT / 4),
         MOB_TOTAL_WIDTH / 2, MOB_TOTAL_HEIGHT / 2};
 }
 
@@ -77,8 +77,8 @@ static void mob_shoot(mob_t *mob, game_t *game)
     if (sfClock_getElapsedTime(mob->shoot_clock).microseconds < 1000000)
         return;
     pos = (sfVector2f){
-        mob->pos.x + (MOB_TOTAL_WIDTH / 2),
-        mob->pos.y + (MOB_TOTAL_HEIGHT / 2)};
+        mob->pos.x + ((float)MOB_TOTAL_WIDTH / 2),
+        mob->pos.y + ((float)MOB_TOTAL_HEIGHT / 2)};
     bullet = bullet_create(pos, mob->direction, 5, 1);
     set_bullet_type(bullet, MOB_BULLET);
     game->bullet_list = add_bullet_to_bullet_list(game->bullet_list, bullet);
@@ -95,8 +95,8 @@ void mob_update(mob_t *mob, sfRenderWindow *window, game_t *game)
     mob_update_texture(mob);
     sfSprite_setPosition(mob->sprite, mob->pos);
     mob->hitbox = (sfIntRect){
-        mob->pos.x + (MOB_TOTAL_WIDTH / 4),
-        mob->pos.y + (MOB_TOTAL_HEIGHT / 4),
+        mob->pos.x + ((float)MOB_TOTAL_WIDTH / 4),
+        mob->pos.y + ((float)MOB_TOTAL_HEIGHT / 4),
         MOB_TOTAL_WIDTH / 2, MOB_TOTAL_HEIGHT / 2};
 }
 

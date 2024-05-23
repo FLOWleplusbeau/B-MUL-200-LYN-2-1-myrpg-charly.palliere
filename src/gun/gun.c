@@ -27,7 +27,7 @@ static void gun_create_sprite(gun_t *gun, gun_blueprint_t *blueprint)
     gun->texture = sfTexture_createFromFile(blueprint->texture_path, NULL);
     sfSprite_setTexture(gun->sprite, gun->texture, sfTrue);
     size = sfTexture_getSize(gun->texture);
-    origin = (sfVector2f){size.x / 2, size.y / 2};
+    origin = (sfVector2f){(float)size.x / 2, (float)size.y / 2};
     sfSprite_setOrigin(gun->sprite, origin);
 }
 
@@ -90,8 +90,8 @@ static void gun_update_sprite(gun_t *gun)
 void gun_update(gun_t *gun, sfVector2f player_pos,
     sfVector2f mouse_pos, sfView *view)
 {
-    player_pos.x += (PLAYER_TOTAL_WIDTH / 2);
-    player_pos.y += (PLAYER_TOTAL_HEIGHT / 2);
+    player_pos.x += ((float)PLAYER_TOTAL_WIDTH / 2);
+    player_pos.y += ((float)PLAYER_TOTAL_HEIGHT / 2);
     gun_update_direction(gun, player_pos, mouse_pos, view);
     gun->pos = (sfVector2f){
         player_pos.x + gun->direction.x * 40,

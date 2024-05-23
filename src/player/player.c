@@ -24,8 +24,8 @@ static void player_create_sprite(player_t *player, sfVector2f pos)
     sfSprite_setTextureRect(player->sprite, player->texture_rect);
     sfSprite_setScale(player->sprite, (sfVector2f){w_ratio, h_ratio});
     player->hitbox = (sfIntRect){
-        pos.x + (PLAYER_TOTAL_WIDTH / 4),
-        pos.y + (PLAYER_TOTAL_HEIGHT / 4),
+        pos.x + ((float)PLAYER_TOTAL_WIDTH / 4),
+        pos.y + ((float)PLAYER_TOTAL_HEIGHT / 4),
         PLAYER_TOTAL_WIDTH / 2, PLAYER_TOTAL_HEIGHT / 2};
 }
 
@@ -63,8 +63,8 @@ void player_set_pos(player_t *player, sfVector2f pos)
     player->last_pos = player->pos;
     player->pos = pos;
     sfSprite_setPosition(player->sprite, player->pos);
-    player->hitbox.top = player->pos.y + (PLAYER_TOTAL_WIDTH / 4);
-    player->hitbox.left = player->pos.x + (PLAYER_TOTAL_HEIGHT / 4);
+    player->hitbox.top = player->pos.y + ((float)PLAYER_TOTAL_WIDTH / 4);
+    player->hitbox.left = player->pos.x + ((float)PLAYER_TOTAL_HEIGHT / 4);
 }
 
 static int player_update_texture_rect_direction_x(player_t *player)
