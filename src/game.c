@@ -28,7 +28,6 @@ inventory_t *create_inv(void)
     inventory = malloc(sizeof(inventory_t));
     inventory->is_open = 0;
     inventory->inventory_texture = sfTexture_createFromFile(
-        "/home/charly/Documents/B-MUL-200-LYN-2-1-myrpg-charly.palliere/"
         "assets/inventory.png", NULL);
     inventory->inventory_sprite = sfSprite_create();
     inventory->inv_pressed_clock = sfClock_create();
