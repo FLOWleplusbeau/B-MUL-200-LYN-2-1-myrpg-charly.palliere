@@ -6,13 +6,6 @@
 */
 
 #include "../../include/my_rpg.h"
-#include <SFML/Graphics/RenderWindow.h>
-#include <SFML/Graphics/Types.h>
-#include <SFML/System/Clock.h>
-#include <SFML/System/Vector2.h>
-#include <SFML/Window/Event.h>
-#include <stdio.h>
-#include <stdlib.h>
 
 static int get_highest_id_in_list(bullet_list_t *list)
 {

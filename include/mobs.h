@@ -46,6 +46,7 @@ typedef struct mob_s {
     sfClock *shoot_clock;
     int speed;
     int alive;
+    int health;
 }mob_t;
 
 mob_t *mob_create(sfVector2f pos);

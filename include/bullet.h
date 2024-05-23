@@ -15,6 +15,8 @@
 
     #define MAX_BULLET_TIME 5000000
 
+typedef struct game_s game_t;
+
 enum bullet_type {
     PLAYER_BULLET,
     MOB_BULLET
@@ -50,5 +52,8 @@ bullet_list_t *add_bullet_to_bullet_list(bullet_list_t *list,
 bullet_list_t *update_bullet_list(bullet_list_t *list);
 void display_bullet_list(bullet_list_t *list, sfRenderWindow *window);
 void destroy_bullet_list(bullet_list_t *list);
+
+// collisions
+void check_collision_bullet_mob(game_t *game);
 
 #endif /* !BULLET_H_ */

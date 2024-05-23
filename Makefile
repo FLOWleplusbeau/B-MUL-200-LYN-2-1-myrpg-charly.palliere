@@ -14,6 +14,7 @@ SRC	=	src/main.c	\
 		src/camera.c	\
 		src/bullet/bullets.c	\
 		src/bullet/bullet_list.c	\
+		src/bullet/collision.c	\
 		src/gun/gun.c	\
 		src/gun/blueprint.c	\
 		src/obstacle/obstacle.c	\

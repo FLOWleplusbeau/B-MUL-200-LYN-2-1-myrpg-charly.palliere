@@ -80,6 +80,7 @@ static void game_update(game_t *game, sfRenderWindow *window)
     camera_update(game->cam, game->player->pos, window);
     game->bullet_list = update_bullet_list(game->bullet_list);
     mob_list_update(game->mob_list, window, game);
+    check_collision_bullet_mob(game);
 }
 
 void game_loop(game_t *game, sfRenderWindow *window, sfEvent event)

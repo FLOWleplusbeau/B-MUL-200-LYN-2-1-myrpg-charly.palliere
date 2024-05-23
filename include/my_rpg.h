@@ -12,6 +12,7 @@
 #include "inventory.h"
 #include "gun.h"
 #include "mobs.h"
+#include "utils.h"
 #include <SFML/Graphics/Types.h>
 #include <stdlib.h>
 #include <stdio.h>
