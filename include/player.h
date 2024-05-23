@@ -33,6 +33,7 @@ typedef struct player_s {
     gun_t *gun;
     int speed;
     int alive;
+    int health;
 }player_t;
 
 player_t *player_create(sfVector2f pos);

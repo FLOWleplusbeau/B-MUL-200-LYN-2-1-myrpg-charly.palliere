@@ -13,8 +13,9 @@ SRC	=	src/main.c	\
 		src/player/shoot.c	\
 		src/utils.c	\
 		src/camera.c	\
-		src/bullets.c	\
-		src/bullet_list.c	\
+		src/bullet/bullets.c	\
+		src/bullet/bullet_list.c	\
+		src/bullet/collision.c	\
 		src/map/tiling.c	\
 		src/map/maping.c	\
 		src/map/def_collisions.c	\
@@ -25,6 +26,8 @@ SRC	=	src/main.c	\
 		src/obstacle/collision.c	\
 		src/inventory/handle_event.c	\
 		src/inventory/render_inventory.c	\
+		src/mobs/mob.c	\
+		src/mobs/mob_list.c	\
 
 NAME = my_rpg
 
