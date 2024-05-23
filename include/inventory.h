@@ -25,12 +25,15 @@ typedef struct inventory_s {
     sfSprite *inventory_sprite;
     sfTexture *inventory_texture;
     sfClock *inv_pressed_clock;
+    sfClock *slot_pressed_clock;
     char *slot_one;
     char *slot_two;
     char *slot_tree;
     char *slot_four;
 } inventory_t;
 
-void render_inventory(game_t *game, inventory_t *inventory, sfRenderWindow *window);
+void render_inventory(game_t *game, inventory_t *inventory,
+    sfRenderWindow *window);
+void handle_event_inv(game_t *game, sfRenderWindow *window);
 
 #endif /* !INVENTORY_H_ */
