@@ -29,8 +29,10 @@ void init_settings_next(menu_t *menu)
     menu->minRes->state = NONE;
     menu->maxRes->rect = sfRectangleShape_create();
     menu->minRes->rect = sfRectangleShape_create();
-    menu->maxRes->pos = (sfVector2f){500, 600};
-    menu->minRes->pos = (sfVector2f){1300, 600};
+    menu->maxRes->pos = (sfVector2f){450, 600};
+    menu->minRes->pos = (sfVector2f){1250, 600};
+    menu->maxRes->org_pos = (sfVector2f){450, 600};
+    menu->minRes->org_pos = (sfVector2f){1250, 600};
     menu->maxRes->anim = (sfIntRect){250, 0, 250, 150};
     menu->minRes->anim = (sfIntRect){0, 0, 250, 150};
 }
@@ -42,6 +44,7 @@ settings_t *init_settings(menu_t *menu)
     menu->maxRes = malloc(sizeof(button_t));
     menu->minRes = malloc(sizeof(button_t));
     settings->size = (sfVideoMode){1920, 1080, 32};
+    settings->org_size = (sfVector2u){1920, 1080};
     settings->isFull = sfFalse;
     settings->music = 50;
     settings->sound = 50;
@@ -96,23 +99,29 @@ static void settings_do_event(sfEvent event, settings_t *settings,
 
 static void draw_sprites(settings_t *settings, menu_t *menu)
 {
-    sfSprite_setPosition(menu->maxRes->sprt, menu->maxRes->pos);
+    resize_item(settings->window, menu->maxRes->sprt, settings->org_size, menu->maxRes->org_pos);
     sfSprite_setTextureRect(menu->maxRes->sprt, menu->maxRes->anim);
     sfRenderWindow_drawSprite(settings->window, menu->maxRes->sprt, NULL);
-    sfSprite_setPosition(menu->minRes->sprt, menu->minRes->pos);
+    resize_item(settings->window, menu->minRes->sprt, settings->org_size, menu->minRes->org_pos);
     sfSprite_setTextureRect(menu->minRes->sprt, menu->minRes->anim);
     sfRenderWindow_drawSprite(settings->window, menu->minRes->sprt, NULL);
-    sfSprite_setPosition(menu->back->sprt, menu->back->pos);
+    resize_item(settings->window, menu->back->sprt, settings->org_size, menu->back->org_pos);
     sfSprite_setTextureRect(menu->back->sprt, menu->back->anim);
     sfRenderWindow_drawSprite(settings->window, menu->back->sprt, NULL);
-    sfSprite_setPosition(menu->full->sprt, menu->full->pos);
+    resize_item(settings->window, menu->full->sprt, settings->org_size, menu->full->org_pos);
     sfSprite_setTextureRect(menu->full->sprt, menu->full->anim);
     sfRenderWindow_drawSprite(settings->window, menu->full->sprt, NULL);
 }
 
 static void settings_display(sfEvent event, settings_t *settings, menu_t *menu)
 {
+    sfVector2u windowSize = sfRenderWindow_getSize(settings->window);
+    sfVector2u textureSize = sfTexture_getSize(menu->bg_txt);
+    float scaleX = (float)windowSize.x / textureSize.x;
+    float scaleY = (float)windowSize.y / textureSize.y;
+
     sfRenderWindow_clear(settings->window, sfBlack);
+    sfSprite_setScale(menu->bg_sprt, (sfVector2f){scaleX, scaleY});
     sfRenderWindow_drawSprite(settings->window, menu->bg_sprt, NULL);
     draw_sprites(settings, menu);
     sfRenderWindow_display(settings->window);

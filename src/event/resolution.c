@@ -60,3 +60,13 @@ void check_resolution(menu_t *menu, settings_t *settings, sfEvent *event)
         }
     }
 }
+
+void resize_item(sfRenderWindow *window, sfSprite *sprite, sfVector2u orgWin, sfVector2f orgBut)
+{
+    sfVector2u winSize = sfRenderWindow_getSize(window);
+    float scaleX = (float)winSize.x / orgWin.x;
+    float scaleY = (float)winSize.y / orgWin.y;
+
+    sfSprite_setScale(sprite, (sfVector2f){scaleX, scaleY});
+    sfSprite_setPosition(sprite, (sfVector2f){orgBut.x * scaleX, orgBut.y * scaleY});
+}

@@ -42,6 +42,7 @@ typedef struct menu_s {
 
 typedef struct settings_s {
     sfRenderWindow *window;
+    sfVector2u org_size;
     sfVideoMode size;
     sfBool isFull;
     int sound;
@@ -59,6 +60,7 @@ int do_game(settings_t *settings, sfEvent event);
 
 void check_click(menu_t *menu, settings_t *settings, sfEvent event);
 void check_resolution(menu_t *menu, settings_t *settings, sfEvent *event);
+void resize_item(sfRenderWindow *window, sfSprite *sprite, sfVector2u orgWin, sfVector2f orgBut);
 sfBool is_hover(sfEvent *event, button_t *button);
 sfBool on_click(sfEvent *event, button_t *button);
 

@@ -45,6 +45,14 @@ menu_t *menu_create(void)
     return menu;
 }
 
+static void save_origin(menu_t *menu)
+{
+    menu->start->org_pos = (sfVector2f){850, 400};
+    menu->opts->org_pos = (sfVector2f){850, 600};
+    menu->back->org_pos = (sfVector2f){200, 900};
+    menu->full->org_pos = (sfVector2f){800, 400};
+}
+
 void init_button(menu_t *menu)
 {
     menu->back->txt = sfTexture_createFromFile("assets/menu/back750.png", 0);
@@ -57,14 +65,15 @@ void init_button(menu_t *menu)
     sfSprite_setTexture(menu->full->sprt, menu->full->txt, sfTrue);
     menu->full->state = NONE;
     menu->full->rect = sfRectangleShape_create();
-    menu->start->pos = (sfVector2f){1920 / 2, 1080 / 2};
-    menu->opts->pos = (sfVector2f){1920 / 2, 1080 / 2 + 150};
+    menu->start->pos = (sfVector2f){850, 400};
+    menu->opts->pos = (sfVector2f){850, 600};
     menu->back->pos = (sfVector2f){200, 900};
     menu->full->pos = (sfVector2f){800, 400};
     menu->start->anim = (sfIntRect){0, 0, 250, 150};
     menu->opts->anim = (sfIntRect){0, 0, 250, 150};
     menu->back->anim = (sfIntRect){0, 0, 250, 150};
     menu->full->anim = (sfIntRect){0, 0, 375, 150};
+    save_origin(menu);
 }
 
 static void menu_do_event(sfEvent event, menu_t *menu,
@@ -81,10 +90,10 @@ static void menu_do_event(sfEvent event, menu_t *menu,
 
 static void draw_sprite(menu_t *menu, settings_t *settings)
 {
-    sfSprite_setPosition(menu->start->sprt, menu->start->pos);
+    resize_item(settings->window, menu->start->sprt, settings->org_size, menu->start->org_pos);
     sfSprite_setTextureRect(menu->start->sprt, menu->start->anim);
     sfRenderWindow_drawSprite(settings->window, menu->start->sprt, NULL);
-    sfSprite_setPosition(menu->opts->sprt, menu->opts->pos);
+    resize_item(settings->window, menu->opts->sprt, settings->org_size, menu->opts->org_pos);
     sfSprite_setTextureRect(menu->opts->sprt, menu->opts->anim);
     sfRenderWindow_drawSprite(settings->window, menu->opts->sprt, NULL);
 }

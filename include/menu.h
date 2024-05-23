@@ -25,6 +25,7 @@ typedef struct button_s {
     sfVector2f scale;
     sfTexture *txt;
     sfSprite *sprt;
+    sfVector2f org_pos;
     enum button_state state;
 }button_t;
 
