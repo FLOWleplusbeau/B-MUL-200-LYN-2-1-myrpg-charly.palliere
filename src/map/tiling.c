@@ -2,11 +2,28 @@
 ** EPITECH PROJECT, 2024
 ** main_game
 ** File description:
-** camera
+** tiling
 */
 
 #include "../../include/my_rpg.h"
 #include "../../include/map.h"
+
+void gen_calc(map_t *map)
+{
+    map->calcu = def_csv_l(map, map->calcu,
+        "assets/csv/map_space_breakout_Tuiles.csv");
+    map->obj_c = def_csv_l(map, map->obj_c,
+        "assets/csv/map_space_breakout_obj.csv");
+    map->lab2 = def_csv_l(map, map->lab2,
+        "assets/csv/map_space_breakout_laby2.csv");
+    map->lab = def_csv_l(map, map->lab,
+        "assets/csv/map_space_breakout_laby.csv");
+}
+
+void def_coll(map_t *map)
+{
+    map->collisions = open_csv_coll("assets/csv/map_space_breakout_coll.csv");
+}
 
 map_t *gen_map(void)
 {
@@ -15,6 +32,7 @@ map_t *gen_map(void)
     char *asset = "assets/assets_space_map.png";
 
     map->tileset = sfTexture_createFromFile(asset, NULL);
-    def_csv(map, "assets/csv/map_space_breakout_Tuiles.csv");
+    def_coll(map);
+    gen_calc(map);
     return map;
 }

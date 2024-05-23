@@ -39,8 +39,10 @@ typedef struct game_s {
     obstacle_list_t *obstacle_list;
 }game_t;
 
+
 game_t *game_create(sfRenderWindow *window);
 void game_loop(game_t *game, sfRenderWindow *window, sfEvent event);
+void game_display(game_t *game, sfRenderWindow *window);
 void game_destroy(game_t *game);
 
 void player_handle_shoot(player_t *player, game_t *game);

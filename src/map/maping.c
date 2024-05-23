@@ -2,7 +2,7 @@
 ** EPITECH PROJECT, 2024
 ** main_game
 ** File description:
-** camera
+** mapping
 */
 
 #include "../../include/my_rpg.h"
@@ -47,45 +47,59 @@ int **open_csv(char *path)
     return csv;
 }
 
-sfSprite ***create_calc(sfTexture *tileTextures, int **csv)
+tile_list_t *add_tile(sfTexture *tileTextures,
+    tile_list_t **list, int **csv, int i)
 {
-    sfSprite ***calc = malloc(sizeof(sfSprite **) * MAP_SIZE);
-    int tile_id;
+    tile_list_t *new_node = NULL;
 
-    if (!calc || !csv) {
-        printf("Not enought memory for loading the map.");
+    for (int j = 0; j < MAP_SIZE; j++) {
+        if (csv[i][j] == -1)
+            continue;
+        new_node = malloc(sizeof(obstacle_list_t));
+        new_node->tile = sfSprite_create();
+        sfSprite_setTexture(new_node->tile, tileTextures, sfTrue);
+        sfSprite_setTextureRect(new_node->tile,
+        (sfIntRect){(csv[i][j] % 145) * 48,
+        (csv[i][j] / 145) * 48, 48, 48});
+        sfSprite_setPosition(new_node->tile,
+        (sfVector2f){j * 48, i * 48});
+        new_node->next = (*list);
+        (*list) = new_node;
+    }
+    return new_node;
+}
+
+tile_list_t *create_calc(sfTexture *tileTextures, int **csv, tile_list_t *calc)
+{
+    int tile_id;
+    sfSprite *tile;
+    tile_list_t *new;
+
+    if (!csv) {
+        printf("Not enought memory for loading the map.\n");
         return NULL;
     }
     for (int i = 0; i < MAP_SIZE; i++)
-        calc[i] = malloc(sizeof(sfSprite *) * MAP_SIZE);
-    for (int i = 0; i < MAP_SIZE; i++)
-        for (int j = 0; j < MAP_SIZE; j++) {
-            calc[i][j] = sfSprite_create();
-            sfSprite_setTexture(calc[i][j], tileTextures, sfTrue);
-            sfSprite_setTextureRect(calc[i][j],
-            (sfIntRect){(csv[i][j] % 145) * 48,
-            (csv[i][j] / 145) * 48, 48, 48});
-            sfSprite_setPosition(calc[i][j],
-            (sfVector2f){j * 48, i * 48});
-        }
+        add_tile(tileTextures, &calc, csv, i);
     return calc;
 }
 
-int def_csv(map_t *map, char *path)
+tile_list_t *def_csv_l(map_t *map, tile_list_t *calc, char *path)
 {
     int **csv;
 
+    calc = NULL;
     csv = malloc(sizeof(int *) * MAP_SIZE);
     for (int i = 0; i < MAP_SIZE; i++)
         csv[i] = malloc(sizeof(int) * MAP_SIZE);
     csv = open_csv(path);
-    map->calc = create_calc(map->tileset, csv);
-    if (!map->calc) {
+    calc = create_calc(map->tileset, csv, calc);
+    if (!calc) {
         printf("Not enought memory for loading the map.\n");
-        return 84;
+        return NULL;
     }
     for (int i = 0; i < MAP_SIZE; i++)
         free(csv[i]);
     free(csv);
-    return 0;
+    return calc;
 }
