@@ -28,6 +28,7 @@ menu_t *menu_create(void)
     menu->opts = malloc(sizeof(button_t));
     menu->start = malloc(sizeof(button_t));
     menu->back = malloc(sizeof(button_t));
+    menu->full = malloc(sizeof(button_t));
     menu->bg_txt = sfTexture_createFromFile("assets/menu/bg.png", 0);
     menu->start->txt = sfTexture_createFromFile("assets/menu/start750.png", 0);
     menu->opts->txt = sfTexture_createFromFile("assets/menu/option750.png", 0);
@@ -51,12 +52,19 @@ void init_button(menu_t *menu)
     sfSprite_setTexture(menu->back->sprt, menu->back->txt, sfTrue);
     menu->back->state = NONE;
     menu->back->rect = sfRectangleShape_create();
+    menu->full->txt = sfTexture_createFromFile("assets/menu/full750.png", 0);
+    menu->full->sprt = sfSprite_create();
+    sfSprite_setTexture(menu->full->sprt, menu->full->txt, sfTrue);
+    menu->full->state = NONE;
+    menu->full->rect = sfRectangleShape_create();
     menu->start->pos = (sfVector2f){1920 / 2, 1080 / 2};
     menu->opts->pos = (sfVector2f){1920 / 2, 1080 / 2 + 150};
     menu->back->pos = (sfVector2f){200, 900};
+    menu->full->pos = (sfVector2f){800, 400};
     menu->start->anim = (sfIntRect){0, 0, 250, 150};
     menu->opts->anim = (sfIntRect){0, 0, 250, 150};
     menu->back->anim = (sfIntRect){0, 0, 250, 150};
+    menu->full->anim = (sfIntRect){0, 0, 375, 150};
 }
 
 static void menu_do_event(sfEvent event, menu_t *menu,

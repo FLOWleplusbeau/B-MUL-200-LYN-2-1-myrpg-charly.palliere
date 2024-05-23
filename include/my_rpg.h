@@ -30,6 +30,7 @@ typedef struct menu_s {
     button_t *start;
     button_t *opts;
     button_t *back;
+    button_t *full;
 }menu_t;
 
 typedef struct settings_s {
@@ -47,7 +48,10 @@ settings_t *init_settings();
 
 void init_button(menu_t *menu);
 void button_event(button_t *button, sfEvent *event);
+
 void check_click(menu_t *menu, settings_t *settings, sfEvent event);
+sfBool is_hover(sfEvent *event, button_t *button);
+sfBool on_click(sfEvent *event, button_t *button);
 
 void game_loop(game_t *game, sfRenderWindow *window, sfEvent event);
 void menu_loop(menu_t *menu, sfEvent event, settings_t *settings);

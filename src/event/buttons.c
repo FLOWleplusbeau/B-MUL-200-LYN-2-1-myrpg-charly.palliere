@@ -19,7 +19,7 @@
 #include <SFML/Window/Mouse.h>
 #include <stdio.h>
 
-static sfBool is_hover(sfEvent *event, button_t *button)
+sfBool is_hover(sfEvent *event, button_t *button)
 {
     sfVector2i mouse = sfMouse_getPosition(NULL);
     sfFloatRect spriteBounds = sfSprite_getGlobalBounds(button->sprt);
@@ -31,7 +31,7 @@ static sfBool is_hover(sfEvent *event, button_t *button)
     return sfFalse;
 }
 
-static sfBool on_click(sfEvent *event, button_t *button)
+sfBool on_click(sfEvent *event, button_t *button)
 {
     sfVector2i mouse;
     sfFloatRect spriteBounds = sfSprite_getGlobalBounds(button->sprt);
