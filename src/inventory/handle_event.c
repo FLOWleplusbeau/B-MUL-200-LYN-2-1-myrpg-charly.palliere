@@ -65,7 +65,7 @@ static void click_fourth_slot(game_t *game, inventory_t *inventory,
     printf("(4) Item taken : %s\n", inventory->item_taked);
 }
 
-void call_first_slot(game_t *game, inventory_t *inventory,
+void call_first_slot_1920(game_t *game, inventory_t *inventory,
     sfVector2i mouse_pos)
 {
     if ((mouse_pos.x > 832 && mouse_pos.x < 915) &&
@@ -80,7 +80,7 @@ void call_first_slot(game_t *game, inventory_t *inventory,
         click_second_slot(game, inventory, mouse_pos);
 }
 
-void call_last_slot(game_t *game, inventory_t *inventory,
+void call_last_slot_1920(game_t *game, inventory_t *inventory,
     sfVector2i mouse_pos)
 {
     if ((mouse_pos.x > 1045 && mouse_pos.x < 1135) &&
@@ -100,8 +100,11 @@ int check_click_inv(game_t *game, inventory_t *inventory)
 {
     sfVector2i mouse_pos = sfMouse_getPositionRenderWindow(game->window);
 
-    call_first_slot(game, inventory, mouse_pos);
-    call_last_slot(game, inventory, mouse_pos);
+    printf("res : %d\n", sfRenderWindow_getSize(game->window).x);
+    if (sfRenderWindow_getSize(game->window).x == 1920) {
+        call_first_slot_1920(game, inventory, mouse_pos);
+        call_last_slot_1920(game, inventory, mouse_pos);
+    }
     return 0;
 }
 
