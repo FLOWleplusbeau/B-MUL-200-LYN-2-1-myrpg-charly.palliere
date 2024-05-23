@@ -5,7 +5,7 @@
 ** bullets
 */
 
-#include "../include/my_rpg.h"
+#include "../../include/my_rpg.h"
 #include <SFML/Graphics/Color.h>
 #include <SFML/Graphics/RenderWindow.h>
 #include <SFML/Graphics/Types.h>

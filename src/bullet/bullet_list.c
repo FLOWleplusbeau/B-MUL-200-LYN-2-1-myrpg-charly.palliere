@@ -5,7 +5,7 @@
 ** bullet_list
 */
 
-#include "../include/my_rpg.h"
+#include "../../include/my_rpg.h"
 #include <SFML/Graphics/RenderWindow.h>
 #include <SFML/Graphics/Types.h>
 #include <SFML/System/Clock.h>
