@@ -15,6 +15,11 @@
 
     #define MAX_BULLET_TIME 5000000
 
+enum bullet_type {
+    PLAYER_BULLET,
+    MOB_BULLET
+};
+
 typedef struct bullet_s {
     sfVector2f pos;
     sfRectangleShape *sprite;
@@ -24,6 +29,7 @@ typedef struct bullet_s {
     int speed;
     int damage;
     int id;
+    enum bullet_type type;
 }bullet_t;
 
 bullet_t *bullet_create(sfVector2f pos, sfVector2f direction,
@@ -31,6 +37,7 @@ bullet_t *bullet_create(sfVector2f pos, sfVector2f direction,
 void bullet_update(bullet_t *bullet);
 void bullet_display(bullet_t *bullet, sfRenderWindow *window);
 void bullet_destroy(bullet_t *bullet);
+void set_bullet_type(bullet_t *bullet, enum bullet_type type);
 
 typedef struct bullet_list_s {
     bullet_t *bullet;

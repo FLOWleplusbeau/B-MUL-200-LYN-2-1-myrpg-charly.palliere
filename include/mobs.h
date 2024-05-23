@@ -43,6 +43,7 @@ typedef struct mob_s {
     sfVector2f pos;
     sfVector2f last_pos;
     sfVector2f direction;
+    sfClock *shoot_clock;
     int speed;
     int alive;
 }mob_t;

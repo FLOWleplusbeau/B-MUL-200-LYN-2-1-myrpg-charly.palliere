@@ -6,6 +6,7 @@
 */
 
 #include "../include/my_rpg.h"
+#include <SFML/Graphics/Color.h>
 #include <SFML/Graphics/RenderWindow.h>
 #include <SFML/Graphics/Types.h>
 #include <SFML/System/Vector2.h>
@@ -27,7 +28,15 @@ bullet_t *bullet_create(sfVector2f pos, sfVector2f direction, int speed,
     bullet->speed = speed;
     bullet->damage = damage;
     bullet->clock = sfClock_create();
+    bullet->type = PLAYER_BULLET;
+    bullet->id = 0;
     return bullet;
+}
+
+void set_bullet_type(bullet_t *bullet, enum bullet_type type)
+{
+    bullet->type = type;
+    sfRectangleShape_setFillColor(bullet->sprite, sfGreen);
 }
 
 void bullet_update(bullet_t *bullet)

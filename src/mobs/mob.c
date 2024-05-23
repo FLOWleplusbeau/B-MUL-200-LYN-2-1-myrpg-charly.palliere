@@ -6,6 +6,7 @@
 */
 
 #include "../../include/my_rpg.h"
+#include <SFML/System/Clock.h>
 #include <SFML/System/Vector2.h>
 #include <stdlib.h>
 #include "../../include/utils.h"
@@ -37,6 +38,7 @@ mob_t *mob_create(sfVector2f pos)
     mob->speed = 1;
     mob->alive = 1;
     mob->texture_clock = sfClock_create();
+    mob->shoot_clock = sfClock_create();
     mob->last_pos = pos;
     mob_create_sprite(mob);
     return mob;
@@ -67,12 +69,29 @@ static void mob_move(mob_t *mob, player_t *player)
     mob->pos.y += mob->direction.y * mob->speed;
 }
 
+static void mob_shoot(mob_t *mob, game_t *game)
+{
+    bullet_t *bullet;
+    sfVector2f pos;
+    
+    if (sfClock_getElapsedTime(mob->shoot_clock).microseconds < 1000000)
+        return;
+    pos = (sfVector2f){
+        mob->pos.x + (MOB_TOTAL_WIDTH / 2),
+        mob->pos.y + (MOB_TOTAL_HEIGHT / 2)};
+    bullet = bullet_create(pos, mob->direction, 5, 1);
+    set_bullet_type(bullet, MOB_BULLET);
+    game->bullet_list = add_bullet_to_bullet_list(game->bullet_list, bullet);
+    sfClock_restart(mob->shoot_clock);
+}
+
 void mob_update(mob_t *mob, sfRenderWindow *window, game_t *game)
 {
     sfTime time = sfClock_getElapsedTime(mob->texture_clock);
     float seconds = sfTime_asSeconds(time);
 
     mob_move(mob, game->player);
+    mob_shoot(mob, game);
     mob_update_texture(mob);
     sfSprite_setPosition(mob->sprite, mob->pos);
     mob->hitbox = (sfIntRect){
