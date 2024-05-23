@@ -71,3 +71,5 @@ dkms.conf
 
 # Executables
 my_rpg
+
+.vscode

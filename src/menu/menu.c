@@ -21,23 +21,32 @@
 #include <stdio.h>
 #include <stdlib.h>
 
+static void def_bg(menu_t *menu)
+{
+    menu->bg_txt = sfTexture_createFromFile("assets/menu/bg.png", 0);
+    menu->load_txt = sfTexture_createFromFile("assets/menu/loading.png", 0);
+    menu->start->txt = sfTexture_createFromFile("assets/menu/start750.png", 0);
+    menu->opts->txt = sfTexture_createFromFile("assets/menu/option750.png", 0);
+    menu->bg_sprt = sfSprite_create();
+    menu->load_sprt = sfSprite_create();
+    menu->start->sprt = sfSprite_create();
+    menu->opts->sprt = sfSprite_create();
+    sfSprite_setTexture(menu->bg_sprt, menu->bg_txt, sfFalse);
+    sfSprite_setTexture(menu->load_sprt, menu->load_txt, sfFalse);
+    sfSprite_setTexture(menu->start->sprt, menu->start->txt, sfTrue);
+    sfSprite_setTexture(menu->opts->sprt, menu->opts->txt, sfTrue);
+}
+
 menu_t *menu_create(void)
 {
     menu_t *menu = malloc(sizeof(menu_t));
 
+    menu->load = 0;
     menu->opts = malloc(sizeof(button_t));
     menu->start = malloc(sizeof(button_t));
     menu->back = malloc(sizeof(button_t));
     menu->full = malloc(sizeof(button_t));
-    menu->bg_txt = sfTexture_createFromFile("assets/menu/bg.png", 0);
-    menu->start->txt = sfTexture_createFromFile("assets/menu/start750.png", 0);
-    menu->opts->txt = sfTexture_createFromFile("assets/menu/option750.png", 0);
-    menu->bg_sprt = sfSprite_create();
-    menu->start->sprt = sfSprite_create();
-    menu->opts->sprt = sfSprite_create();
-    sfSprite_setTexture(menu->bg_sprt, menu->bg_txt, sfFalse);
-    sfSprite_setTexture(menu->start->sprt, menu->start->txt, sfTrue);
-    sfSprite_setTexture(menu->opts->sprt, menu->opts->txt, sfTrue);
+    def_bg(menu);
     menu->start->state = NONE;
     menu->opts->state = NONE;
     menu->start->rect = sfRectangleShape_create();
@@ -105,11 +114,13 @@ static void draw_sprite(menu_t *menu, settings_t *settings)
     sfRenderWindow_drawSprite(settings->window, menu->quit->sprt, NULL);
 }
 
-static void menu_display(menu_t *menu, settings_t *settings)
+void menu_display(menu_t *menu, settings_t *settings)
 {
     sfRenderWindow_clear(settings->window, sfBlack);
     sfRenderWindow_drawSprite(settings->window, menu->bg_sprt, NULL);
     draw_sprite(menu, settings);
+    if (menu->load == 1)
+        sfRenderWindow_drawSprite(settings->window, menu->load_sprt, NULL);
     sfRenderWindow_display(settings->window);
 }
 
@@ -127,5 +138,7 @@ void menu_loop(menu_t *menu, sfEvent event, settings_t *settings)
 
 void menu_destroy(menu_t *menu)
 {
+    sfSprite_destroy(menu->load_sprt);
+    sfTexture_destroy(menu->load_txt);
     free(menu);
 }
