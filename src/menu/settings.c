@@ -107,16 +107,21 @@ static void settings_do_event(sfEvent event, settings_t *settings,
 
 static void draw_sprites(settings_t *settings, menu_t *menu)
 {
-    resize_item(settings->window, menu->maxRes->sprt, settings->org_size, menu->maxRes->org_pos);
+    resize_item(settings->window, menu->maxRes->sprt,
+        settings->org_size, menu->maxRes->org_pos);
     sfSprite_setTextureRect(menu->maxRes->sprt, menu->maxRes->anim);
     sfRenderWindow_drawSprite(settings->window, menu->maxRes->sprt, NULL);
-    resize_item(settings->window, menu->minRes->sprt, settings->org_size, menu->minRes->org_pos);
+    resize_item(settings->window, menu->minRes->sprt,
+        settings->org_size, menu->minRes->org_pos);
     sfSprite_setTextureRect(menu->minRes->sprt, menu->minRes->anim);
     sfRenderWindow_drawSprite(settings->window, menu->minRes->sprt, NULL);
-    resize_item(settings->window, menu->back->sprt, settings->org_size, menu->back->org_pos);
+    resize_item(settings->window, menu->back->sprt,
+        settings->org_size, menu->back->org_pos);
     sfSprite_setTextureRect(menu->back->sprt, menu->back->anim);
-    sfRenderWindow_drawSprite(settings->window, menu->back->sprt, NULL);
-    resize_item(settings->window, menu->full->sprt, settings->org_size, menu->full->org_pos);
+    sfRenderWindow_drawSprite(settings->window,
+        menu->back->sprt, NULL);
+    resize_item(settings->window, menu->full->sprt,
+        settings->org_size, menu->full->org_pos);
     sfSprite_setTextureRect(menu->full->sprt, menu->full->anim);
     sfRenderWindow_drawSprite(settings->window, menu->full->sprt, NULL);
 }

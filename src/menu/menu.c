@@ -91,13 +91,16 @@ static void menu_do_event(sfEvent event, menu_t *menu,
 
 static void draw_sprite(menu_t *menu, settings_t *settings)
 {
-    resize_item(settings->window, menu->start->sprt, settings->org_size, menu->start->org_pos);
+    resize_item(settings->window, menu->start->sprt,
+        settings->org_size, menu->start->org_pos);
     sfSprite_setTextureRect(menu->start->sprt, menu->start->anim);
     sfRenderWindow_drawSprite(settings->window, menu->start->sprt, NULL);
-    resize_item(settings->window, menu->opts->sprt, settings->org_size, menu->opts->org_pos);
+    resize_item(settings->window, menu->opts->sprt,
+        settings->org_size, menu->opts->org_pos);
     sfSprite_setTextureRect(menu->opts->sprt, menu->opts->anim);
     sfRenderWindow_drawSprite(settings->window, menu->opts->sprt, NULL);
-    resize_item(settings->window, menu->quit->sprt, settings->org_size, menu->quit->org_pos);
+    resize_item(settings->window, menu->quit->sprt,
+        settings->org_size, menu->quit->org_pos);
     sfSprite_setTextureRect(menu->quit->sprt, menu->quit->anim);
     sfRenderWindow_drawSprite(settings->window, menu->quit->sprt, NULL);
 }
