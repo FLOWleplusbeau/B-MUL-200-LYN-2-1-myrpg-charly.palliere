@@ -135,6 +135,7 @@ static void settings_display(sfEvent event, settings_t *settings, menu_t *menu)
 
     sfRenderWindow_clear(settings->window, sfBlack);
     sfSprite_setScale(menu->bg_sprt, (sfVector2f){scaleX, scaleY});
+    sfSprite_setScale(menu->load_sprt, (sfVector2f){scaleX, scaleY});
     sfRenderWindow_drawSprite(settings->window, menu->bg_sprt, NULL);
     draw_sprites(settings, menu);
     sfRenderWindow_display(settings->window);
