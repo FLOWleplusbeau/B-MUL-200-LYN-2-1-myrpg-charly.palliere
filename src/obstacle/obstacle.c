@@ -16,8 +16,8 @@ obstacle_t *obstacle_create(sfVector2f pos)
 
     obstacle->pos = pos;
     obstacle->sprite = sfRectangleShape_create();
-    obstacle->rect = (sfIntRect){pos.x, pos.y, 30, 30};
-    sfRectangleShape_setSize(obstacle->sprite, (sfVector2f){30, 30});
+    obstacle->rect = (sfIntRect){pos.x, pos.y, 48, 48};
+    sfRectangleShape_setSize(obstacle->sprite, (sfVector2f){48, 48});
     sfRectangleShape_setFillColor(obstacle->sprite, sfRed);
     sfRectangleShape_setPosition(obstacle->sprite, obstacle->pos);
     return obstacle;
