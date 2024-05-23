@@ -13,12 +13,27 @@
 #include <SFML/Graphics/Texture.h>
 #include <SFML/Graphics/Types.h>
 #include <SFML/Graphics/View.h>
+#include <SFML/System/Clock.h>
 #include <SFML/System/Vector2.h>
 #include <SFML/Window/Keyboard.h>
 #include <SFML/Window/Mouse.h>
 #include <stdio.h>
 #include <stdlib.h>
 
+
+inventory_t *create_inv(void)
+{
+    inventory_t *inventory;
+
+    inventory = malloc(sizeof(inventory_t));
+    inventory->is_open = 0;
+    inventory->inventory_texture = sfTexture_createFromFile(
+    "assets/inventory.png", NULL);
+    inventory->inventory_sprite = sfSprite_create();
+    inventory->inv_pressed_clock = sfClock_create();
+    inventory->slot_pressed_clock = sfClock_create();
+    return inventory;
+}
 
 game_t *game_create(sfRenderWindow *window)
 {
@@ -27,6 +42,7 @@ game_t *game_create(sfRenderWindow *window)
     game->map = gen_map();
     game->player = player_create((sfVector2f){4100, 6500});
     game->cam = camera_create(window, 1);
+    game->inventory = create_inv();
     game->bullet_list = NULL;
     game->obstacle_list = NULL;
     game->obstacle_list = add_obstacle_to_obstacle_list(game->obstacle_list,
@@ -43,9 +59,8 @@ static void game_do_event(sfRenderWindow* window, sfEvent event, game_t *game)
     }
     if (sfKeyboard_isKeyPressed(sfKeyEscape))
         sfRenderWindow_close(window);
-    if (sfMouse_isButtonPressed(sfMouseLeft))
-        player_handle_shoot(game->player, game);
-    player_handle_input(game->player, game);
+    player_handle_input(game->player, game, window);
+    handle_event_inv(game, window);
 }
 
 static void game_update(game_t *game, sfRenderWindow *window)

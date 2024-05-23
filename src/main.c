@@ -33,6 +33,7 @@ static int do_game(void)
         sfClose | sfFullscreen, 0);
     sfRenderWindow_setFramerateLimit(window, 60);
     game = game_create(window);
+    game->window = window;
     while (sfRenderWindow_isOpen(window)){
         game_loop(game, window, event);
     }

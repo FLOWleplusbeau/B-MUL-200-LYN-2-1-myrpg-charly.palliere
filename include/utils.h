@@ -10,5 +10,6 @@
     #define UTILS_H_
 
 sfVector2f vector_normalize(sfVector2f vector);
+float vector_get_angle(sfVector2f vector);
 
 #endif /* !UTILS_H_ */
