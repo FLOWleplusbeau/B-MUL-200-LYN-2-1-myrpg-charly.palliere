@@ -28,10 +28,18 @@ inventory_t *create_inv(void)
     inventory = malloc(sizeof(inventory_t));
     inventory->is_open = 0;
     inventory->inventory_texture = sfTexture_createFromFile(
-    "assets/inventory.png", NULL);
+        "/home/charly/Documents/B-MUL-200-LYN-2-1-myrpg-charly.palliere/"
+        "assets/inventory.png", NULL);
     inventory->inventory_sprite = sfSprite_create();
     inventory->inv_pressed_clock = sfClock_create();
     inventory->slot_pressed_clock = sfClock_create();
+    inventory->slot_one = "pistol";
+    inventory->slot_two = NULL;
+    inventory->slot_tree = NULL;
+    inventory->slot_four = NULL;
+    inventory->item_taked = NULL;
+    inventory->slot_taken = 0;
+    inventory->is_taked = 0;
     return inventory;
 }
 
@@ -78,6 +86,8 @@ void game_display(game_t *game, sfRenderWindow *window)
     obj_disp(window, game);
     mob_list_display(game->mob_list, window);
     display_bullet_list(game->bullet_list, window);
+    if (game->inventory->is_open == 1)
+        render_inventory(game, game->inventory, window);
     sfRenderWindow_display(window);
 }
 

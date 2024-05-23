@@ -30,6 +30,10 @@ typedef struct inventory_s {
     char *slot_two;
     char *slot_tree;
     char *slot_four;
+
+    int is_taked;
+    int slot_taken;
+    char *item_taked;
 } inventory_t;
 
 void render_inventory(game_t *game, inventory_t *inventory,
