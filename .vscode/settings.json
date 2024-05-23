@@ -1,0 +1,6 @@
+{
+    "files.associations": {
+        "my_rpg.h": "c",
+        "keyboard.h": "c"
+    }
+}

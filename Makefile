@@ -14,17 +14,28 @@ SRC	=	src/main.c	\
 		src/camera.c	\
 		src/bullets.c	\
 		src/bullet_list.c	\
+		src/bullet/bullets.c	\
+		src/bullet/bullet_list.c	\
+		src/bullet/collision.c	\
+		src/map/tiling.c	\
+		src/map/maping.c	\
+		src/map/def_collisions.c	\
+		src/map/map.c	\
 		src/gun/gun.c	\
 		src/gun/blueprint.c	\
 		src/obstacle/obstacle.c	\
 		src/obstacle/obstacle_list.c	\
 		src/obstacle/collision.c	\
+
 		src/event/buttons.c	\
 		src/event/resolution.c	\
 		src/menu/menu.c	\
 		src/menu/settings.c	\
 		src/inventory/handle_event.c	\
 		src/inventory/render_inventory.c	\
+		src/mobs/mob.c	\
+		src/mobs/mob_list.c	\
+
 
 NAME = my_rpg
 

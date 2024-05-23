@@ -13,18 +13,42 @@
 #include "obstacle.h"
 #include "inventory.h"
 #include "gun.h"
+#include "mobs.h"
+#include "utils.h"
 #include <SFML/Graphics/Types.h>
 #include <SFML/System/Vector2.h>
 #include <SFML/Window/VideoMode.h>
+#include <stdlib.h>
+#include <stdio.h>
+#include <math.h>
 
 #ifndef MY_HUNTER_H_
     #define MY_HUNTER_H_
 
+    #include <unistd.h>
+    #include <stdlib.h>
+    #include <stdio.h>
+    #include <fcntl.h>
+    #include <sys/stat.h>
+    #include <SFML/Graphics/Types.h>
+    #include <SFML/Audio.h>
+    #include <SFML/Graphics.h>
+    #include <SFML/Window/Window.h>
+
+    #include "my.h"
+    #include "map.h"
+    #include "camera.h"
+    #include "mylist.h"
+    #include "player.h"
+    #include "bullet.h"
+
 typedef struct game_s {
+    map_t *map;
     player_t *player;
     cam_t *cam;
     bullet_list_t *bullet_list;
     obstacle_list_t *obstacle_list;
+    mob_list_t *mob_list;
     inventory_t *inventory;
     sfRenderWindow *window;
 }game_t;
@@ -70,6 +94,7 @@ void game_loop(game_t *game, sfRenderWindow *window, sfEvent event);
 void menu_loop(menu_t *menu, sfEvent event, settings_t *settings);
 void settings_loop(settings_t *settings, sfEvent event, menu_t *menu);
 
+void game_display(game_t *game, sfRenderWindow *window);
 void game_destroy(game_t *game);
 void menu_destroy(menu_t *menu);
 
