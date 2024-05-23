@@ -40,24 +40,31 @@ static void player_handle_reload(player_t *player)
 void handle_inventory(inventory_t *inventory)
 {
     if (sfKeyboard_isKeyPressed(sfKeyE)) {
-        if (inventory->is_open == 1 && (sfClock_getElapsedTime(inventory->inv_pressed_clock).microseconds > 100000)) {
+        if (inventory->is_open == 1 &&
+        (sfClock_getElapsedTime(inventory->inv_pressed_clock).microseconds
+        > 100000)) {
             sfClock_restart(inventory->inv_pressed_clock);
             inventory->is_open = 0;
-        } if ((inventory->is_open == 0) && (sfClock_getElapsedTime(inventory->inv_pressed_clock).microseconds > 100000)) {
+        }
+        if ((inventory->is_open == 0) &&
+        (sfClock_getElapsedTime(inventory->inv_pressed_clock).microseconds
+        > 100000)) {
             sfClock_restart(inventory->inv_pressed_clock);
             inventory->is_open = 1;
         }
     }
 }
 
-void player_handle_input(player_t *player, game_t *game, sfRenderWindow *window)
+void player_handle_input(player_t *player, game_t *game,
+    sfRenderWindow *window)
 {
     if (!(game->inventory->is_open == 1))
         player_handle_movement(player);
     if (!(game->inventory->is_open == 1))
         player_handle_reload(player);
     handle_inventory(game->inventory);
-    if (sfKeyboard_isKeyPressed(sfKeySpace) || sfMouse_isButtonPressed(sfMouseLeft))
+    if (sfKeyboard_isKeyPressed(sfKeySpace) ||
+    sfMouse_isButtonPressed(sfMouseLeft))
         if (!(game->inventory->is_open == 1))
             player_handle_shoot(player, game);
 }
