@@ -19,7 +19,7 @@ void check_collision_bullet_mob(game_t *game)
 {
     bullet_list_t *current = game->bullet_list;
     bullet_list_t *next;
-    mob_list_t *current_mob = game->mob_list;
+    mob_list_t *current_mob;
     mob_list_t *next_mob;
 
     while (current != NULL) {
@@ -28,6 +28,7 @@ void check_collision_bullet_mob(game_t *game)
             current = next;
             continue;
         }
+        current_mob = game->mob_list;
         while (current_mob != NULL) {
             next_mob = current_mob->next;
             collision_bullet_mob(game, current->bullet, current_mob->mob);
@@ -48,7 +49,7 @@ void check_collision_bullet_obstacle(game_t *game)
 {
     bullet_list_t *current = game->bullet_list;
     bullet_list_t *next;
-    obstacle_list_t *current_obstacle = game->obstacle_list;
+    obstacle_list_t *current_obstacle;
     obstacle_list_t *next_obstacle;
 
     while (current != NULL) {
@@ -57,6 +58,7 @@ void check_collision_bullet_obstacle(game_t *game)
             current = next;
             continue;
         }
+        current_obstacle = game->obstacle_list;
         while (current_obstacle != NULL) {
             next_obstacle = current_obstacle->next;
             collision_bullet_obstcle(game, current->bullet,

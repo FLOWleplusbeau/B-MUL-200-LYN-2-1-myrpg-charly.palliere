@@ -115,7 +115,7 @@ void gun_shoot(gun_t *gun, game_t *game)
         return;
     sfClock_restart(gun->clock);
     bullet = bullet_create(gun->pos, gun->direction,
-        5, gun->damage);
+        gun->bullet_speed, gun->damage);
     game->bullet_list = add_bullet_to_bullet_list(game->bullet_list, bullet);
     gun->ammo--;
 }
