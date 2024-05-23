@@ -38,6 +38,7 @@ typedef struct menu_s {
     button_t *full;
     button_t *maxRes;
     button_t *minRes;
+    button_t *quit;
 }menu_t;
 
 typedef struct settings_s {

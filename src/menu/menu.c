@@ -84,6 +84,7 @@ static void menu_do_event(sfEvent event, menu_t *menu,
             sfRenderWindow_close(settigs->window);
         button_event(menu->start, &event);
         button_event(menu->opts, &event);
+        button_event(menu->quit, &event);
         check_click(menu, settigs, event);
     }
 }
@@ -96,6 +97,9 @@ static void draw_sprite(menu_t *menu, settings_t *settings)
     resize_item(settings->window, menu->opts->sprt, settings->org_size, menu->opts->org_pos);
     sfSprite_setTextureRect(menu->opts->sprt, menu->opts->anim);
     sfRenderWindow_drawSprite(settings->window, menu->opts->sprt, NULL);
+    resize_item(settings->window, menu->quit->sprt, settings->org_size, menu->quit->org_pos);
+    sfSprite_setTextureRect(menu->quit->sprt, menu->quit->anim);
+    sfRenderWindow_drawSprite(settings->window, menu->quit->sprt, NULL);
 }
 
 static void menu_display(menu_t *menu, settings_t *settings)

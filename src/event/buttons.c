@@ -53,6 +53,9 @@ void check_click(menu_t *menu, settings_t *settings, sfEvent event)
     if (menu->opts->state == PRESSED) {
         settings_loop(settings, event, menu);
     }
+    if (menu->quit->state == PRESSED) {
+        sfRenderWindow_destroy(settings->window);
+    }
 }
 
 void button_event(button_t *button, sfEvent *event)

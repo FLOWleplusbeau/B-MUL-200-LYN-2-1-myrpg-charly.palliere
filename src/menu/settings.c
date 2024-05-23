@@ -35,6 +35,14 @@ void init_settings_next(menu_t *menu)
     menu->minRes->org_pos = (sfVector2f){1250, 600};
     menu->maxRes->anim = (sfIntRect){250, 0, 250, 150};
     menu->minRes->anim = (sfIntRect){0, 0, 250, 150};
+    menu->quit = malloc(sizeof(button_t));
+    menu->quit->txt = sfTexture_createFromFile("assets/menu/quit750.png", 0);
+    menu->quit->sprt = sfSprite_create();
+    sfSprite_setTexture(menu->quit->sprt, menu->quit->txt, sfTrue);
+    menu->quit->state = NONE;
+    menu->quit->org_pos = (sfVector2f){850, 800};
+    menu->quit->pos = (sfVector2f){850, 800};
+    menu->quit->anim = (sfIntRect){0, 0, 250, 150};
 }
 
 settings_t *init_settings(menu_t *menu)
