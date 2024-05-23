@@ -15,6 +15,7 @@
 #include "gun.h"
 #include <SFML/Graphics/Types.h>
 #include <SFML/System/Vector2.h>
+#include <SFML/Window/VideoMode.h>
 
 #ifndef MY_HUNTER_H_
     #define MY_HUNTER_H_
@@ -35,11 +36,13 @@ typedef struct menu_s {
     button_t *opts;
     button_t *back;
     button_t *full;
+    button_t *maxRes;
+    button_t *minRes;
 }menu_t;
 
 typedef struct settings_s {
     sfRenderWindow *window;
-    sfVector2u size;
+    sfVideoMode size;
     sfBool isFull;
     int sound;
     int music;
@@ -48,13 +51,14 @@ typedef struct settings_s {
 
 game_t *game_create(sfRenderWindow *window);
 menu_t *menu_create(void);
-settings_t *init_settings();
+settings_t *init_settings(menu_t *menu);
 
 void init_button(menu_t *menu);
 void button_event(button_t *button, sfEvent *event);
 int do_game(settings_t *settings, sfEvent event);
 
 void check_click(menu_t *menu, settings_t *settings, sfEvent event);
+void check_resolution(menu_t *menu, settings_t *settings, sfEvent *event);
 sfBool is_hover(sfEvent *event, button_t *button);
 sfBool on_click(sfEvent *event, button_t *button);
 

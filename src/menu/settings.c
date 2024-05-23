@@ -8,6 +8,7 @@
 #include "../../include/my_rpg.h"
 #include <SFML/Config.h>
 #include <SFML/Graphics/Color.h>
+#include <SFML/Graphics/Rect.h>
 #include <SFML/Graphics/RectangleShape.h>
 #include <SFML/Graphics/RenderTexture.h>
 #include <SFML/Graphics/RenderWindow.h>
@@ -22,14 +23,30 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-settings_t *init_settings(void)
+settings_t *init_settings(menu_t *menu)
 {
     settings_t *settings = (settings_t *)malloc(sizeof(settings_t));
 
-    settings->size = (sfVector2u){1920, 1080};
+    menu->maxRes = malloc(sizeof(button_t));
+    menu->minRes = malloc(sizeof(button_t));
+    settings->size = (sfVideoMode){1920, 1080, 32};
     settings->isFull = sfFalse;
     settings->music = 50;
     settings->sound = 50;
+    menu->maxRes->txt = sfTexture_createFromFile("assets/menu/1920_500.png", 0);
+    menu->minRes->txt = sfTexture_createFromFile("assets/menu/1280_500.png", 0);
+    menu->maxRes->sprt = sfSprite_create();
+    menu->minRes->sprt = sfSprite_create();
+    sfSprite_setTexture(menu->maxRes->sprt, menu->maxRes->txt, sfTrue);
+    sfSprite_setTexture(menu->minRes->sprt, menu->minRes->txt, sfTrue);
+    menu->maxRes->state = PRESSED;
+    menu->minRes->state = NONE;
+    menu->maxRes->rect = sfRectangleShape_create();
+    menu->minRes->rect = sfRectangleShape_create();
+    menu->maxRes->pos = (sfVector2f){500, 600};
+    menu->minRes->pos = (sfVector2f){1300, 600};
+    menu->maxRes->anim = (sfIntRect){250, 0, 250, 150};
+    menu->minRes->anim = (sfIntRect){0, 0, 250, 150};
     return settings;
 }
 
@@ -40,7 +57,7 @@ static void settings_update(sfEvent *event, settings_t *settings, menu_t *menu)
             settings->isFull = 1;
             menu->full->state = PRESSED;
             sfRenderWindow_destroy(settings->window);
-            settings->window = sfRenderWindow_create((sfVideoMode){settings->size.x, settings->size.y, 32}, "Space Breakout", sfFullscreen, 0);
+            settings->window = sfRenderWindow_create(settings->size, "Space Breakout", sfFullscreen, 0);
             sfRenderWindow_setFramerateLimit(settings->window, 60);
             menu->full->anim.left = 375;
             return;
@@ -49,7 +66,7 @@ static void settings_update(sfEvent *event, settings_t *settings, menu_t *menu)
             settings->isFull = 0;
             menu->full->state = NONE;
             sfRenderWindow_destroy(settings->window);
-            settings->window = sfRenderWindow_create((sfVideoMode){settings->size.x, settings->size.y, 32}, "Space Breakout", sfClose, 0);
+            settings->window = sfRenderWindow_create(settings->size, "Space Breakout", sfClose, 0);
             sfRenderWindow_setFramerateLimit(settings->window, 60);
             menu->full->anim.left = 0;
             return;
@@ -64,11 +81,18 @@ static void settings_do_event(sfEvent event, settings_t *settings, menu_t *menu)
             sfRenderWindow_close(settings->window);
         button_event(menu->back, &event);
         settings_update(&event, settings, menu);
+        check_resolution(menu, settings, &event);
     }
 }
 
 static void draw_sprites(settings_t *settings, menu_t *menu)
 {
+    sfSprite_setPosition(menu->maxRes->sprt, menu->maxRes->pos);
+    sfSprite_setTextureRect(menu->maxRes->sprt, menu->maxRes->anim);
+    sfRenderWindow_drawSprite(settings->window, menu->maxRes->sprt, NULL);
+    sfSprite_setPosition(menu->minRes->sprt, menu->minRes->pos);
+    sfSprite_setTextureRect(menu->minRes->sprt, menu->minRes->anim);
+    sfRenderWindow_drawSprite(settings->window, menu->minRes->sprt, NULL);
     sfSprite_setPosition(menu->back->sprt, menu->back->pos);
     sfSprite_setTextureRect(menu->back->sprt, menu->back->anim);
     sfRenderWindow_drawSprite(settings->window, menu->back->sprt, NULL);
