@@ -55,8 +55,14 @@ player_t *player_create(sfVector2f pos)
 
 void player_display(player_t *player, sfRenderWindow *window)
 {
-    sfRenderWindow_drawSprite(window, player->sprite, NULL);
+    float angle;
+
     if (player->gun != NULL)
+        angle = vector_get_angle(player->gun->direction);
+    if (player->gun != NULL && angle < 0)
+        sfRenderWindow_drawSprite(window, player->gun->sprite, NULL);
+    sfRenderWindow_drawSprite(window, player->sprite, NULL);
+    if (player->gun != NULL && angle >= 0)
         sfRenderWindow_drawSprite(window, player->gun->sprite, NULL);
 }
 

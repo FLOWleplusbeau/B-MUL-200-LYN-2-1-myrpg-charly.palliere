@@ -52,19 +52,12 @@ static void gun_update_direction(gun_t *gun, sfVector2f pos,
 {
     sfVector2f view_center = sfView_getCenter(view);
     sfVector2f view_size = sfView_getSize(view);
-    float angle;
 
     mouse_pos.x += view_center.x - view_size.x / 2;
     mouse_pos.y += view_center.y - view_size.y / 2;
     gun->direction.x = mouse_pos.x - pos.x;
     gun->direction.y = mouse_pos.y - pos.y;
     gun->direction = vector_normalize(gun->direction);
-    angle = vector_get_angle(gun->direction);
-    sfSprite_setRotation(gun->sprite, angle);
-    if (angle > 90 || angle < -90)
-        sfSprite_setScale(gun->sprite, (sfVector2f){1, -1});
-    else
-        sfSprite_setScale(gun->sprite, (sfVector2f){1, 1});
 }
 
 static void gun_update_reload(gun_t *gun)
@@ -81,6 +74,19 @@ static void gun_update_reload(gun_t *gun)
     }
 }
 
+static void gun_update_sprite(gun_t *gun)
+{
+    float angle;
+
+    sfSprite_setPosition(gun->sprite, gun->pos);
+    angle = vector_get_angle(gun->direction);
+    sfSprite_setRotation(gun->sprite, angle);
+    if (angle > 90 || angle < -90)
+        sfSprite_setScale(gun->sprite, (sfVector2f){1, -1});
+    else
+        sfSprite_setScale(gun->sprite, (sfVector2f){1, 1});
+}
+
 void gun_update(gun_t *gun, sfVector2f player_pos,
     sfVector2f mouse_pos, sfView *view)
 {
@@ -90,8 +96,8 @@ void gun_update(gun_t *gun, sfVector2f player_pos,
     gun->pos = (sfVector2f){
         player_pos.x + gun->direction.x * 40,
         player_pos.y + gun->direction.y * 40};
-    sfSprite_setPosition(gun->sprite, gun->pos);
     gun_update_reload(gun);
+    gun_update_sprite(gun);
 }
 
 void gun_destroy(gun_t *gun)
