@@ -18,6 +18,18 @@ static void tiles_disp(sfRenderWindow *window, tile_list_t *map)
     }
 }
 
+void obj_disp(sfRenderWindow *window, game_t *game)
+{
+    tile_list_t *current = game->map->obj_c;
+    tile_list_t *prev = current;
+
+    while (current != NULL) {
+        if (sfSprite_getPosition(current->tile).y > game->player->pos.y - 2)
+            sfRenderWindow_drawSprite(window, current->tile, NULL);
+        current = current->next;
+    }
+}
+
 void map_display(game_t *game, sfRenderWindow *window)
 {
     tiles_disp(window, game->map->calcu);
