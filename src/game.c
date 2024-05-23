@@ -27,11 +27,18 @@ inventory_t *create_inv(void)
     inventory = malloc(sizeof(inventory_t));
     inventory->is_open = 0;
     inventory->inventory_texture = sfTexture_createFromFile(
-    "/home/charly/Documents/B-MUL-200-LYN-2-1-myrpg-charly.palliere/"
-    "assets/inventory.png", NULL);
+        "/home/charly/Documents/B-MUL-200-LYN-2-1-myrpg-charly.palliere/"
+        "assets/inventory.png", NULL);
     inventory->inventory_sprite = sfSprite_create();
     inventory->inv_pressed_clock = sfClock_create();
     inventory->slot_pressed_clock = sfClock_create();
+    inventory->slot_one = "pistol";
+    inventory->slot_two = NULL;
+    inventory->slot_tree = NULL;
+    inventory->slot_four = NULL;
+    inventory->item_taked = NULL;
+    inventory->slot_taken = 0;
+    inventory->is_taked = 0;
     return inventory;
 }
 
