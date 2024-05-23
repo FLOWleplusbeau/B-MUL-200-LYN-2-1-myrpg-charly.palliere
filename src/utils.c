@@ -18,3 +18,8 @@ sfVector2f vector_normalize(sfVector2f vector)
     }
     return vector;
 }
+
+float vector_get_angle(sfVector2f vector)
+{
+    return atan2(vector.y, vector.x) * 180 / M_PI;
+}

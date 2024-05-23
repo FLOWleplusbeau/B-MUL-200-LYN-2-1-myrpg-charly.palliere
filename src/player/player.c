@@ -48,14 +48,22 @@ player_t *player_create(sfVector2f pos)
     player->alive = 1;
     player->texture_clock = sfClock_create();
     player->last_pos = pos;
-    player->gun = gun_create(get_gun_blueprint("pistol"));
+    player->gun = gun_create(get_gun_blueprint("sniper"));
     player_create_sprite(player, pos);
     return player;
 }
 
 void player_display(player_t *player, sfRenderWindow *window)
 {
+    float angle;
+
+    if (player->gun != NULL)
+        angle = vector_get_angle(player->gun->direction);
+    if (player->gun != NULL && angle < 0)
+        sfRenderWindow_drawSprite(window, player->gun->sprite, NULL);
     sfRenderWindow_drawSprite(window, player->sprite, NULL);
+    if (player->gun != NULL && angle >= 0)
+        sfRenderWindow_drawSprite(window, player->gun->sprite, NULL);
 }
 
 void player_set_pos(player_t *player, sfVector2f pos)
