@@ -43,8 +43,9 @@ game_t *game_create(sfRenderWindow *window)
     game->inventory = create_inv();
     game->bullet_list = NULL;
     game->obstacle_list = NULL;
-    game->obstacle_list = add_obstacle_to_obstacle_list(game->obstacle_list,
-        obstacle_create((sfVector2f){230, 230}));
+    game->mob_list = NULL;
+    game->mob_list = add_mob_to_mob_list(game->mob_list,
+        mob_create((sfVector2f){300, 300}));
     return game;
 }
 
@@ -54,6 +55,7 @@ static void game_display(game_t *game, sfRenderWindow *window)
     sfRenderWindow_setView(window, game->cam->view);
     player_display(game->player, window);
     obstacle_list_display(game->obstacle_list, window);
+    mob_list_display(game->mob_list, window);
     display_bullet_list(game->bullet_list, window);
     render_inventory(game, game->inventory, window);
     sfRenderWindow_display(window);
@@ -77,6 +79,7 @@ static void game_update(game_t *game, sfRenderWindow *window)
     check_collision_player_obstacle(game->player, game->obstacle_list);
     camera_update(game->cam, game->player->pos, window);
     game->bullet_list = update_bullet_list(game->bullet_list);
+    mob_list_update(game->mob_list, window, game);
 }
 
 void game_loop(game_t *game, sfRenderWindow *window, sfEvent event)
@@ -93,6 +96,7 @@ void game_destroy(game_t *game)
     player_destroy(game->player);
     destroy_bullet_list(game->bullet_list);
     obstacle_list_destroy(game->obstacle_list);
+    mob_list_destroy(game->mob_list);
     camera_destroy(game->cam);
     free(game);
 }

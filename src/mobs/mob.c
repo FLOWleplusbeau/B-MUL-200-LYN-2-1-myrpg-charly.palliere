@@ -1,0 +1,95 @@
+/*
+** EPITECH PROJECT, 2024
+** B-MUL-200-LYN-2-1-myrpg-charly.palliere
+** File description:
+** mobs
+*/
+
+#include "../../include/my_rpg.h"
+#include <SFML/System/Vector2.h>
+#include <stdlib.h>
+#include "../../include/utils.h"
+
+static void mob_create_sprite(mob_t *mob)
+{
+    int h_ratio = MOB_TOTAL_HEIGHT / MOB_TEXTURE_HEIGHT;
+    int w_ratio = MOB_TOTAL_WIDTH / MOB_TEXTURE_WIDTH;
+
+    mob->sprite = sfSprite_create();
+    mob->texture = sfTexture_createFromFile("assets/slime.png", NULL);
+    sfSprite_setTexture(mob->sprite, mob->texture, sfFalse);
+    mob->texture_rect = (sfIntRect){0, 0,
+        MOB_TEXTURE_WIDTH, MOB_TEXTURE_HEIGHT};
+    sfSprite_setTextureRect(mob->sprite, mob->texture_rect);
+    sfSprite_setScale(mob->sprite, (sfVector2f){w_ratio, h_ratio});
+    mob->hitbox = (sfIntRect){
+        mob->pos.x + (MOB_TOTAL_WIDTH / 4),
+        mob->pos.y + (MOB_TOTAL_HEIGHT / 4),
+        MOB_TOTAL_WIDTH / 2, MOB_TOTAL_HEIGHT / 2};
+
+}
+
+mob_t *mob_create(sfVector2f pos)
+{
+    mob_t *mob = malloc(sizeof(mob_t));
+
+    mob->pos = pos;
+    mob->speed = 1;
+    mob->alive = 1;
+    mob->texture_clock = sfClock_create();
+    mob->last_pos = pos;
+    mob_create_sprite(mob);
+    return mob;
+}
+
+static void mob_update_texture(mob_t *mob)
+{
+    sfTime time = sfClock_getElapsedTime(mob->texture_clock);
+    float seconds = sfTime_asSeconds(time);
+
+    if (seconds > 0.1) {
+        mob->texture_rect.left += MOB_TEXTURE_WIDTH;
+        if (mob->texture_rect.left == MOB_TEXTURE_WIDTH * 6)
+            mob->texture_rect.left = 0;
+        if (mob->texture_rect.left >= MOB_TEXTURE_WIDTH * 9)
+            mob->texture_rect.left = 0;
+        sfSprite_setTextureRect(mob->sprite, mob->texture_rect);
+        sfClock_restart(mob->texture_clock);
+    }
+}
+
+static void mob_move(mob_t *mob, player_t *player)
+{
+    mob->direction.x = player->pos.x - mob->pos.x;
+    mob->direction.y = player->pos.y - mob->pos.y;
+    mob->direction = vector_normalize(mob->direction);
+    mob->pos.x += mob->direction.x * mob->speed;
+    mob->pos.y += mob->direction.y * mob->speed;
+}
+
+void mob_update(mob_t *mob, sfRenderWindow *window, game_t *game)
+{
+    sfTime time = sfClock_getElapsedTime(mob->texture_clock);
+    float seconds = sfTime_asSeconds(time);
+
+    mob_move(mob, game->player);
+    mob_update_texture(mob);
+    sfSprite_setPosition(mob->sprite, mob->pos);
+    mob->hitbox = (sfIntRect){
+        mob->pos.x + (MOB_TOTAL_WIDTH / 4),
+        mob->pos.y + (MOB_TOTAL_HEIGHT / 4),
+        MOB_TOTAL_WIDTH / 2, MOB_TOTAL_HEIGHT / 2};
+}
+
+void mob_display(mob_t *mob, sfRenderWindow *window)
+{
+    sfRenderWindow_drawSprite(window, mob->sprite, NULL);
+}
+
+void mob_destroy(mob_t *mob)
+{
+    sfSprite_destroy(mob->sprite);
+    sfTexture_destroy(mob->texture);
+    sfClock_destroy(mob->texture_clock);
+    free(mob);
+}

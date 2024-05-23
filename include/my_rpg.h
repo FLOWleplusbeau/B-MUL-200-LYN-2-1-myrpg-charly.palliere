@@ -11,7 +11,11 @@
 #include "obstacle.h"
 #include "inventory.h"
 #include "gun.h"
+#include "mobs.h"
 #include <SFML/Graphics/Types.h>
+#include <stdlib.h>
+#include <stdio.h>
+#include <math.h>
 
 #ifndef MY_HUNTER_H_
     #define MY_HUNTER_H_
@@ -21,6 +25,7 @@ typedef struct game_s {
     cam_t *cam;
     bullet_list_t *bullet_list;
     obstacle_list_t *obstacle_list;
+    mob_list_t *mob_list;
     inventory_t *inventory;
     sfRenderWindow *window;
 }game_t;

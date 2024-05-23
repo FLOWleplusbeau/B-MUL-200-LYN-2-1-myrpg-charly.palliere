@@ -21,6 +21,8 @@ SRC	=	src/main.c	\
 		src/obstacle/collision.c	\
 		src/inventory/handle_event.c	\
 		src/inventory/render_inventory.c	\
+		src/mobs/mob.c	\
+		src/mobs/mob_list.c	\
 
 NAME = my_rpg
 

@@ -8,16 +8,6 @@
 #include "../../include/my_rpg.h"
 #include "../../include/player.h"
 #include "../../include/utils.h"
-#include <SFML/Config.h>
-#include <SFML/Graphics/Color.h>
-#include <SFML/Graphics/RectangleShape.h>
-#include <SFML/Graphics/RenderWindow.h>
-#include <SFML/Graphics/Sprite.h>
-#include <SFML/Graphics/Texture.h>
-#include <SFML/Graphics/Types.h>
-#include <SFML/System/Clock.h>
-#include <SFML/System/Vector2.h>
-#include <SFML/Window/Keyboard.h>
 #include <stdio.h>
 #include <stdlib.h>
 
