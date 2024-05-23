@@ -41,7 +41,7 @@ game_t *game_create(sfRenderWindow *window)
 
     game->map = gen_map();
     game->player = player_create((sfVector2f){4100, 6500});
-    game->cam = camera_create(window, 1);
+    game->cam = camera_create(window, 2);
     game->inventory = create_inv();
     game->bullet_list = NULL;
     game->obstacle_list = NULL;
@@ -66,6 +66,17 @@ static void game_do_event(sfRenderWindow* window, sfEvent event, game_t *game)
     handle_event_inv(game, window);
 }
 
+void game_display(game_t *game, sfRenderWindow *window)
+{
+    sfRenderWindow_clear(window, sfBlack);
+    sfRenderWindow_setView(window, game->cam->view);
+    map_display(game, window);
+    player_display(game->player, window);
+    mob_list_display(game->mob_list, window);
+    display_bullet_list(game->bullet_list, window);
+    sfRenderWindow_display(window);
+}
+
 static void game_update(game_t *game, sfRenderWindow *window)
 {
     player_update(game->player, window, game->cam->view);
@@ -85,24 +96,6 @@ void game_loop(game_t *game, sfRenderWindow *window, sfEvent event)
         game_update(game, window);
         game_display(game, window);
     }
-}
-
-static void tiles_destroying(tile_list_t *map)
-{
-    tile_list_t *current = map;
-
-    while (current != NULL) {
-        sfSprite_destroy(current->tile);
-        current = current->next;
-    }
-}
-
-static void map_destroy(game_t *game)
-{
-    tiles_destroying(game->map->calcu);
-    tiles_destroying(game->map->lab2);
-    tiles_destroying(game->map->lab);
-    tiles_destroying(game->map->obj_c);
 }
 
 void game_destroy(game_t *game)

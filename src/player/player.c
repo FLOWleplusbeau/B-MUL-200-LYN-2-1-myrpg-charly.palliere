@@ -116,11 +116,6 @@ static void player_update_texture_rect(player_t *player)
 
 void player_update(player_t *player, sfRenderWindow *window, sfView *view)
 {
-    sfVector2f mouse_pos = (sfVector2f){
-        sfMouse_getPositionRenderWindow(window).x,
-        sfMouse_getPositionRenderWindow(window).y
-    };
-
     if (sfClock_getElapsedTime(player->texture_clock).microseconds > 100000){
         player_update_texture_rect(player);
         sfClock_restart(player->texture_clock);
@@ -130,7 +125,7 @@ void player_update(player_t *player, sfRenderWindow *window, sfView *view)
             player->pos.y + player->speed * player->direction.y});
     sfSprite_setPosition(player->sprite, player->pos);
     if (player->gun != NULL)
-        gun_update(player->gun, player->pos, mouse_pos, view);
+        gun_update(player->gun, player->pos, window, view);
 }
 
 void player_destroy(player_t *player)

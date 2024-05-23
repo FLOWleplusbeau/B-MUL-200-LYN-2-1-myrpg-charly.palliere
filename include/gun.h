@@ -44,8 +44,8 @@ typedef struct gun_s {
 } gun_t;
 
 gun_t *gun_create(gun_blueprint_t *blueprint);
-void gun_update(gun_t *gun, sfVector2f playe_pos,
-    sfVector2f mouse_pos, sfView *view);
+void gun_update(gun_t *gun, sfVector2f player_pos,
+    sfRenderWindow *window, sfView *view);
 void gun_destroy(gun_t *gun);
 void gun_shoot(gun_t *gun, game_t *game);
 

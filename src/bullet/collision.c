@@ -55,10 +55,6 @@ void check_collision_bullet_obstacle(game_t *game)
 
     while (current != NULL) {
         next = current->next;
-        if (current->bullet->type != PLAYER_BULLET){
-            current = next;
-            continue;
-        }
         current_obstacle = game->obstacle_list;
         while (current_obstacle != NULL) {
             next_obstacle = current_obstacle->next;

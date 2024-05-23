@@ -48,13 +48,14 @@ gun_t *gun_create(gun_blueprint_t *blueprint)
 }
 
 static void gun_update_direction(gun_t *gun, sfVector2f pos,
-    sfVector2f mouse_pos, sfView *view)
+    sfView *view, sfRenderWindow *window)
 {
-    sfVector2f view_center = sfView_getCenter(view);
-    sfVector2f view_size = sfView_getSize(view);
+    sfVector2i pixelPos = sfMouse_getPositionRenderWindow(
+        window);
+    sfVector2f worldPos = sfRenderWindow_mapPixelToCoords(
+        window, pixelPos, view);
+    sfVector2f mouse_pos = (sfVector2f){worldPos.x, worldPos.y};
 
-    mouse_pos.x += view_center.x - view_size.x / 2;
-    mouse_pos.y += view_center.y - view_size.y / 2;
     gun->direction.x = mouse_pos.x - pos.x;
     gun->direction.y = mouse_pos.y - pos.y;
     gun->direction = vector_normalize(gun->direction);
@@ -88,11 +89,11 @@ static void gun_update_sprite(gun_t *gun)
 }
 
 void gun_update(gun_t *gun, sfVector2f player_pos,
-    sfVector2f mouse_pos, sfView *view)
+    sfRenderWindow *window, sfView *view)
 {
     player_pos.x += ((float)PLAYER_TOTAL_WIDTH / 2);
     player_pos.y += ((float)PLAYER_TOTAL_HEIGHT / 2);
-    gun_update_direction(gun, player_pos, mouse_pos, view);
+    gun_update_direction(gun, player_pos, view, window);
     gun->pos = (sfVector2f){
         player_pos.x + gun->direction.x * 40,
         player_pos.y + gun->direction.y * 40};
