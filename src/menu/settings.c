@@ -23,6 +23,18 @@
 #include <stdio.h>
 #include <stdlib.h>
 
+void init_settings_next(menu_t *menu)
+{
+    menu->maxRes->state = PRESSED;
+    menu->minRes->state = NONE;
+    menu->maxRes->rect = sfRectangleShape_create();
+    menu->minRes->rect = sfRectangleShape_create();
+    menu->maxRes->pos = (sfVector2f){500, 600};
+    menu->minRes->pos = (sfVector2f){1300, 600};
+    menu->maxRes->anim = (sfIntRect){250, 0, 250, 150};
+    menu->minRes->anim = (sfIntRect){0, 0, 250, 150};
+}
+
 settings_t *init_settings(menu_t *menu)
 {
     settings_t *settings = (settings_t *)malloc(sizeof(settings_t));
@@ -33,54 +45,51 @@ settings_t *init_settings(menu_t *menu)
     settings->isFull = sfFalse;
     settings->music = 50;
     settings->sound = 50;
-    menu->maxRes->txt = sfTexture_createFromFile("assets/menu/1920_500.png", 0);
-    menu->minRes->txt = sfTexture_createFromFile("assets/menu/1280_500.png", 0);
+    menu->maxRes->txt = sfTexture_createFromFile(
+        "assets/menu/1920_500.png", 0);
+    menu->minRes->txt = sfTexture_createFromFile(
+        "assets/menu/1280_500.png", 0);
     menu->maxRes->sprt = sfSprite_create();
     menu->minRes->sprt = sfSprite_create();
     sfSprite_setTexture(menu->maxRes->sprt, menu->maxRes->txt, sfTrue);
     sfSprite_setTexture(menu->minRes->sprt, menu->minRes->txt, sfTrue);
-    menu->maxRes->state = PRESSED;
-    menu->minRes->state = NONE;
-    menu->maxRes->rect = sfRectangleShape_create();
-    menu->minRes->rect = sfRectangleShape_create();
-    menu->maxRes->pos = (sfVector2f){500, 600};
-    menu->minRes->pos = (sfVector2f){1300, 600};
-    menu->maxRes->anim = (sfIntRect){250, 0, 250, 150};
-    menu->minRes->anim = (sfIntRect){0, 0, 250, 150};
+    init_settings_next(menu);
     return settings;
 }
 
 static void settings_update(sfEvent *event, settings_t *settings, menu_t *menu)
 {
-    if (event->type == sfEvtMouseButtonPressed) {
-        if (menu->full->state == NONE && on_click(event, menu->full)) {
-            settings->isFull = 1;
-            menu->full->state = PRESSED;
-            sfRenderWindow_destroy(settings->window);
-            settings->window = sfRenderWindow_create(settings->size, "Space Breakout", sfFullscreen, 0);
-            sfRenderWindow_setFramerateLimit(settings->window, 60);
-            menu->full->anim.left = 375;
-            return;
-        }
-        if (menu->full->state == PRESSED && on_click(event, menu->full)) {
-            settings->isFull = 0;
-            menu->full->state = NONE;
-            sfRenderWindow_destroy(settings->window);
-            settings->window = sfRenderWindow_create(settings->size, "Space Breakout", sfClose, 0);
-            sfRenderWindow_setFramerateLimit(settings->window, 60);
-            menu->full->anim.left = 0;
-            return;
-        }
+    if (menu->full->state == NONE && on_click(event, menu->full)) {
+        settings->isFull = 1;
+        menu->full->state = PRESSED;
+        sfRenderWindow_destroy(settings->window);
+        settings->window = sfRenderWindow_create(settings->size,
+        "Space Breakout", sfFullscreen, 0);
+        sfRenderWindow_setFramerateLimit(settings->window, 60);
+        menu->full->anim.left = 375;
+        return;
+    }
+    if (menu->full->state == PRESSED && on_click(event, menu->full)) {
+        settings->isFull = 0;
+        menu->full->state = NONE;
+        sfRenderWindow_destroy(settings->window);
+        settings->window = sfRenderWindow_create(settings->size,
+        "Space Breakout", sfClose, 0);
+        sfRenderWindow_setFramerateLimit(settings->window, 60);
+        menu->full->anim.left = 0;
+        return;
     }
 }
 
-static void settings_do_event(sfEvent event, settings_t *settings, menu_t *menu)
+static void settings_do_event(sfEvent event, settings_t *settings,
+    menu_t *menu)
 {
     while (sfRenderWindow_pollEvent(settings->window, &event)){
         if (event.type == sfEvtClosed)
             sfRenderWindow_close(settings->window);
         button_event(menu->back, &event);
-        settings_update(&event, settings, menu);
+        if (event.type == sfEvtMouseButtonPressed)
+            settings_update(&event, settings, menu);
         check_resolution(menu, settings, &event);
     }
 }

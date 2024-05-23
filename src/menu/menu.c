@@ -107,7 +107,6 @@ void menu_loop(menu_t *menu, sfEvent event, settings_t *settings)
     menu_do_event(event, menu, settings);
     menu_update(menu);
     menu_display(menu, settings);
-
 }
 
 void menu_destroy(menu_t *menu)

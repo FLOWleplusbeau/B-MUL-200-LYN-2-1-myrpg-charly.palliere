@@ -47,7 +47,8 @@ static int do_menu(void)
     menu_t *menu = menu_create();
     settings_t *settings = init_settings(menu);
 
-    settings->window = sfRenderWindow_create(settings->size, "Space Breakout", sfClose, 0);
+    settings->window = sfRenderWindow_create(settings->size,
+    "Space Breakout", sfClose, 0);
     sfRenderWindow_setFramerateLimit(settings->window, 60);
     init_button(menu);
     while (sfRenderWindow_isOpen(settings->window)) {

@@ -26,11 +26,13 @@ static void change_resolution(settings_t *settings, menu_t *menu)
 {
     if (settings->isFull == 0) {
         sfRenderWindow_destroy(settings->window);
-        settings->window = sfRenderWindow_create(settings->size, "Space Breakout", sfClose, 0);
+        settings->window = sfRenderWindow_create(settings->size,
+        "Space Breakout", sfClose, 0);
         sfRenderWindow_setFramerateLimit(settings->window, 60);
     } else {
         sfRenderWindow_destroy(settings->window);
-        settings->window = sfRenderWindow_create(settings->size, "Space Breakout", sfFullscreen, 0);
+        settings->window = sfRenderWindow_create(settings->size,
+        "Space Breakout", sfFullscreen, 0);
         sfRenderWindow_setFramerateLimit(settings->window, 60);
     }
 }

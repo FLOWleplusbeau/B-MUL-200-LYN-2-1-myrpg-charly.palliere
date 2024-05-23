@@ -73,4 +73,3 @@ void button_event(button_t *button, sfEvent *event)
         }
     }
 }
-
