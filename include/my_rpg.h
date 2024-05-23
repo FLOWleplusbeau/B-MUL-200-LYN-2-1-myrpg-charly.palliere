@@ -30,7 +30,6 @@
     #include <stdio.h>
     #include <fcntl.h>
     #include <sys/stat.h>
-    #include <SFML/Graphics/Types.h>
     #include <SFML/Audio.h>
     #include <SFML/Graphics.h>
     #include <SFML/Window/Window.h>

@@ -26,7 +26,6 @@ SRC	=	src/main.c	\
 		src/obstacle/obstacle.c	\
 		src/obstacle/obstacle_list.c	\
 		src/obstacle/collision.c	\
-
 		src/event/buttons.c	\
 		src/event/resolution.c	\
 		src/menu/menu.c	\

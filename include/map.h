@@ -7,10 +7,14 @@
 
 #ifndef MAP_H_
     #define MAP_H_
+
     #define CSV_N 9
     #define MAP_SIZE 200
 
-    #include "my_rpg.h"
+
+    #include <SFML/Graphics/Types.h>
+
+typedef struct game_s game_t;
 
 typedef struct tile_list_s {
     sfSprite *tile;
