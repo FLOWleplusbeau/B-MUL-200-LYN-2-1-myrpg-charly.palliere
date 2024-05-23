@@ -9,9 +9,9 @@
 #include <SFML/Graphics/RenderWindow.h>
 #include <SFML/Graphics/Types.h>
 #include <SFML/System/Vector2.h>
+#include <SFML/Window/Event.h>
 #include <SFML/Window/VideoMode.h>
 #include <SFML/Window/Window.h>
-#include <string.h>
 #include "../include/my_rpg.h"
 #include "../include/my.h"
 
@@ -27,22 +27,17 @@ static void put_description(void)
     my_putstr("    -Enter = CONTINUE\n");
 }
 
-static int do_game(void)
+int do_game(settings_t *settings, sfEvent event)
 {
-    sfVideoMode mode = {1920, 1080, 32};
-    sfRenderWindow *window;
-    sfEvent event;
-    game_t *game = game_create(window);
+    game_t *game = game_create(settings->window);
 
-    window = sfRenderWindow_create(mode, "Space Breakout", sfClose | sfFullscreen, 0);
-    sfRenderWindow_setFramerateLimit(window, 60);
-    game = game_create(window);
-    game->window = window;
-    while (sfRenderWindow_isOpen(window)){
-        game_loop(game, window, event);
+    game = game_create(settings->window);
+    game->window = settings->window;
+    while (sfRenderWindow_isOpen(settings->window)){
+        game_loop(game, settings->window, event);
     }
     game_destroy(game);
-    sfRenderWindow_destroy(window);
+    sfRenderWindow_destroy(settings->window);
     return 0;
 }
 

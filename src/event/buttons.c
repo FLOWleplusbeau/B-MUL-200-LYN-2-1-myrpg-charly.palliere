@@ -48,7 +48,7 @@ sfBool on_click(sfEvent *event, button_t *button)
 void check_click(menu_t *menu, settings_t *settings, sfEvent event)
 {
     if (menu->start->state == PRESSED) {
-        printf("launch game\n");
+        do_game(settings, event);
     }
     if (menu->opts->state == PRESSED) {
         settings_loop(settings, event, menu);

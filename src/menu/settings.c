@@ -41,6 +41,7 @@ static void settings_update(sfEvent *event, settings_t *settings, menu_t *menu)
             menu->full->state = PRESSED;
             sfRenderWindow_destroy(settings->window);
             settings->window = sfRenderWindow_create((sfVideoMode){settings->size.x, settings->size.y, 32}, "Space Breakout", sfFullscreen, 0);
+            sfRenderWindow_setFramerateLimit(settings->window, 60);
             menu->full->anim.left = 375;
             return;
         }
@@ -49,6 +50,7 @@ static void settings_update(sfEvent *event, settings_t *settings, menu_t *menu)
             menu->full->state = NONE;
             sfRenderWindow_destroy(settings->window);
             settings->window = sfRenderWindow_create((sfVideoMode){settings->size.x, settings->size.y, 32}, "Space Breakout", sfClose, 0);
+            sfRenderWindow_setFramerateLimit(settings->window, 60);
             menu->full->anim.left = 0;
             return;
         }

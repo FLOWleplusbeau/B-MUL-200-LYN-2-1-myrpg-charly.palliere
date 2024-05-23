@@ -52,6 +52,7 @@ settings_t *init_settings();
 
 void init_button(menu_t *menu);
 void button_event(button_t *button, sfEvent *event);
+int do_game(settings_t *settings, sfEvent event);
 
 void check_click(menu_t *menu, settings_t *settings, sfEvent event);
 sfBool is_hover(sfEvent *event, button_t *button);
