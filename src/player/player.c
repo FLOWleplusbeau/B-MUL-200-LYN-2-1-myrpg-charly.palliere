@@ -55,7 +55,7 @@ void player_display(player_t *player, sfRenderWindow *window)
     sfRenderWindow_drawSprite(window, player->sprite, NULL);
     if (player->gun != NULL && angle >= 0)
         sfRenderWindow_drawSprite(window, player->gun->sprite, NULL);
-    display_hitbox(player->hitbox, window);;
+    display_hitbox(player->hitbox, window);
 }
 
 void player_set_pos(player_t *player, sfVector2f pos)

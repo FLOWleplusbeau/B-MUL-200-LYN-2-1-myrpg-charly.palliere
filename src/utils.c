@@ -38,6 +38,7 @@ int check_collision(sfIntRect rect1, sfIntRect rect2)
 void display_hitbox(sfIntRect hitbox, sfRenderWindow *window)
 {
     sfRectangleShape *shape = sfRectangleShape_create();
+
     sfRectangleShape_setSize(shape, (sfVector2f){hitbox.width, hitbox.height});
     sfRectangleShape_setPosition(shape, (sfVector2f){hitbox.left, hitbox.top});
     sfRectangleShape_setFillColor(shape, sfTransparent);

@@ -27,7 +27,6 @@ static void mob_create_sprite(mob_t *mob)
         mob->pos.x + (MOB_TOTAL_WIDTH / 4),
         mob->pos.y + (MOB_TOTAL_HEIGHT / 4),
         MOB_TOTAL_WIDTH / 2, MOB_TOTAL_HEIGHT / 2};
-
 }
 
 mob_t *mob_create(sfVector2f pos)
@@ -74,7 +73,7 @@ static void mob_shoot(mob_t *mob, game_t *game)
 {
     bullet_t *bullet;
     sfVector2f pos;
-    
+
     if (sfClock_getElapsedTime(mob->shoot_clock).microseconds < 1000000)
         return;
     pos = (sfVector2f){

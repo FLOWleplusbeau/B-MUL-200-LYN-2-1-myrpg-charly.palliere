@@ -38,7 +38,8 @@ void check_collision_bullet_mob(game_t *game)
     }
 }
 
-static void collision_bullet_obstcle(game_t *game, bullet_t *bullet, obstacle_t *obstacle)
+static void collision_bullet_obstcle(game_t *game, bullet_t *bullet,
+    obstacle_t *obstacle)
 {
     if (check_collision(bullet->hitbox, obstacle->rect) == 1) {
         bullet->destroy = 1;
@@ -80,7 +81,8 @@ void check_collision_bullet_player(game_t *game)
             current = next;
             continue;
         }
-        if (check_collision(current->bullet->hitbox, game->player->hitbox) == 1) {
+        if (check_collision(current->bullet->hitbox,
+            game->player->hitbox) == 1){
             game->player->health -= current->bullet->damage;
             current->bullet->destroy = 1;
         }
