@@ -16,11 +16,10 @@
 #include "../../include/utils.h"
 
 gun_blueprint_t gun_table[] = {
-    {"pistol", 10, 10, 100000, 500000, 10},
-    {"shotgun", 5, 5, 500000, 1000000, 5},
-    {"sniper", 50, 5, 2000000, 2000000, 20},
-    {"machine_gun", 5, 50, 50000, 1000000, 10},
-    {"rpg", 100, 1, 5000000, 5000000, 5}
+    {"pistol", 10, 10, 100000, 500000, 10, "assets/pistol.png"},
+    {"assault", 5, 5, 500000, 1000000, 5, "assets/pistol.png"},
+    {"sniper", 50, 5, 2000000, 2000000, 20, "assets/pistol.png"},
+    {"machine_gun", 5, 50, 50000, 1000000, 10, "assets/pistol.png"},
 };
 
 const int gun_table_size = sizeof(gun_table) / sizeof(gun_blueprint_t);

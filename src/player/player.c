@@ -56,6 +56,8 @@ player_t *player_create(sfVector2f pos)
 void player_display(player_t *player, sfRenderWindow *window)
 {
     sfRenderWindow_drawSprite(window, player->sprite, NULL);
+    if (player->gun != NULL)
+        sfRenderWindow_drawSprite(window, player->gun->sprite, NULL);
 }
 
 void player_set_pos(player_t *player, sfVector2f pos)
