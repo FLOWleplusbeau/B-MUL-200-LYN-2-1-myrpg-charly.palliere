@@ -40,6 +40,7 @@ int def_collide(game_t *game, map_t *map);
 int **open_csv_coll(char *path);
 map_t *gen_map(void);
 
+void obj_disp(sfRenderWindow *window, game_t *game);
 void map_display(game_t *game, sfRenderWindow *window);
 void map_destroy(game_t *game);
 

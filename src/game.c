@@ -75,6 +75,7 @@ void game_display(game_t *game, sfRenderWindow *window)
     sfRenderWindow_setView(window, game->cam->view);
     map_display(game, window);
     player_display(game->player, window);
+    obj_disp(window, game);
     mob_list_display(game->mob_list, window);
     display_bullet_list(game->bullet_list, window);
     sfRenderWindow_display(window);
