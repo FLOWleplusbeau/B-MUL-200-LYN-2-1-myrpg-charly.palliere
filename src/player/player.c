@@ -48,7 +48,7 @@ player_t *player_create(sfVector2f pos)
     player->alive = 1;
     player->texture_clock = sfClock_create();
     player->last_pos = pos;
-    player->gun = gun_create(get_gun_blueprint("assault"));
+    player->gun = gun_create(get_gun_blueprint("sniper"));
     player_create_sprite(player, pos);
     return player;
 }
