@@ -11,7 +11,7 @@ static void collision_bullet_mob(game_t *game, bullet_t *bullet, mob_t *mob)
 {
     if (check_collision(bullet->hitbox, mob->hitbox) == 1) {
         mob->health -= bullet->damage;
-        game->bullet_list = destroy_bullet_in_list(game->bullet_list, bullet);
+        bullet->destroy = 1;
     }
 }
 
@@ -40,7 +40,7 @@ void check_collision_bullet_mob(game_t *game)
 static void collision_bullet_obstcle(game_t *game, bullet_t *bullet, obstacle_t *obstacle)
 {
     if (check_collision(bullet->hitbox, obstacle->rect) == 1) {
-        game->bullet_list = destroy_bullet_in_list(game->bullet_list, bullet);
+        bullet->destroy = 1;
     }
 }
 
@@ -80,8 +80,7 @@ void check_collision_bullet_player(game_t *game)
         }
         if (check_collision(current->bullet->hitbox, game->player->hitbox) == 1) {
             game->player->health -= current->bullet->damage;
-            game->bullet_list = destroy_bullet_in_list(game->bullet_list,
-                current->bullet);
+            current->bullet->destroy = 1;
         }
         current = next;
     }

@@ -32,6 +32,7 @@ typedef struct bullet_s {
     int damage;
     int id;
     enum bullet_type type;
+    int destroy;
 }bullet_t;
 
 bullet_t *bullet_create(sfVector2f pos, sfVector2f direction,

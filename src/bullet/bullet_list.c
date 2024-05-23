@@ -43,15 +43,12 @@ bullet_list_t *update_bullet_list(bullet_list_t *list)
 {
     bullet_list_t *current = list;
     bullet_list_t *next;
-    int time;
 
     while (current != NULL) {
         next = current->next;
         bullet_update(current->bullet);
-        time = sfClock_getElapsedTime(current->bullet->clock).microseconds;
-        if (time >= MAX_BULLET_TIME){
+        if (current->bullet->destroy == 1)
             list = destroy_bullet_in_list(list, current->bullet);
-        }
         current = next;
     }
     return list;
