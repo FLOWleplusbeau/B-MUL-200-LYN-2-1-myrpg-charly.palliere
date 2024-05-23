@@ -20,6 +20,7 @@ SRC	=	src/main.c							\
 		src/obstacle/obstacle_list.c		\
 		src/obstacle/collision.c			\
 		src/inventory/render_inventory.c	\
+		src/inventory/handle_event.c		\
 
 CC	=	gcc
 
@@ -50,7 +51,7 @@ clean:
 	make clean -C lib/my
 
 fclean: clean
-	rm -f $(LIB_NAME) $(NAME)
+	rm -f $(EXEC)
 	make fclean -C lib/my
 
 re:	fclean	all
