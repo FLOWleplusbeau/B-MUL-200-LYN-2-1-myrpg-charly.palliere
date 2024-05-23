@@ -60,8 +60,11 @@ static void game_do_event(sfRenderWindow* window, sfEvent event, game_t *game)
         if (event.type == sfEvtClosed)
             sfRenderWindow_close(window);
     }
-    if (sfKeyboard_isKeyPressed(sfKeyEscape))
+    if (sfKeyboard_isKeyPressed(sfKeyEscape)) {
         sfRenderWindow_close(window);
+        sfRenderWindow_destroy(window);
+        exit(0);
+    }
     player_handle_input(game->player, game, window);
     handle_event_inv(game, window);
 }

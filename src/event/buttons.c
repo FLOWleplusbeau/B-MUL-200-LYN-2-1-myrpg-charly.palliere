@@ -18,6 +18,7 @@
 #include <SFML/Window/Keyboard.h>
 #include <SFML/Window/Mouse.h>
 #include <stdio.h>
+#include <stdlib.h>
 
 sfBool is_hover(sfEvent *event, button_t *button)
 {
@@ -55,6 +56,7 @@ void check_click(menu_t *menu, settings_t *settings, sfEvent event)
     }
     if (menu->quit->state == PRESSED) {
         sfRenderWindow_destroy(settings->window);
+        exit(0);
     }
 }
 
