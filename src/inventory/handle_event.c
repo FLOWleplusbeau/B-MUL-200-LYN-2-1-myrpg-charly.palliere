@@ -12,59 +12,94 @@
 #include <SFML/System/Vector2.h>
 #include <stdio.h>
 
+static void click_first_slot(game_t *game, inventory_t *inventory,
+    sfVector2i mouse_pos)
+{
+    if (inventory->item_taked == NULL) {
+        inventory->item_taked = inventory->slot_one;
+    } else if (inventory->slot_one == NULL) {
+        inventory->slot_one = inventory->item_taked;
+        inventory->item_taked = NULL;
+        printf("Item droped\nItem one : %s\n\n", inventory->slot_one);
+        printf("(1) Item taken : %s\n", inventory->item_taked);
+    }
+}
+
+static void click_second_slot(game_t *game, inventory_t *inventory,
+    sfVector2i mouse_pos)
+{
+    if (inventory->item_taked == NULL) {
+        inventory->item_taked = inventory->slot_two;
+    } else if (inventory->slot_two == NULL) {
+        inventory->slot_two = inventory->item_taked;
+        inventory->item_taked = NULL;
+        printf("Item droped\nItem two : %s\n\n", inventory->slot_two);
+    }
+    printf("(2) Item taken : %s\n", inventory->item_taked);
+}
+
+static void click_third_slot(game_t *game, inventory_t *inventory,
+    sfVector2i mouse_pos)
+{
+    if (inventory->item_taked == NULL) {
+        inventory->item_taked = inventory->slot_tree;
+    } else if (inventory->slot_tree == NULL) {
+        inventory->slot_tree = inventory->item_taked;
+        inventory->item_taked = NULL;
+        printf("Item droped\nItem tree : %s\n\n", inventory->slot_tree);
+    }
+    printf("(3) Item taken : %s\n", inventory->item_taked);
+}
+
+static void click_fourth_slot(game_t *game, inventory_t *inventory,
+    sfVector2i mouse_pos)
+{
+    if (inventory->item_taked == NULL) {
+        inventory->item_taked = inventory->slot_four;
+    } else if (inventory->slot_four == NULL){
+        inventory->slot_four = inventory->item_taked;
+        inventory->item_taked = NULL;
+        printf("Item droped\nItem four : %s\n\n", inventory->slot_four);
+    }
+    printf("(4) Item taken : %s\n", inventory->item_taked);
+}
+
+void call_first_slot(game_t *game, inventory_t *inventory,
+    sfVector2i mouse_pos)
+{
+    if ((mouse_pos.x > 745 && mouse_pos.x < 860) &&
+        (mouse_pos.y > 615 && mouse_pos.y < 730) &&
+        sfClock_getElapsedTime(inventory->slot_pressed_clock).microseconds
+        > 200000)
+            click_first_slot(game, inventory, mouse_pos);
+    if ((mouse_pos.x > 890 && mouse_pos.x < 1005) &&
+        (mouse_pos.y > 615 && mouse_pos.y < 730) &&
+        sfClock_getElapsedTime(inventory->slot_pressed_clock).microseconds
+        > 200000)
+        click_second_slot(game, inventory, mouse_pos);
+}
+
+void call_last_slot(game_t *game, inventory_t *inventory,
+    sfVector2i mouse_pos)
+{
+    if ((mouse_pos.x > 1035 && mouse_pos.x < 1150) &&
+        (mouse_pos.y > 615 && mouse_pos.y < 730) &&
+        sfClock_getElapsedTime(inventory->slot_pressed_clock).microseconds
+        > 200000)
+        click_third_slot(game, inventory, mouse_pos);
+    if ((mouse_pos.x > 1175 && mouse_pos.x < 1290) &&
+        (mouse_pos.y > 615 && mouse_pos.y < 730) &&
+        sfClock_getElapsedTime(inventory->slot_pressed_clock).microseconds
+        > 200000)
+        click_fourth_slot(game, inventory, mouse_pos);
+}
+
 int check_click_inv(game_t *game, inventory_t *inventory)
 {
     sfVector2i mouse_pos = sfMouse_getPositionRenderWindow(game->window);
-    printf("X : %d | Y : %d\n", mouse_pos.x, mouse_pos.y);
 
-    // NOTE: Take first slot
-    if ((mouse_pos.x > 745 && mouse_pos.x < 860) && (mouse_pos.y > 615 && mouse_pos.y < 730) && sfClock_getElapsedTime(inventory->slot_pressed_clock).microseconds > 200000) {
-        // TODO: Move the sprite where the cursor is
-        if (inventory->item_taked == NULL) {
-            inventory->item_taked = inventory->slot_one;
-        } else if (inventory->slot_one == NULL) {
-            inventory->slot_one = inventory->item_taked;
-            inventory->item_taked = NULL;
-            printf("Item droped\nItem one : %s\n\n", inventory->slot_one);
-        }
-        printf("(1) Item taken : %s\n", inventory->item_taked);
-    }
-    // NOTE: Take the second slot
-    if ((mouse_pos.x > 890 && mouse_pos.x < 1005) && (mouse_pos.y > 615 && mouse_pos.y < 730) && sfClock_getElapsedTime(inventory->slot_pressed_clock).microseconds > 200000) {;
-        // TODO: Move the sprite where the cursor is
-        if (inventory->item_taked == NULL) {
-            inventory->item_taked = inventory->slot_two;
-        } else if (inventory->slot_two == NULL) {
-            inventory->slot_two = inventory->item_taked;
-            inventory->item_taked = NULL;
-            printf("Item droped\nItem two : %s\n\n", inventory->slot_two);
-        }
-        printf("(2) Item taken : %s\n", inventory->item_taked);
-    }
-    // NOTE: Take the third slot
-    if ((mouse_pos.x > 1035 && mouse_pos.x < 1150) && (mouse_pos.y > 615 && mouse_pos.y < 730) && sfClock_getElapsedTime(inventory->slot_pressed_clock).microseconds > 200000) {;
-        // TODO: Move the sprite where the cursor is
-        if (inventory->item_taked == NULL) {
-            inventory->item_taked = inventory->slot_tree;
-        } else if (inventory->slot_tree == NULL) {
-            inventory->slot_tree = inventory->item_taked;
-            inventory->item_taked = NULL;
-            printf("Item droped\nItem tree : %s\n\n", inventory->slot_tree);
-        }
-        printf("(3) Item taken : %s\n", inventory->item_taked);
-    }
-    // NOTE: Take the fourth slot
-    if ((mouse_pos.x > 1175 && mouse_pos.x < 1290) && (mouse_pos.y > 615 && mouse_pos.y < 730) && sfClock_getElapsedTime(inventory->slot_pressed_clock).microseconds > 200000) {;;
-        // TODO: Move the sprite where the cursor is
-        if (inventory->item_taked == NULL) {
-            inventory->item_taked = inventory->slot_four;
-        } else if (inventory->slot_four == NULL){
-            inventory->slot_four = inventory->item_taked;
-            inventory->item_taked = NULL;
-            printf("Item droped\nItem four : %s\n\n", inventory->slot_four);
-        }
-        printf("(4) Item taken : %s\n", inventory->item_taked);
-    }
+    call_first_slot(game, inventory, mouse_pos);
+    call_last_slot(game, inventory, mouse_pos);
     return 0;
 }
 
