@@ -11,9 +11,9 @@
 void render_inventory(game_t *game, inventory_t *inventory,
     sfRenderWindow *window)
 {
-    sfVector2f scale_inv = {2, 2};
-    sfVector2f pos_inv = {game->player->pos.x - 575,
-        game->player->pos.y - 300};
+    sfVector2f scale_inv = {0.75, 0.75};
+    sfVector2f pos_inv = {game->player->pos.x - 200,
+        game->player->pos.y - 125};
     sfIntRect rect_inv = {0, 0, 626, 352};
 
     if (inventory->is_open == 1) {

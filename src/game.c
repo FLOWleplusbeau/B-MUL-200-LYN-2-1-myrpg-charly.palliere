@@ -86,6 +86,8 @@ void game_display(game_t *game, sfRenderWindow *window)
     obj_disp(window, game);
     mob_list_display(game->mob_list, window);
     display_bullet_list(game->bullet_list, window);
+    if (game->inventory->is_open == 1)
+        render_inventory(game, game->inventory, window);
     sfRenderWindow_display(window);
 }
 

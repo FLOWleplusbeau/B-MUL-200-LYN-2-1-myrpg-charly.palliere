@@ -7,6 +7,7 @@
 
 #include "../../include/my_rpg.h"
 
+#include <SFML/Graphics/Sprite.h>
 #include <SFML/Window/Keyboard.h>
 #include <SFML/System/Clock.h>
 #include <SFML/System/Vector2.h>
@@ -21,8 +22,8 @@ static void click_first_slot(game_t *game, inventory_t *inventory,
         inventory->slot_one = inventory->item_taked;
         inventory->item_taked = NULL;
         printf("Item droped\nItem one : %s\n\n", inventory->slot_one);
-        printf("(1) Item taken : %s\n", inventory->item_taked);
     }
+    printf("(1) Item taken : %s\n", inventory->item_taked);
 }
 
 static void click_second_slot(game_t *game, inventory_t *inventory,
@@ -67,13 +68,13 @@ static void click_fourth_slot(game_t *game, inventory_t *inventory,
 void call_first_slot(game_t *game, inventory_t *inventory,
     sfVector2i mouse_pos)
 {
-    if ((mouse_pos.x > 745 && mouse_pos.x < 860) &&
-        (mouse_pos.y > 615 && mouse_pos.y < 730) &&
+    if ((mouse_pos.x > 832 && mouse_pos.x < 915) &&
+        (mouse_pos.y > 570 && mouse_pos.y < 660) &&
         sfClock_getElapsedTime(inventory->slot_pressed_clock).microseconds
         > 200000)
             click_first_slot(game, inventory, mouse_pos);
-    if ((mouse_pos.x > 890 && mouse_pos.x < 1005) &&
-        (mouse_pos.y > 615 && mouse_pos.y < 730) &&
+    if ((mouse_pos.x > 940 && mouse_pos.x < 1025) &&
+        (mouse_pos.y > 570 && mouse_pos.y < 730) &&
         sfClock_getElapsedTime(inventory->slot_pressed_clock).microseconds
         > 200000)
         click_second_slot(game, inventory, mouse_pos);
@@ -82,18 +83,19 @@ void call_first_slot(game_t *game, inventory_t *inventory,
 void call_last_slot(game_t *game, inventory_t *inventory,
     sfVector2i mouse_pos)
 {
-    if ((mouse_pos.x > 1035 && mouse_pos.x < 1150) &&
-        (mouse_pos.y > 615 && mouse_pos.y < 730) &&
+    if ((mouse_pos.x > 1045 && mouse_pos.x < 1135) &&
+        (mouse_pos.y > 570 && mouse_pos.y < 730) &&
         sfClock_getElapsedTime(inventory->slot_pressed_clock).microseconds
         > 200000)
         click_third_slot(game, inventory, mouse_pos);
-    if ((mouse_pos.x > 1175 && mouse_pos.x < 1290) &&
-        (mouse_pos.y > 615 && mouse_pos.y < 730) &&
+    if ((mouse_pos.x > 1155 && mouse_pos.x < 1240) &&
+        (mouse_pos.y > 570 && mouse_pos.y < 730) &&
         sfClock_getElapsedTime(inventory->slot_pressed_clock).microseconds
         > 200000)
         click_fourth_slot(game, inventory, mouse_pos);
 }
 
+// printf("X : %d | Y : %d\n", mouse_pos.x, mouse_pos.y);
 int check_click_inv(game_t *game, inventory_t *inventory)
 {
     sfVector2i mouse_pos = sfMouse_getPositionRenderWindow(game->window);
