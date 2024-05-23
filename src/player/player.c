@@ -36,6 +36,7 @@ player_t *player_create(sfVector2f pos)
     player->pos = pos;
     player->speed = 3;
     player->alive = 1;
+    player->health = 100;
     player->texture_clock = sfClock_create();
     player->last_pos = pos;
     player->gun = gun_create(get_gun_blueprint("pistol"));
@@ -54,6 +55,7 @@ void player_display(player_t *player, sfRenderWindow *window)
     sfRenderWindow_drawSprite(window, player->sprite, NULL);
     if (player->gun != NULL && angle >= 0)
         sfRenderWindow_drawSprite(window, player->gun->sprite, NULL);
+    display_hitbox(player->hitbox, window);;
 }
 
 void player_set_pos(player_t *player, sfVector2f pos)

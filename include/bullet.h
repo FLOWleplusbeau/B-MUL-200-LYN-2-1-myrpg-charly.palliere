@@ -46,7 +46,7 @@ typedef struct bullet_list_s {
     struct bullet_list_s *next;
 }bullet_list_t;
 
-bullet_list_t *destroy_bullet_by_id(bullet_list_t *list, int id);
+bullet_list_t *destroy_bullet_in_list(bullet_list_t *list, bullet_t *bullet);
 bullet_list_t *add_bullet_to_bullet_list(bullet_list_t *list,
     bullet_t *bullet);
 bullet_list_t *update_bullet_list(bullet_list_t *list);
@@ -55,5 +55,7 @@ void destroy_bullet_list(bullet_list_t *list);
 
 // collisions
 void check_collision_bullet_mob(game_t *game);
+void check_collision_bullet_player(game_t *game);
+void check_collision_bullet_obstacle(game_t *game);
 
 #endif /* !BULLET_H_ */

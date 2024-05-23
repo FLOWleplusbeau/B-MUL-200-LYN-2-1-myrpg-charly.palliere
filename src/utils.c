@@ -6,6 +6,7 @@
 */
 
 #include <SFML/Graphics.h>
+#include <SFML/Graphics/Rect.h>
 #include <math.h>
 
 sfVector2f vector_normalize(sfVector2f vector)
@@ -32,4 +33,16 @@ int check_collision(sfIntRect rect1, sfIntRect rect2)
         rect1.top + rect1.height > rect2.top)
         return 1;
     return 0;
+}
+
+void display_hitbox(sfIntRect hitbox, sfRenderWindow *window)
+{
+    sfRectangleShape *shape = sfRectangleShape_create();
+    sfRectangleShape_setSize(shape, (sfVector2f){hitbox.width, hitbox.height});
+    sfRectangleShape_setPosition(shape, (sfVector2f){hitbox.left, hitbox.top});
+    sfRectangleShape_setFillColor(shape, sfTransparent);
+    sfRectangleShape_setOutlineColor(shape, sfRed);
+    sfRectangleShape_setOutlineThickness(shape, 1);
+    sfRenderWindow_drawRectangleShape(window, shape, NULL);
+    sfRectangleShape_destroy(shape);
 }

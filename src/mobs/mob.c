@@ -104,6 +104,7 @@ void mob_update(mob_t *mob, sfRenderWindow *window, game_t *game)
 void mob_display(mob_t *mob, sfRenderWindow *window)
 {
     sfRenderWindow_drawSprite(window, mob->sprite, NULL);
+    display_hitbox(mob->hitbox, window);
 }
 
 void mob_destroy(mob_t *mob)
