@@ -53,8 +53,11 @@ typedef struct game_s {
 }game_t;
 
 typedef struct menu_s {
+    int load;
     sfTexture *bg_txt;
     sfSprite *bg_sprt;
+    sfTexture *load_txt;
+    sfSprite *load_sprt;
     button_t *start;
     button_t *opts;
     button_t *back;
@@ -74,6 +77,7 @@ typedef struct settings_s {
 }settings_t;
 
 
+void menu_display(menu_t *menu, settings_t *settings);
 game_t *game_create(sfRenderWindow *window);
 menu_t *menu_create(void);
 settings_t *init_settings(menu_t *menu);
