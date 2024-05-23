@@ -15,7 +15,7 @@ HEADER_FILE	=	my.h
 
 EXEC	=	libmy.a
 
-CFLAGS	+=	-g3	-Wall
+CFLAGS	+=	-g3
 
 all: $(EXEC)
 
