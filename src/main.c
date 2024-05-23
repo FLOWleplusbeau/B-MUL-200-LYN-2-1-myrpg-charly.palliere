@@ -11,8 +11,9 @@
 #include <SFML/System/Vector2.h>
 #include <SFML/Window/VideoMode.h>
 #include <SFML/Window/Window.h>
-#include "../include/my.h"
+#include <string.h>
 #include "../include/my_rpg.h"
+#include "../include/my.h"
 
 static void put_description(void)
 {
@@ -35,6 +36,8 @@ static int do_game(void)
 
     window = sfRenderWindow_create(mode, "Space Breakout", sfClose | sfFullscreen, 0);
     sfRenderWindow_setFramerateLimit(window, 60);
+    game = game_create(window);
+    game->window = window;
     while (sfRenderWindow_isOpen(window)){
         game_loop(game, window, event);
     }

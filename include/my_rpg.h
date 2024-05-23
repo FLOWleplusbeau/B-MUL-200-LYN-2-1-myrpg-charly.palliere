@@ -10,6 +10,9 @@
 #include "bullet.h"
 #include "menu.h"
 #include <SFML/Config.h>
+#include "obstacle.h"
+#include "inventory.h"
+#include "gun.h"
 #include <SFML/Graphics/Types.h>
 #include <SFML/System/Vector2.h>
 
@@ -18,10 +21,11 @@
 
 typedef struct game_s {
     player_t *player;
-    sfTexture *bg_texture;
-    sfSprite *bg_sprite;
     cam_t *cam;
     bullet_list_t *bullet_list;
+    obstacle_list_t *obstacle_list;
+    inventory_t *inventory;
+    sfRenderWindow *window;
 }game_t;
 
 typedef struct menu_s {
