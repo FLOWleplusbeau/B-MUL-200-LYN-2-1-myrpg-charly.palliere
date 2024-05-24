@@ -18,7 +18,6 @@ mob_spawner_t *spawner_create(sfVector2f pos, int spawn_rate, sfVector2f size)
     spawner->pos = pos;
     spawner->spawn_rate = spawn_rate;
     spawner->clock = sfClock_create();
-    
     spawner->mob_count = 0;
     spawner->mob_positions = NULL;
     spawner->hitbox = (sfIntRect){pos.x, pos.y, size.x, size.y};
@@ -44,7 +43,8 @@ void spawner_update(mob_spawner_t *spawner, game_t *game)
     mob_t *mob;
 
     if (sfTime_asMilliseconds(sfClock_getElapsedTime(spawner->clock)) >
-        spawner->spawn_rate && check_collision(game->player->hitbox, spawner->hitbox)) {
+        spawner->spawn_rate && check_collision(game->player->hitbox,
+            spawner->hitbox)) {
         for (int i = 0; i < spawner->mob_count; i++) {
             mob = mob_create(spawner->mob_positions[i]);
             game->mob_list = add_mob_to_mob_list(game->mob_list, mob);

@@ -55,11 +55,12 @@ inventory_t *create_inv(void)
 
 static void game_create_spawner(game_t *game)
 {
+    sfVector2f *positions = malloc(sizeof(sfVector2f) * 2);
+
     game->spawners = malloc(sizeof(mob_spawner_t) * 2);
     game->nb_spawner = 1;
     game->spawners[0] = spawner_create((sfVector2f){4100, 6600},
     SPAWN_RATE, (sfVector2f){32, 32});
-    sfVector2f *positions = malloc(sizeof(sfVector2f) * 2);
     positions[0] = (sfVector2f){4200, 6600};
     positions[1] = (sfVector2f){4132, 6632};
     spawner_set_mob_positions(game->spawners[0], positions, 2);
