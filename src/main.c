@@ -37,7 +37,6 @@ int do_game(settings_t *settings, sfEvent event)
         game_loop(game, settings->window, event);
     }
     game_destroy(game);
-    sfRenderWindow_destroy(settings->window);
     return 0;
 }
 
