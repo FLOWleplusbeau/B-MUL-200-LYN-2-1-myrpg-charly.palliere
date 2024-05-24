@@ -21,6 +21,7 @@
     #define MOB_TOTAL_WIDTH 64
     #define MOB_TOTAL_HEIGHT 64
     #define MOB_HP 30
+    #define MOB_DAMAGE 20
     #define SPAWN_RATE 10000
 
 typedef struct game_s game_t;

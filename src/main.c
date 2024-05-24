@@ -34,19 +34,6 @@ static void put_description(void)
     printf("%s", help);
 }
 
-int do_game(settings_t *settings, sfEvent event)
-{
-    game_t *game = game_create(settings->window);
-
-    game = game_create(settings->window);
-    game->window = settings->window;
-    while (sfRenderWindow_isOpen(settings->window)){
-        game_loop(game, settings->window, event);
-    }
-    game_destroy(game);
-    return 0;
-}
-
 static int do_menu(void)
 {
     sfEvent event;
@@ -62,6 +49,17 @@ static int do_menu(void)
     }
     menu_destroy(menu);
     sfRenderWindow_destroy(settings->window);
+    return 0;
+}
+
+int do_game(settings_t *settings, sfEvent event)
+{
+    game_t *game = game_create(settings->window);
+
+    game = game_create(settings->window);
+    game->window = settings->window;
+    game_loop(game, settings->window, event);
+    game_destroy(game);
     return 0;
 }
 

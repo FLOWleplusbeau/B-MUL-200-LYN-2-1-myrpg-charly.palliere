@@ -93,7 +93,7 @@ static void mob_shoot(mob_t *mob, game_t *game)
     direction.x = player_pos.x - pos.x;
     direction.y = player_pos.y - pos.y;
     direction = vector_normalize(direction);
-    bullet = bullet_create(pos, direction, 5, 1);
+    bullet = bullet_create(pos, direction, 5, MOB_DAMAGE);
     set_bullet_type(bullet, MOB_BULLET);
     game->bullet_list = add_bullet_to_bullet_list(game->bullet_list, bullet);
     sfClock_restart(mob->shoot_clock);

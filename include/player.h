@@ -34,6 +34,8 @@ typedef struct player_s {
     int speed;
     int alive;
     int health;
+    int health_max;
+    sfClock *death_clock;
 }player_t;
 
 player_t *player_create(sfVector2f pos);

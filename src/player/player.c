@@ -8,6 +8,7 @@
 #include "../../include/my_rpg.h"
 #include "../../include/player.h"
 #include "../../include/utils.h"
+#include <SFML/System/Clock.h>
 #include <stdio.h>
 #include <stdlib.h>
 
@@ -37,10 +38,12 @@ player_t *player_create(sfVector2f pos)
     player->speed = 3;
     player->alive = 1;
     player->health = 100;
+    player->health_max = 100;
     player->texture_clock = sfClock_create();
     player->last_pos = pos;
     player->gun = gun_create(get_gun_blueprint("pistol"));
     player_create_sprite(player, pos);
+    player->death_clock = NULL;
     return player;
 }
 
@@ -110,11 +113,15 @@ static void player_update_texture_rect(player_t *player)
         player->texture_rect.left += PLAYER_TEXTURE_WIDTH;
     if (player->direction.x == 0 && player->direction.y == 0)
         player->texture_rect.left = 0;
+    if (!player->alive)
+        player->texture_rect.left = PLAYER_TEXTURE_WIDTH * 7;
     sfSprite_setTextureRect(player->sprite, player->texture_rect);
 }
 
 void player_update(player_t *player, sfRenderWindow *window, sfView *view)
 {
+    if (!player->alive)
+        return;
     if (sfClock_getElapsedTime(player->texture_clock).microseconds > 100000){
         player_update_texture_rect(player);
         sfClock_restart(player->texture_clock);
@@ -125,6 +132,11 @@ void player_update(player_t *player, sfRenderWindow *window, sfView *view)
     sfSprite_setPosition(player->sprite, player->pos);
     if (player->gun != NULL)
         gun_update(player->gun, player->pos, window, view);
+    if (player->health <= 0){
+        player->alive = 0;
+        player->death_clock = sfClock_create();
+        player_update_texture_rect(player);
+    }
 }
 
 void player_destroy(player_t *player)
@@ -132,5 +144,7 @@ void player_destroy(player_t *player)
     sfSprite_destroy(player->sprite);
     sfTexture_destroy(player->texture);
     sfClock_destroy(player->texture_clock);
+    if (player->death_clock != NULL)
+        sfClock_destroy(player->death_clock);
     free(player);
 }
