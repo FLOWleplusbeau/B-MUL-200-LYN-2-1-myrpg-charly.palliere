@@ -9,9 +9,14 @@
 #include "../include/utils.h"
 #include <SFML/Graphics/View.h>
 #include <SFML/System/Vector2.h>
+#include <stdio.h>
 
 static sfVector2f offset_pos(sfVector2f pos, game_t *game)
 {
+    sfVector2f size = sfView_getSize(game->cam->view);
+
+    pos.x = pos.x - (size.x / 2) + 20;
+    pos.y = pos.y + (size.y / 2) - 60;
     return pos;
 }
 
