@@ -27,6 +27,7 @@ typedef struct map_s {
     sfTexture *bg_txt;
     sfSprite *bg_spr;
 
+    tile_list_t *lim;
     tile_list_t *calcu;
     tile_list_t *obj_c;
     tile_list_t *floor;
@@ -43,7 +44,8 @@ int def_collide(game_t *game, map_t *map);
 int **open_csv_coll(char *path);
 map_t *gen_map(void);
 
-void obj_disp(sfRenderWindow *window, game_t *game);
+void obj_disp(sfRenderWindow *window, game_t *game, tile_list_t *current);
+void parralax(sfRenderWindow *window, game_t *game);
 void map_display(game_t *game, sfRenderWindow *window);
 void map_destroy(game_t *game);
 

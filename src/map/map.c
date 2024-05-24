@@ -18,9 +18,8 @@ static void tiles_disp(sfRenderWindow *window, tile_list_t *map)
     }
 }
 
-void obj_disp(sfRenderWindow *window, game_t *game)
+void obj_disp(sfRenderWindow *window, game_t *game, tile_list_t *current)
 {
-    tile_list_t *current = game->map->obj_c;
     tile_list_t *prev = current;
 
     while (current != NULL) {
@@ -30,6 +29,13 @@ void obj_disp(sfRenderWindow *window, game_t *game)
     }
 }
 
+void parralax(sfRenderWindow *window, game_t *game)
+{
+    obj_disp(window, game, game->map->lab);
+    obj_disp(window, game, game->map->lab2);
+    obj_disp(window, game, game->map->obj_c);
+}
+
 void map_display(game_t *game, sfRenderWindow *window)
 {
     int x = game->player->pos.x - sfView_getSize(game->cam->view).x / 2;
@@ -37,6 +43,7 @@ void map_display(game_t *game, sfRenderWindow *window)
 
     sfSprite_setPosition(game->map->bg_spr, (sfVector2f){x, y});
     sfRenderWindow_drawSprite(window, game->map->bg_spr, NULL);
+    tiles_disp(window, game->map->lim);
     tiles_disp(window, game->map->calcu);
     tiles_disp(window, game->map->floor);
     tiles_disp(window, game->map->lab);
@@ -56,6 +63,7 @@ static void tiles_destroying(tile_list_t *map)
 
 void map_destroy(game_t *game)
 {
+    tiles_destroying(game->map->lim);
     tiles_destroying(game->map->calcu);
     tiles_destroying(game->map->floor);
     tiles_destroying(game->map->lab2);
