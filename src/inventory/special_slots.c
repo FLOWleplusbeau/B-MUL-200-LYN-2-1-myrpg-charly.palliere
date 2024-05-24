@@ -18,11 +18,9 @@ static bool check_shield(game_t *game, inventory_t *inventory)
         NULL
     };
 
-    for (int i = 0; list_shield[i] != NULL; i++) {
-        if (my_strcmp(inventory->item_taked, list_shield[i]) == 0) {
+    for (int i = 0; list_shield[i] != NULL; i++)
+        if (my_strcmp(inventory->item_taked, list_shield[i]) == 0)
             return true;
-        }
-    }
     return false;
 }
 
@@ -50,7 +48,7 @@ static bool check_weapon(game_t *game, inventory_t *inventory)
     };
 
     for (int i = 0; list_weapon[i] != NULL; i++)
-        if (my_strcmp(inventory->weapon_slot, list_weapon[i]) == 0)
+        if (my_strcmp(inventory->item_taked, list_weapon[i]) == 0)
             return true;
     return false;
 }
