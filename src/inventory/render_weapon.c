@@ -63,6 +63,82 @@ void render_assault(game_t *game, inventory_t *inventory,
     }
 }
 
+static void render_pistol_slot_one(game_t *game, inventory_t *inventory,
+    sfRenderWindow *window)
+{
+    sfVector2f scale_pistol = {1, 1};
+
+    if (inventory->slot_one != NULL && my_strcmp(inventory->slot_one,
+        "pistol") == 0) {
+        sfTexture_destroy(inventory->slot_one_texture);
+        inventory->slot_one_texture =
+            sfTexture_createFromFile("assets/pistol.png", NULL);
+        sfSprite_setTexture(inventory->slot_one_sprite,
+            inventory->slot_one_texture, sfTrue);
+        sfSprite_setScale(inventory->slot_one_sprite, scale_pistol);
+        sfSprite_setPosition(inventory->slot_one_sprite,
+            (sfVector2f){POS.x - 83, POS.y + 5});
+        sfRenderWindow_drawSprite(window, inventory->slot_one_sprite, NULL);
+    }
+}
+
+static void render_assault_slot_one(game_t *game, inventory_t *inventory,
+    sfRenderWindow *window)
+{
+    sfVector2f scale_pistol = {0.75, 0.75};
+
+    if (inventory->slot_one != NULL && my_strcmp(inventory->slot_one,
+        "assault") == 0) {
+        sfTexture_destroy(inventory->slot_one_texture);
+        inventory->slot_one_texture =
+            sfTexture_createFromFile("assets/ar.png", NULL);
+        sfSprite_setTexture(inventory->slot_one_sprite,
+            inventory->slot_one_texture, sfTrue);
+        sfSprite_setScale(inventory->slot_one_sprite, scale_pistol);
+        sfSprite_setPosition(inventory->slot_one_sprite,
+            (sfVector2f){POS.x - 67, POS.y + 10});
+        sfRenderWindow_drawSprite(window, inventory->slot_one_sprite, NULL);
+    }
+}
+
+static void render_smg_slot_one(game_t *game, inventory_t *inventory,
+    sfRenderWindow *window)
+{
+    sfVector2f scale_pistol = {0.75, 0.75};
+
+    if (inventory->slot_one != NULL && my_strcmp(inventory->slot_one,
+        "smg") == 0) {
+        sfTexture_destroy(inventory->slot_one_texture);
+        inventory->slot_one_texture =
+            sfTexture_createFromFile("assets/smg.png", NULL);
+        sfSprite_setTexture(inventory->slot_one_sprite,
+            inventory->slot_one_texture, sfTrue);
+        sfSprite_setScale(inventory->slot_one_sprite, scale_pistol);
+        sfSprite_setPosition(inventory->slot_one_sprite,
+            (sfVector2f){POS.x - 70, POS.y + 10});
+        sfRenderWindow_drawSprite(window, inventory->slot_one_sprite, NULL);
+    }
+}
+
+static void render_sniper_slot_one(game_t *game, inventory_t *inventory,
+    sfRenderWindow *window)
+{
+    sfVector2f scale_pistol = {0.75, 0.75};
+
+    if (inventory->slot_one != NULL && my_strcmp(inventory->slot_one,
+        "sniper") == 0) {
+        sfTexture_destroy(inventory->slot_one_texture);
+        inventory->slot_one_texture =
+            sfTexture_createFromFile("assets/sniper.png", NULL);
+        sfSprite_setTexture(inventory->slot_one_sprite,
+            inventory->slot_one_texture, sfTrue);
+        sfSprite_setScale(inventory->slot_one_sprite, scale_pistol);
+        sfSprite_setPosition(inventory->slot_one_sprite,
+            (sfVector2f){POS.x - 66, POS.y + 10});
+        sfRenderWindow_drawSprite(window, inventory->slot_one_sprite, NULL);
+    }
+}
+
 void render_pistol(game_t *game, inventory_t *inventory,
     sfRenderWindow *window, sfVector2f pos)
 {
@@ -97,6 +173,10 @@ static void render_weapon_slot(game_t *game, inventory_t *inventory,
         render_sniper(game, inventory, window,
             (sfVector2f){POS.x + 75, POS.y - 115});
     }
+    render_pistol_slot_one(game, inventory, window);
+    render_assault_slot_one(game, inventory, window);
+    render_smg_slot_one(game, inventory, window);
+    render_sniper_slot_one(game, inventory, window);
 }
 
 void render_all_slot(game_t *game, inventory_t *inventory,

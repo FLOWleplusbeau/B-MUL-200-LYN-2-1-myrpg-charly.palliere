@@ -29,6 +29,15 @@ static inventory_t *create_weapon_slot(inventory_t *inventory)
     return inventory;
 }
 
+static inventory_t *create_slot(inventory_t *inventory)
+{
+    inventory->slot_one = "pistol";
+    inventory->slot_one_texture =
+        sfTexture_createFromFile("assets/pistol.png", NULL);
+    inventory->slot_one_sprite = sfSprite_create();
+    return inventory;
+}
+
 inventory_t *create_inv(void)
 {
     inventory_t *inventory;
@@ -40,10 +49,10 @@ inventory_t *create_inv(void)
     inventory->inventory_sprite = sfSprite_create();
     inventory->inv_pressed_clock = sfClock_create();
     inventory->slot_pressed_clock = sfClock_create();
-    inventory->slot_one = "sniper";
-    inventory->slot_two = NULL;
-    inventory->slot_tree = NULL;
-    inventory->slot_four = NULL;
+    inventory = create_slot(inventory);
+    inventory->slot_two = "assault";
+    inventory->slot_tree = "smg";
+    inventory->slot_four = "sniper";
     inventory->item_taked = NULL;
     inventory->shield_slot = NULL;
     inventory->helmet_slot = NULL;
