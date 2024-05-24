@@ -20,6 +20,14 @@
 #include <stdio.h>
 #include <stdlib.h>
 
+static inventory_t *create_weapon_slot(inventory_t *inventory)
+{
+    inventory->weapon_slot = NULL;
+    inventory->weapon_texture = sfTexture_createFromFile
+        ("assets/pistol.png", NULL);
+    inventory->weapon_sprite = sfSprite_create();
+    return inventory;
+}
 
 inventory_t *create_inv(void)
 {
@@ -32,14 +40,14 @@ inventory_t *create_inv(void)
     inventory->inventory_sprite = sfSprite_create();
     inventory->inv_pressed_clock = sfClock_create();
     inventory->slot_pressed_clock = sfClock_create();
-    inventory->slot_one = "iron_shield";
+    inventory->slot_one = "sniper";
     inventory->slot_two = NULL;
     inventory->slot_tree = NULL;
     inventory->slot_four = NULL;
     inventory->item_taked = NULL;
     inventory->shield_slot = NULL;
     inventory->helmet_slot = NULL;
-    inventory->weapon_slot = NULL;
+    inventory = create_weapon_slot(inventory);
     inventory->slot_taken = 0;
     inventory->is_taked = 0;
     return inventory;
@@ -86,8 +94,10 @@ void game_display(game_t *game, sfRenderWindow *window)
     obj_disp(window, game);
     mob_list_display(game->mob_list, window);
     display_bullet_list(game->bullet_list, window);
-    if (game->inventory->is_open == 1)
+    if (game->inventory->is_open == 1) {
         render_inventory(game, game->inventory, window);
+        render_all_slot(game, game->inventory, window);
+    }
     sfRenderWindow_display(window);
 }
 

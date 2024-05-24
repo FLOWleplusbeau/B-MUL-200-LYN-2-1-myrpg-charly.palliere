@@ -31,6 +31,7 @@ SRC	=	src/main.c	\
 		src/inventory/handle_event.c	\
 		src/inventory/render_inventory.c	\
 		src/inventory/special_slots.c	\
+		src/inventory/render_weapon.c	\
 		src/mobs/mob.c	\
 		src/mobs/mob_list.c	\
 		src/health_bar.c \
