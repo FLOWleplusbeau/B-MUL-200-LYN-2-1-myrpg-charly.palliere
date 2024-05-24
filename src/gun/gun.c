@@ -95,8 +95,8 @@ void gun_update(gun_t *gun, sfVector2f player_pos,
     player_pos.y += ((float)PLAYER_TOTAL_HEIGHT / 2);
     gun_update_direction(gun, player_pos, view, window);
     gun->pos = (sfVector2f){
-        player_pos.x + gun->direction.x * 40,
-        player_pos.y + gun->direction.y * 40};
+        player_pos.x + gun->direction.x * 20,
+        player_pos.y + gun->direction.y * 20};
     gun_update_reload(gun);
     gun_update_sprite(gun);
 }
