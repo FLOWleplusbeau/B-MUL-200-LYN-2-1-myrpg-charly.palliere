@@ -32,6 +32,7 @@ SRC	=	src/main.c	\
 		src/inventory/render_inventory.c	\
 		src/mobs/mob.c	\
 		src/mobs/mob_list.c	\
+		src/health_bar.c \
 
 
 NAME = my_rpg

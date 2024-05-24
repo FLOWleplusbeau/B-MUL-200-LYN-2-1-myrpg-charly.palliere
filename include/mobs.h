@@ -47,6 +47,7 @@ typedef struct mob_s {
     int speed;
     int alive;
     int health;
+    int health_max;
 }mob_t;
 
 mob_t *mob_create(sfVector2f pos);

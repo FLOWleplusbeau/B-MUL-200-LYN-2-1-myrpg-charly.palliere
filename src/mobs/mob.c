@@ -40,6 +40,7 @@ mob_t *mob_create(sfVector2f pos)
     mob->shoot_clock = sfClock_create();
     mob->last_pos = pos;
     mob->health = 10;
+    mob->health_max = 10;
     mob_create_sprite(mob);
     return mob;
 }
