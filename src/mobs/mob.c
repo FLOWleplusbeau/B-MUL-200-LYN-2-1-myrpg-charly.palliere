@@ -104,6 +104,8 @@ void mob_update(mob_t *mob, sfRenderWindow *window, game_t *game)
         mob->pos.x + ((float)MOB_TOTAL_WIDTH / 4),
         mob->pos.y + ((float)MOB_TOTAL_HEIGHT / 4),
         MOB_TOTAL_WIDTH / 2, MOB_TOTAL_HEIGHT / 2};
+    if (mob->health <= 0)
+        mob->alive = 0;
 }
 
 void mob_display(mob_t *mob, sfRenderWindow *window)

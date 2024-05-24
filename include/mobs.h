@@ -32,8 +32,8 @@ mob_list_t *add_mob_to_mob_list(mob_list_t *list,
     mob_t *mob);
 void mob_list_display(mob_list_t *list, sfRenderWindow *window);
 void mob_list_destroy(mob_list_t *list);
-void mob_list_remove(mob_list_t *list, mob_t *mob);
-void mob_list_update(mob_list_t *list, sfRenderWindow *window, game_t *game);
+mob_list_t *mob_list_update(mob_list_t *list, sfRenderWindow *window,
+    game_t *game);
 
 typedef struct mob_s {
     sfSprite *sprite;

@@ -94,7 +94,7 @@ static void game_update(game_t *game, sfRenderWindow *window)
     check_collision_player_obstacle(game->player, game->obstacle_list);
     camera_update(game->cam, game->player->pos, window);
     game->bullet_list = update_bullet_list(game->bullet_list);
-    mob_list_update(game->mob_list, window, game);
+    game->mob_list = mob_list_update(game->mob_list, window, game);
     check_collision_bullet_mob(game);
     check_collision_bullet_obstacle(game);
     check_collision_bullet_player(game);
