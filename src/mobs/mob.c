@@ -39,8 +39,8 @@ mob_t *mob_create(sfVector2f pos)
     mob->texture_clock = sfClock_create();
     mob->shoot_clock = sfClock_create();
     mob->last_pos = pos;
-    mob->health = 10;
-    mob->health_max = 10;
+    mob->health = MOB_HP;
+    mob->health_max = MOB_HP;
     mob_create_sprite(mob);
     mob->health_bar = health_bar_create((sfVector2f){mob->pos.x,
         mob->pos.y - 20}, (sfVector2f){MOB_TOTAL_WIDTH, 10}, mob->health,
