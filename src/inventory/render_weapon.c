@@ -87,7 +87,7 @@ static void render_weapon_slot(game_t *game, inventory_t *inventory,
     sfVector2f pos_weapon = {game->player->pos.x + 75,
         game->player->pos.y - 115};
 
-    if (inventory->is_open == 1 && inventory->weapon_slot != NULL) {
+    if (inventory->is_open && inventory->weapon_slot != NULL) {
         render_pistol(game, inventory, window,
             (sfVector2f) {POS.x + 75, POS.y - 115});
         render_assault(game, inventory, window,

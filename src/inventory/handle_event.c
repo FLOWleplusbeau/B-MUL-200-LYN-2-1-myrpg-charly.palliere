@@ -149,7 +149,7 @@ int check_click_inv(game_t *game, inventory_t *inventory)
 // TODO: Handle when a slot is pressed
 void handle_event_inv(game_t *game, sfRenderWindow *window)
 {
-    if (sfMouse_isButtonPressed(sfMouseLeft) && game->inventory->is_open == 1
+    if (sfMouse_isButtonPressed(sfMouseLeft) && game->inventory->is_open
     && sfClock_getElapsedTime(game->inventory->slot_pressed_clock).microseconds
     > 100000) {
         check_click_inv(game, game->inventory);

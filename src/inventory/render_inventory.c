@@ -16,7 +16,7 @@ void render_inventory(game_t *game, inventory_t *inventory,
         game->player->pos.y - 125};
     sfIntRect rect_inv = {0, 0, 626, 352};
 
-    if (inventory->is_open == 1) {
+    if (inventory->is_open) {
         sfSprite_setTexture(inventory->inventory_sprite,
             inventory->inventory_texture, sfTrue);
         sfSprite_setScale(inventory->inventory_sprite, scale_inv);
