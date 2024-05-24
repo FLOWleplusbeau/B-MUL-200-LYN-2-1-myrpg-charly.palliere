@@ -5,8 +5,8 @@
 ** health_bar
 */
 
-#include "include/my_rpg.h"
-#include "include/utils.h"
+#include "../include/my_rpg.h"
+#include "../include/utils.h"
 #include <SFML/System/Vector2.h>
 
 health_bar_t *health_bar_create(sfVector2f pos, sfVector2f size,
@@ -32,8 +32,13 @@ health_bar_t *health_bar_create(sfVector2f pos, sfVector2f size,
 
 void health_bar_update(health_bar_t *health_bar, sfVector2f pos, int health)
 {
+    int ratio = (float)health / health_bar->health_max;
+
+    if (ratio < 0)
+        ratio = 0;
     health_bar->health = health;
-    health_bar->size = (sfVector2f){health, 10};
+    health_bar->size = (sfVector2f){health_bar->bg_size.x *
+    ratio, health_bar->bg_size.y};
     sfRectangleShape_setSize(health_bar->bar, health_bar->size);
     sfRectangleShape_setPosition(health_bar->bar, pos);
     sfRectangleShape_setPosition(health_bar->bg, pos);

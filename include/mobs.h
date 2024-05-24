@@ -10,6 +10,7 @@
 #include <SFML/Graphics/Types.h>
 #include <SFML/System/Types.h>
 #include <SFML/System/Vector2.h>
+#include "utils.h"
 
 #ifndef MOBS_H_
     #define MOBS_H_
@@ -44,6 +45,7 @@ typedef struct mob_s {
     sfVector2f last_pos;
     sfVector2f direction;
     sfClock *shoot_clock;
+    health_bar_t *health_bar;
     int speed;
     int alive;
     int health;

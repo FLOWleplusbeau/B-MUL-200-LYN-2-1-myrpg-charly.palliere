@@ -54,9 +54,7 @@ game_t *game_create(sfRenderWindow *window)
     game->obstacle_list = NULL;
     game->mob_list = NULL;
     game->mob_list = add_mob_to_mob_list(game->mob_list,
-        mob_create((sfVector2f){300, 300}));
-    game->obstacle_list = add_obstacle_to_obstacle_list(game->obstacle_list,
-        obstacle_create((sfVector2f){230, 230}));
+        mob_create((sfVector2f){4200, 6500}));
     def_collide(game, game->map);
     return game;
 }
