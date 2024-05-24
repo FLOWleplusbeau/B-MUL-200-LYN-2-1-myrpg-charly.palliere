@@ -7,6 +7,7 @@
 
 #include <SFML/Graphics.h>
 #include <SFML/Audio.h>
+#include <SFML/Graphics/Rect.h>
 #include <SFML/Graphics/Types.h>
 #include <SFML/System/Types.h>
 #include <SFML/System/Vector2.h>
@@ -23,6 +24,15 @@
 
 typedef struct game_s game_t;
 typedef struct mob_s mob_t;
+
+typedef struct mob_spawner_s {
+    sfClock *clock;
+    sfVector2f pos;
+    sfIntRect hitbox;
+    sfVector2f *mob_positions;
+    int mob_count;
+    int spawn_rate;
+}mob_spawner_t;
 
 typedef struct mob_list_s {
     struct mob_s *mob;

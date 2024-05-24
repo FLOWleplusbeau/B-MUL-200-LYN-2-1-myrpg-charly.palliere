@@ -116,6 +116,8 @@ void mob_update(mob_t *mob, sfRenderWindow *window, game_t *game)
     sfTime time = sfClock_getElapsedTime(mob->texture_clock);
     float seconds = sfTime_asSeconds(time);
 
+    if (vector_get_distance(mob->pos, game->player->pos) > 1000)
+        return;
     mob->last_pos = mob->pos;
     mob_move(mob, game->player);
     mob_shoot(mob, game);

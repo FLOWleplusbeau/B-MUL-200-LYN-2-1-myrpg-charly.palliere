@@ -34,6 +34,7 @@ SRC	=	src/main.c	\
 		src/inventory/render_weapon.c	\
 		src/mobs/mob.c	\
 		src/mobs/mob_list.c	\
+		src/mobs/spawner.c	\
 		src/health_bar.c \
 
 
