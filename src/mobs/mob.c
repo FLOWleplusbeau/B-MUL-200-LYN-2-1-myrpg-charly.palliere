@@ -118,10 +118,10 @@ void mob_update(mob_t *mob, sfRenderWindow *window, game_t *game)
 
     mob->last_pos = mob->pos;
     mob_move(mob, game->player);
-    check_collision_mob_obstacle(mob, game->obstacle_list);
     mob_shoot(mob, game);
     mob_update_texture(mob);
     mob_set_position(mob, mob->pos);
+    check_collision_mob_obstacle(mob, game->obstacle_list);
     if (mob->health <= 0)
         mob->alive = 0;
 }
