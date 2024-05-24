@@ -67,7 +67,8 @@ static void handle_inventory_input(game_t *game)
 void player_handle_input(player_t *player, game_t *game,
     sfRenderWindow *window)
 {
-    player_handle_movement(player, game);
+    if (game->freeze_game == 0)
+        player_handle_movement(player, game);
     player_handle_reload(player, game);
     if (sfKeyboard_isKeyPressed(sfKeyE) &&
         sfClock_getElapsedTime(game->inventory->inv_pressed_clock).microseconds
@@ -77,8 +78,8 @@ void player_handle_input(player_t *player, game_t *game,
     if (game->inventory->is_open == 1) {
         handle_event_inv(game, game->window);
     }
-    if (sfKeyboard_isKeyPressed(sfKeySpace) ||
-    sfMouse_isButtonPressed(sfMouseLeft))
+    if ((sfKeyboard_isKeyPressed(sfKeySpace) ||
+    sfMouse_isButtonPressed(sfMouseLeft)) && game->freeze_game == 0)
         if (!(game->inventory->is_open == 1))
             player_handle_shoot(player, game);
 }

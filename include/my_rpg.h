@@ -35,16 +35,20 @@
     #include <SFML/Window/Window.h>
 
     #include "my.h"
+    #include "ui.h"
     #include "map.h"
+    #include "dial.h"
     #include "camera.h"
     #include "mylist.h"
     #include "player.h"
     #include "bullet.h"
 
 typedef struct game_s {
+    int freeze_game;
     map_t *map;
     player_t *player;
     cam_t *cam;
+    ui_t *ui;
     bullet_list_t *bullet_list;
     obstacle_list_t *obstacle_list;
     mob_list_t *mob_list;
