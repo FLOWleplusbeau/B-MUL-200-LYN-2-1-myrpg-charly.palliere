@@ -32,7 +32,7 @@ inventory_t *create_inv(void)
     inventory->inventory_sprite = sfSprite_create();
     inventory->inv_pressed_clock = sfClock_create();
     inventory->slot_pressed_clock = sfClock_create();
-    inventory->slot_one = "pistol";
+    inventory->slot_one = "iron_shield";
     inventory->slot_two = NULL;
     inventory->slot_tree = NULL;
     inventory->slot_four = NULL;
