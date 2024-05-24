@@ -34,6 +34,14 @@ typedef struct mob_spawner_s {
     int spawn_rate;
 }mob_spawner_t;
 
+mob_spawner_t *spawner_create(sfVector2f pos, int spawn_rate, sfVector2f size);
+void spawner_set_mob_positions(mob_spawner_t *spawner, sfVector2f *positions,
+    int nb_mob);
+void spawner_displaye(sfRenderWindow *window, mob_spawner_t *spawner);
+void spawner_update(mob_spawner_t *spawner, game_t *game);
+
+void spawner_destroy(mob_spawner_t *spawner);
+
 typedef struct mob_list_s {
     struct mob_s *mob;
     struct mob_list_s *next;
