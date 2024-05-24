@@ -12,6 +12,8 @@ void gen_calc(map_t *map)
 {
     map->calcu = def_csv_l(map, map->calcu,
         "assets/csv/map_space_breakout_Tuiles.csv");
+    map->floor = def_csv_l(map, map->calcu,
+        "assets/csv/map_space_breakout_on_floor.csv");
     map->obj_c = def_csv_l(map, map->obj_c,
         "assets/csv/map_space_breakout_obj.csv");
     map->lab2 = def_csv_l(map, map->lab2,

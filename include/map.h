@@ -27,6 +27,7 @@ typedef struct map_s {
 
     tile_list_t *calcu;
     tile_list_t *obj_c;
+    tile_list_t *floor;
     tile_list_t *lab2;
     tile_list_t *lab;
 }map_t;
