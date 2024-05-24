@@ -57,9 +57,7 @@ game_t *game_create(sfRenderWindow *window)
     game->obstacle_list = NULL;
     game->mob_list = NULL;
     game->mob_list = add_mob_to_mob_list(game->mob_list,
-        mob_create((sfVector2f){300, 300}));
-    game->obstacle_list = add_obstacle_to_obstacle_list(game->obstacle_list,
-        obstacle_create((sfVector2f){230, 230}));
+        mob_create((sfVector2f){4200, 6500}));
     def_collide(game, game->map);
     return game;
 }
@@ -99,7 +97,7 @@ static void game_update(game_t *game, sfRenderWindow *window)
     check_collision_player_obstacle(game->player, game->obstacle_list);
     camera_update(game->cam, game->player->pos, window);
     game->bullet_list = update_bullet_list(game->bullet_list);
-    mob_list_update(game->mob_list, window, game);
+    game->mob_list = mob_list_update(game->mob_list, window, game);
     check_collision_bullet_mob(game);
     check_collision_bullet_obstacle(game);
     check_collision_bullet_player(game);

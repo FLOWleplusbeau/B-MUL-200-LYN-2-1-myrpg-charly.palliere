@@ -39,8 +39,12 @@ mob_t *mob_create(sfVector2f pos)
     mob->texture_clock = sfClock_create();
     mob->shoot_clock = sfClock_create();
     mob->last_pos = pos;
-    mob->health = 10;
+    mob->health = MOB_HP;
+    mob->health_max = MOB_HP;
     mob_create_sprite(mob);
+    mob->health_bar = health_bar_create((sfVector2f){mob->pos.x,
+        mob->pos.y - 20}, (sfVector2f){MOB_TOTAL_WIDTH, 10}, mob->health,
+        mob->health_max);
     return mob;
 }
 
@@ -93,17 +97,22 @@ void mob_update(mob_t *mob, sfRenderWindow *window, game_t *game)
     mob_move(mob, game->player);
     mob_shoot(mob, game);
     mob_update_texture(mob);
+    health_bar_update(mob->health_bar, (sfVector2f){mob->pos.x,
+        mob->pos.y - 20}, mob->health);
     sfSprite_setPosition(mob->sprite, mob->pos);
     mob->hitbox = (sfIntRect){
         mob->pos.x + ((float)MOB_TOTAL_WIDTH / 4),
         mob->pos.y + ((float)MOB_TOTAL_HEIGHT / 4),
         MOB_TOTAL_WIDTH / 2, MOB_TOTAL_HEIGHT / 2};
+    if (mob->health <= 0)
+        mob->alive = 0;
 }
 
 void mob_display(mob_t *mob, sfRenderWindow *window)
 {
     sfRenderWindow_drawSprite(window, mob->sprite, NULL);
     display_hitbox(mob->hitbox, window);
+    health_bar_display(mob->health_bar, window);
 }
 
 void mob_destroy(mob_t *mob)
@@ -111,5 +120,6 @@ void mob_destroy(mob_t *mob)
     sfSprite_destroy(mob->sprite);
     sfTexture_destroy(mob->texture);
     sfClock_destroy(mob->texture_clock);
+    health_bar_destroy(mob->health_bar);
     free(mob);
 }
