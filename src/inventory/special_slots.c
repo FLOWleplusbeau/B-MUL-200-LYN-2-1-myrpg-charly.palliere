@@ -40,6 +40,21 @@ static bool check_helmet(game_t *game, inventory_t *inventory)
     return false;
 }
 
+static bool check_weapon(game_t *game, inventory_t *inventory)
+{
+    char *list_weapon[] = {
+        "pistol",
+        "minigun",
+        "rpg",
+        NULL
+    };
+
+    for (int i = 0; list_weapon[i] != NULL; i++)
+        if (my_strcmp(inventory->weapon_slot, list_weapon[i]) == 0)
+            return true;
+    return false;
+}
+
 static void click_shield_slot(game_t *game, inventory_t *inventory)
 {
     if (inventory->item_taked == NULL) {
@@ -63,9 +78,23 @@ static void click_helmet_slot(game_t *game, inventory_t *inventory)
         check_helmet(game, inventory)) {
         inventory->helmet_slot = inventory->item_taked;
         inventory->item_taked = NULL;
-        printf("Item droped\nItem helmet : %s\n\n", inventory->shield_slot);
+        printf("Item droped\nItem helmet : %s\n\n", inventory->helmet_slot);
     }
     printf("(helmet) Item Taken : %s\n", inventory->item_taked);
+}
+
+static void click_weapon_slot(game_t *game, inventory_t *inventory)
+{
+    if (inventory->item_taked == NULL) {
+        inventory->item_taked = inventory->weapon_slot;
+        inventory->weapon_slot = NULL;
+    } else if (inventory->weapon_slot == NULL &&
+        check_weapon(game, inventory)) {
+        inventory->weapon_slot = inventory->item_taked;
+        inventory->item_taked = NULL;
+        printf("Item droped\nItem weapon : %s\n\n", inventory->weapon_slot);
+    }
+    printf("(weapon) Item Taken : %s\n", inventory->item_taked);
 }
 
 void cord_special_slot_1920(game_t *game, inventory_t *inventory,
@@ -81,6 +110,11 @@ void cord_special_slot_1920(game_t *game, inventory_t *inventory,
         (sfClock_getElapsedTime(inventory->slot_pressed_clock).microseconds
         > 200000))
         click_helmet_slot(game, inventory);
+    if ((mouse_pos.x > 1155 && mouse_pos.x < 1240) &&
+        (mouse_pos.y > 333 && mouse_pos.y < 420) &&
+        (sfClock_getElapsedTime(inventory->slot_pressed_clock).microseconds
+        > 200000))
+        click_weapon_slot(game, inventory);
 }
 
 void call_special_slots_1920(game_t *game, inventory_t *inventory,

@@ -37,6 +37,9 @@ inventory_t *create_inv(void)
     inventory->slot_tree = NULL;
     inventory->slot_four = NULL;
     inventory->item_taked = NULL;
+    inventory->shield_slot = NULL;
+    inventory->helmet_slot = NULL;
+    inventory->weapon_slot = NULL;
     inventory->slot_taken = 0;
     inventory->is_taked = 0;
     return inventory;
