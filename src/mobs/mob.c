@@ -99,21 +99,29 @@ static void mob_shoot(mob_t *mob, game_t *game)
     sfClock_restart(mob->shoot_clock);
 }
 
-void mob_update(mob_t *mob, sfRenderWindow *window, game_t *game)
+void mob_set_position(mob_t *mob, sfVector2f pos)
 {
-    sfTime time = sfClock_getElapsedTime(mob->texture_clock);
-    float seconds = sfTime_asSeconds(time);
-
-    mob_move(mob, game->player);
-    mob_shoot(mob, game);
-    mob_update_texture(mob);
-    health_bar_update(mob->health_bar, (sfVector2f){mob->pos.x,
-        mob->pos.y - 20}, mob->health);
+    mob->pos = pos;
     sfSprite_setPosition(mob->sprite, mob->pos);
     mob->hitbox = (sfIntRect){
         mob->pos.x + ((float)MOB_TOTAL_WIDTH / 4),
         mob->pos.y + ((float)MOB_TOTAL_HEIGHT / 4),
         MOB_TOTAL_WIDTH / 2, MOB_TOTAL_HEIGHT / 2};
+    health_bar_update(mob->health_bar, (sfVector2f){mob->pos.x,
+        mob->pos.y - 20}, mob->health);
+}
+
+void mob_update(mob_t *mob, sfRenderWindow *window, game_t *game)
+{
+    sfTime time = sfClock_getElapsedTime(mob->texture_clock);
+    float seconds = sfTime_asSeconds(time);
+
+    mob->last_pos = mob->pos;
+    mob_move(mob, game->player);
+    check_collision_mob_obstacle(mob, game->obstacle_list);
+    mob_shoot(mob, game);
+    mob_update_texture(mob);
+    mob_set_position(mob, mob->pos);
     if (mob->health <= 0)
         mob->alive = 0;
 }

@@ -11,6 +11,7 @@
     #include <SFML/Audio.h>
     #include <SFML/Graphics.h>
     #include "player.h"
+    #include "mobs.h"
 
 typedef struct obstacle_s {
     sfRectangleShape *sprite;
@@ -34,6 +35,6 @@ void obstacle_list_destroy(obstacle_list_t *list);
 void obstacle_list_remove(obstacle_list_t *list, obstacle_t *obstacle);
 
 int check_collision_player_obstacle(player_t *player, obstacle_list_t *list);
-
+int check_collision_mob_obstacle(mob_t *mob, obstacle_list_t *list);
 
 #endif /* !OBSTACLE_H_ */

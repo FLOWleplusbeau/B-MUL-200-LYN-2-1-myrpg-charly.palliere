@@ -55,6 +55,7 @@ typedef struct mob_s {
 
 mob_t *mob_create(sfVector2f pos);
 void mob_update(mob_t *mob, sfRenderWindow *window, game_t *game);
+void mob_set_position(mob_t *mob, sfVector2f pos);
 void mob_display(mob_t *mob, sfRenderWindow *window);
 void mob_destroy(mob_t *mob);
 
