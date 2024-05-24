@@ -32,6 +32,11 @@ void obj_disp(sfRenderWindow *window, game_t *game)
 
 void map_display(game_t *game, sfRenderWindow *window)
 {
+    int x = game->player->pos.x - sfView_getSize(game->cam->view).x / 2;
+    int y = game->player->pos.y - sfView_getSize(game->cam->view).y / 2;
+
+    sfSprite_setPosition(game->map->bg_spr, (sfVector2f){x, y});
+    sfRenderWindow_drawSprite(window, game->map->bg_spr, NULL);
     tiles_disp(window, game->map->calcu);
     tiles_disp(window, game->map->floor);
     tiles_disp(window, game->map->lab);

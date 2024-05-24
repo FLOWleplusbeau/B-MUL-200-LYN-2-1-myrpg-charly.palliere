@@ -10,6 +10,11 @@
 
 void gen_calc(map_t *map)
 {
+    char *asset = "assets/sky_bg.jpg";
+
+    map->bg_txt = sfTexture_createFromFile("assets/sky_bg.jpg", NULL);
+    map->bg_spr = sfSprite_create();
+    sfSprite_setTexture(map->bg_spr, map->bg_txt, sfTrue);
     map->calcu = def_csv_l(map, map->calcu,
         "assets/csv/map_space_breakout_Tuiles.csv");
     map->floor = def_csv_l(map, map->calcu,

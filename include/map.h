@@ -24,6 +24,8 @@ typedef struct tile_list_s {
 typedef struct map_s {
     int **collisions;
     sfTexture *tileset;
+    sfTexture *bg_txt;
+    sfSprite *bg_spr;
 
     tile_list_t *calcu;
     tile_list_t *obj_c;
