@@ -31,6 +31,10 @@ typedef struct inventory_s {
     char *slot_tree;
     char *slot_four;
 
+    char *shield_slot;
+    char *helmet_slot;
+    char *weapon_slot;
+
     int is_taked;
     int slot_taken;
     char *item_taked;
@@ -39,5 +43,7 @@ typedef struct inventory_s {
 void render_inventory(game_t *game, inventory_t *inventory,
     sfRenderWindow *window);
 void handle_event_inv(game_t *game, sfRenderWindow *window);
+void call_special_slots_1920(game_t *game, inventory_t *inventory,
+    sfVector2i mouse_pos);
 
 #endif /* !INVENTORY_H_ */

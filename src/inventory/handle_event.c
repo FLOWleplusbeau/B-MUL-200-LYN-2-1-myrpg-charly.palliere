@@ -137,6 +137,7 @@ int check_click_inv(game_t *game, inventory_t *inventory)
     if (sfRenderWindow_getSize(game->window).x == 1920) {
         call_first_slot_1920(game, inventory, mouse_pos);
         call_last_slot_1920(game, inventory, mouse_pos);
+        call_special_slots_1920(game, inventory, mouse_pos);
     } else {
         call_first_slot_1280(game, inventory, mouse_pos);
         call_last_slot_1280(game, inventory, mouse_pos);

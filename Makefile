@@ -30,6 +30,7 @@ SRC	=	src/main.c	\
 		src/menu/settings.c	\
 		src/inventory/handle_event.c	\
 		src/inventory/render_inventory.c	\
+		src/inventory/special_slots.c	\
 		src/mobs/mob.c	\
 		src/mobs/mob_list.c	\
 
