@@ -7,6 +7,7 @@
 
 #include "../include/my_rpg.h"
 #include "../include/map.h"
+#include "../include/dial.h"
 #include <SFML/Graphics/Color.h>
 #include <SFML/Graphics/RenderWindow.h>
 #include <SFML/Graphics/Sprite.h>
@@ -89,6 +90,7 @@ game_t *game_create(sfRenderWindow *window)
     game->spawners = NULL;
     game_create_spawner(game);
     def_collide(game, game->map);
+    set_text(game);
     return game;
 }
 
@@ -103,12 +105,16 @@ static void game_do_event(sfRenderWindow* window, sfEvent event, game_t *game)
         sfRenderWindow_destroy(window);
         exit(0);
     }
+    txt_update(event, game);
     player_handle_input(game->player, game, window);
     handle_event_inv(game, window);
 }
 
 void game_display(game_t *game, sfRenderWindow *window)
 {
+    sfText *text = sfText_create();
+    sfFont *font = sfFont_createFromFile("assets/8-bit.ttf");
+
     sfRenderWindow_clear(window, sfBlack);
     sfRenderWindow_setView(window, game->cam->view);
     map_display(game, window);
@@ -116,12 +122,11 @@ void game_display(game_t *game, sfRenderWindow *window)
     obj_disp(window, game);
     mob_list_display(game->mob_list, window);
     display_bullet_list(game->bullet_list, window);
+    txt_display(window, game);
     if (game->inventory->is_open == 1) {
         render_inventory(game, game->inventory, window);
         render_all_slot(game, game->inventory, window);
     }
-    for (int i = 0; i < game->nb_spawner; i++)
-        spawner_displaye(window, game->spawners[i]);
     sfRenderWindow_display(window);
 }
 
@@ -130,8 +135,10 @@ static void game_update(game_t *game, sfRenderWindow *window)
     player_update(game->player, window, game->cam->view);
     check_collision_player_obstacle(game->player, game->obstacle_list);
     camera_update(game->cam, game->player->pos, window);
-    game->bullet_list = update_bullet_list(game->bullet_list);
-    game->mob_list = mob_list_update(game->mob_list, window, game);
+    if (game->freeze_game == 0) {
+        game->bullet_list = update_bullet_list(game->bullet_list);
+        game->mob_list = mob_list_update(game->mob_list, window, game);
+    }
     check_collision_bullet_mob(game);
     check_collision_bullet_obstacle(game);
     check_collision_bullet_player(game);
@@ -157,6 +164,7 @@ void game_destroy(game_t *game)
     sfTexture_destroy(game->map->tileset);
     destroy_bullet_list(game->bullet_list);
     obstacle_list_destroy(game->obstacle_list);
+    dial_destroy(game);
     mob_list_destroy(game->mob_list);
     camera_destroy(game->cam);
     free(game);

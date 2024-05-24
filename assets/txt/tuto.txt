@@ -1,0 +1,16 @@
+[Chevalier: reprends connaissance]
+Argh, ma tête...
+[Chevalier: reprends connaissance]
+Où suis-je ?
+
+[Chevalier: reprends connaissance]
+Me voilà bien engourdi...
+[Chevalier: reprends connaissance]
+Je dois me concentrer pour me remettre sur pied.
+
+[Chevalier: se redresse]
+Je devrais pouvoir me déplacer...
+[Chevalier: se redresse]
+Z pour avancer, q pour aller à gauche, d à droite, et s en bas
+[Chevalier: se redresse]
+Allez, on se remue !
