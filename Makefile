@@ -7,6 +7,7 @@
 
 SRC	=	src/main.c	\
 		src/game.c	\
+		src/game_health_bar.c	\
 		src/player/player.c	\
 		src/player/input.c	\
 		src/player/shoot.c	\

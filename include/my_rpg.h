@@ -51,8 +51,12 @@ typedef struct game_s {
     mob_spawner_t **spawners;
     int nb_spawner;
     inventory_t *inventory;
+    health_bar_t *health_bar;
     sfRenderWindow *window;
 }game_t;
+
+health_bar_t *game_health_bar_create(game_t *game);
+void game_health_bar_update(game_t *game);
 
 typedef struct menu_s {
     int load;

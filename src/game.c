@@ -7,18 +7,7 @@
 
 #include "../include/my_rpg.h"
 #include "../include/map.h"
-#include <SFML/Graphics/Color.h>
-#include <SFML/Graphics/RenderWindow.h>
-#include <SFML/Graphics/Sprite.h>
-#include <SFML/Graphics/Texture.h>
-#include <SFML/Graphics/Types.h>
-#include <SFML/Graphics/View.h>
-#include <SFML/System/Clock.h>
-#include <SFML/System/Vector2.h>
-#include <SFML/Window/Keyboard.h>
-#include <SFML/Window/Mouse.h>
-#include <stdio.h>
-#include <stdlib.h>
+#include "../include/utils.h"
 
 static inventory_t *create_weapon_slot(inventory_t *inventory)
 {
@@ -78,6 +67,7 @@ game_t *game_create(sfRenderWindow *window)
     game->obstacle_list = NULL;
     game->mob_list = NULL;
     game->spawners = NULL;
+    game->health_bar = game_health_bar_create(game);
     game_create_spawner(game);
     def_collide(game, game->map);
     return game;
@@ -113,6 +103,7 @@ void game_display(game_t *game, sfRenderWindow *window)
     }
     for (int i = 0; i < game->nb_spawner; i++)
         spawner_displaye(window, game->spawners[i]);
+    health_bar_display(game->health_bar, window);
     sfRenderWindow_display(window);
 }
 
@@ -128,6 +119,7 @@ static void game_update(game_t *game, sfRenderWindow *window)
     check_collision_bullet_player(game);
     for (int i = 0; i < game->nb_spawner; i++)
         spawner_update(game->spawners[i], game);
+    game_health_bar_update(game);
 }
 
 void game_loop(game_t *game, sfRenderWindow *window, sfEvent event)
@@ -155,5 +147,6 @@ void game_destroy(game_t *game)
     obstacle_list_destroy(game->obstacle_list);
     mob_list_destroy(game->mob_list);
     camera_destroy(game->cam);
+    health_bar_destroy(game->health_bar);
     free(game);
 }
