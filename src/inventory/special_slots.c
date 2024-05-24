@@ -42,8 +42,9 @@ static bool check_weapon(game_t *game, inventory_t *inventory)
 {
     char *list_weapon[] = {
         "pistol",
-        "minigun",
-        "rpg",
+        "assault",
+        "smg",
+        "sniper",
         NULL
     };
 

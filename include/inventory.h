@@ -17,6 +17,7 @@
     #include <SFML/Window/Keyboard.h>
     #include <SFML/Window/Mouse.h>
     #include <SFML/System/Clock.h>
+    #define POS game->player->pos
 
 typedef struct game_s game_t;
 
@@ -33,7 +34,10 @@ typedef struct inventory_s {
 
     char *shield_slot;
     char *helmet_slot;
+
     char *weapon_slot;
+    sfSprite *weapon_sprite;
+    sfTexture *weapon_texture;
 
     int is_taked;
     int slot_taken;
@@ -45,5 +49,7 @@ void render_inventory(game_t *game, inventory_t *inventory,
 void handle_event_inv(game_t *game, sfRenderWindow *window);
 void call_special_slots_1920(game_t *game, inventory_t *inventory,
     sfVector2i mouse_pos);
+void render_all_slot(game_t *game, inventory_t *inventory,
+    sfRenderWindow *window);
 
 #endif /* !INVENTORY_H_ */
