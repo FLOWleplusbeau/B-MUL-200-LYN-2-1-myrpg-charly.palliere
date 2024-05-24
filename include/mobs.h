@@ -17,8 +17,8 @@
 
     #define MOB_TEXTURE_WIDTH 32
     #define MOB_TEXTURE_HEIGHT 32
-    #define MOB_TOTAL_WIDTH 128
-    #define MOB_TOTAL_HEIGHT 128
+    #define MOB_TOTAL_WIDTH 64
+    #define MOB_TOTAL_HEIGHT 64
     #define MOB_HP 30
 
 typedef struct game_s game_t;
