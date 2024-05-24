@@ -17,14 +17,21 @@
 
 static void put_description(void)
 {
-    my_putstr("HUNTER\n");
-    my_putstr("\n");
-    my_putstr("kill the most amount of ducks\n");
-    my_putstr("\n");
-    my_putstr("COMMANDS:\n");
-    my_putstr("    -Right click = SHOOT\n");
-    my_putstr("    -Left click / R = RELOAD\n");
-    my_putstr("    -Enter = CONTINUE\n");
+    char *help = "SPACE BREAKOUT\n\n"
+    "\tOur my_rpg Project,\n\t Welcome in a spaceshipe where nothing makes "
+    "sense.\n\t Be prepared to face the unexpected.\n\n"
+    "COMMANDS\n"
+    "\t-Left click / Space = SHOOT\n"
+    "\t-R = Move RELOAD\n"
+    "\t-Space = SKIP DIALOG\n"
+    "\t-Z = Move FORWARD\n"
+    "\t-Q = Move LEFT\n"
+    "\t-S = Move BACKWARD\n"
+    "\t-D = Move RIGHT\n"
+    "\t-E = Open INVENTORY\n"
+    "\t-Escape = Leave MENU\n";
+
+    printf("%s", help);
 }
 
 int do_game(settings_t *settings, sfEvent event)
