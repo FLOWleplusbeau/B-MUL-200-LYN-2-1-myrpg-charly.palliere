@@ -136,6 +136,11 @@ void game_loop(game_t *game, sfRenderWindow *window, sfEvent event)
         game_do_event(window, event, game);
         game_update(game, window);
         game_display(game, window);
+        if (!game->player->alive &&
+            sfClock_getElapsedTime(game->player->death_clock).microseconds
+                > 3000000){
+            break;
+        }
     }
 }
 
