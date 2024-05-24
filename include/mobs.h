@@ -7,6 +7,7 @@
 
 #include <SFML/Graphics.h>
 #include <SFML/Audio.h>
+#include <SFML/Graphics/Rect.h>
 #include <SFML/Graphics/Types.h>
 #include <SFML/System/Types.h>
 #include <SFML/System/Vector2.h>
@@ -20,9 +21,26 @@
     #define MOB_TOTAL_WIDTH 64
     #define MOB_TOTAL_HEIGHT 64
     #define MOB_HP 30
+    #define SPAWN_RATE 10000
 
 typedef struct game_s game_t;
 typedef struct mob_s mob_t;
+
+typedef struct mob_spawner_s {
+    sfClock *clock;
+    sfVector2f pos;
+    sfIntRect hitbox;
+    sfVector2f *mob_positions;
+    int mob_count;
+    int spawn_rate;
+}mob_spawner_t;
+
+mob_spawner_t *spawner_create(sfVector2f pos, int spawn_rate, sfVector2f size);
+void spawner_set_mob_positions(mob_spawner_t *spawner, sfVector2f *positions,
+    int nb_mob);
+void spawner_displaye(sfRenderWindow *window, mob_spawner_t *spawner);
+void spawner_update(mob_spawner_t *spawner, game_t *game);
+void spawner_destroy(mob_spawner_t *spawner);
 
 typedef struct mob_list_s {
     struct mob_s *mob;
