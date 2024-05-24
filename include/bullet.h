@@ -14,6 +14,8 @@
     #include <SFML/System/Vector2.h>
 
     #define MAX_BULLET_TIME 5000000
+    #define BULLET_TEXTURE_WIDTH 16
+    #define BULLET_TEXTURE_HEIGHT 16
 
 typedef struct game_s game_t;
 
@@ -24,10 +26,13 @@ enum bullet_type {
 
 typedef struct bullet_s {
     sfVector2f pos;
-    sfRectangleShape *sprite;
+    sfTexture *texture;
+    sfSprite *sprite;
     sfIntRect hitbox;
+    sfIntRect texture_rect;
     sfVector2f direction;
     sfClock *clock;
+    sfClock *texture_clock;
     int speed;
     int damage;
     int id;
