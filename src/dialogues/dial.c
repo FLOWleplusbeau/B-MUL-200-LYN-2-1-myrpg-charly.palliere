@@ -66,7 +66,7 @@ static void def_dial_box(game_t *game)
 {
     game->ui->dial->dialBox = sfRectangleShape_create();
     sfRectangleShape_setSize(game->ui->dial->dialBox,
-        (sfVector2f){1080, 150});
+        (sfVector2f){sfView_getSize(game->cam->view).x, 150});
     sfRectangleShape_setFillColor(game->ui->dial->dialBox,
     sfColor_fromRGBA(0, 0, 0, 190));
 }
@@ -118,22 +118,22 @@ void set_text(game_t *game)
 
 void txt_display(sfRenderWindow *window, game_t *game)
 {
+    int x = game->player->pos.x - sfView_getSize(game->cam->view).x / 2;
+    int y = game->player->pos.y - sfView_getSize(game->cam->view).y / 2;
+
     game->freeze_game = 0;
     if (game->ui->dial->conv != NULL) {
         game->freeze_game = 1;
         sfRectangleShape_setPosition(game->ui->dial->dialBox,
-            (sfVector2f){game->player->pos.x - 516,
-            game->player->pos.y + 100});
+            (sfVector2f){x, game->player->pos.y + 100});
         sfRenderWindow_drawRectangleShape(
             window, game->ui->dial->dialBox, NULL);
         sfText_setPosition(game->ui->dial->nameText,
-            (sfVector2f){game->player->pos.x - 516,
-            game->player->pos.y + 120});
+            (sfVector2f){x + 30, game->player->pos.y + 120});
         sfRenderWindow_drawText(
             window, game->ui->dial->nameText, NULL);
         sfText_setPosition(game->ui->dial->dialText,
-            (sfVector2f){game->player->pos.x - 516,
-            game->player->pos.y + 150});
+            (sfVector2f){x + 40, game->player->pos.y + 150});
         sfRenderWindow_drawText(
             window, game->ui->dial->dialText, NULL);
     }
