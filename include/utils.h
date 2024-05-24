@@ -29,6 +29,7 @@ void health_bar_destroy(health_bar_t *health_bar);
 
 sfVector2f vector_normalize(sfVector2f vector);
 float vector_get_angle(sfVector2f vector);
+int vector_get_distance(sfVector2f vector1, sfVector2f vector2);
 int check_collision(sfIntRect rect1, sfIntRect rect2);
 void display_hitbox(sfIntRect hitbox, sfRenderWindow *window);
 

@@ -7,6 +7,7 @@
 
 #include <SFML/Graphics.h>
 #include <SFML/Graphics/Rect.h>
+#include <SFML/System/Vector2.h>
 #include <math.h>
 
 sfVector2f vector_normalize(sfVector2f vector)
@@ -23,6 +24,15 @@ sfVector2f vector_normalize(sfVector2f vector)
 float vector_get_angle(sfVector2f vector)
 {
     return atan2(vector.y, vector.x) * 180 / M_PI;
+}
+
+int vector_get_distance(sfVector2f vector1, sfVector2f vector2)
+{
+    float dx = vector2.x - vector1.x;
+    float dy = vector2.y - vector1.y;
+    float distance = sqrt(dx * dx + dy * dy);
+
+    return (int)distance;
 }
 
 int check_collision(sfIntRect rect1, sfIntRect rect2)
