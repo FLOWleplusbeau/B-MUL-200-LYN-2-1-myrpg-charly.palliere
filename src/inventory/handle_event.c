@@ -129,12 +129,11 @@ static void call_last_slot_1280(game_t *game, inventory_t *inventory,
         click_fourth_slot(game, inventory, mouse_pos);
 }
 
+// printf("X : %d | Y : %d\n", mouse_pos.x, mouse_pos.y);
 int check_click_inv(game_t *game, inventory_t *inventory)
 {
     sfVector2i mouse_pos = sfMouse_getPositionRenderWindow(game->window);
 
-    printf("X : %d | Y : %d\n", mouse_pos.x, mouse_pos.y);
-    printf("res : %d\n", sfRenderWindow_getSize(game->window).x);
     if (sfRenderWindow_getSize(game->window).x == 1920) {
         call_first_slot_1920(game, inventory, mouse_pos);
         call_last_slot_1920(game, inventory, mouse_pos);
