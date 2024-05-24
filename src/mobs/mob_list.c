@@ -62,7 +62,8 @@ static void mob_list_remove(mob_list_t **list, mob_list_t **current,
         *current = *next;
 }
 
-mob_list_t *mob_list_update(mob_list_t *list, sfRenderWindow *window, game_t *game)
+mob_list_t *mob_list_update(mob_list_t *list, sfRenderWindow *window,
+    game_t *game)
 {
     mob_list_t *current = list;
     mob_list_t *prev = NULL;
@@ -73,6 +74,5 @@ mob_list_t *mob_list_update(mob_list_t *list, sfRenderWindow *window, game_t *ga
         mob_update(current->mob, window, game);
         mob_list_remove(&list, &current, &prev, &next);
     }
-
     return list;
 }
