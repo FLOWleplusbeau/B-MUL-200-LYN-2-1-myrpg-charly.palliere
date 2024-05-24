@@ -21,6 +21,7 @@
     #define MOB_TOTAL_WIDTH 64
     #define MOB_TOTAL_HEIGHT 64
     #define MOB_HP 30
+    #define SPAWN_RATE 10000
 
 typedef struct game_s game_t;
 typedef struct mob_s mob_t;
@@ -39,7 +40,6 @@ void spawner_set_mob_positions(mob_spawner_t *spawner, sfVector2f *positions,
     int nb_mob);
 void spawner_displaye(sfRenderWindow *window, mob_spawner_t *spawner);
 void spawner_update(mob_spawner_t *spawner, game_t *game);
-
 void spawner_destroy(mob_spawner_t *spawner);
 
 typedef struct mob_list_s {

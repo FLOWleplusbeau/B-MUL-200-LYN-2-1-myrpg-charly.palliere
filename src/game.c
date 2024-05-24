@@ -53,6 +53,18 @@ inventory_t *create_inv(void)
     return inventory;
 }
 
+static void game_create_spawner(game_t *game)
+{
+    game->spawners = malloc(sizeof(mob_spawner_t) * 2);
+    game->nb_spawner = 1;
+    game->spawners[0] = spawner_create((sfVector2f){4100, 6600},
+    SPAWN_RATE, (sfVector2f){32, 32});
+    sfVector2f *positions = malloc(sizeof(sfVector2f) * 2);
+    positions[0] = (sfVector2f){4200, 6600};
+    positions[1] = (sfVector2f){4132, 6632};
+    spawner_set_mob_positions(game->spawners[0], positions, 2);
+}
+
 game_t *game_create(sfRenderWindow *window)
 {
     game_t *game = malloc(sizeof(game_t));
@@ -64,8 +76,8 @@ game_t *game_create(sfRenderWindow *window)
     game->bullet_list = NULL;
     game->obstacle_list = NULL;
     game->mob_list = NULL;
-    game->mob_list = add_mob_to_mob_list(game->mob_list,
-        mob_create((sfVector2f){4200, 6500}));
+    game->spawners = NULL;
+    game_create_spawner(game);
     def_collide(game, game->map);
     return game;
 }
@@ -98,6 +110,8 @@ void game_display(game_t *game, sfRenderWindow *window)
         render_inventory(game, game->inventory, window);
         render_all_slot(game, game->inventory, window);
     }
+    for (int i = 0; i < game->nb_spawner; i++)
+        spawner_displaye(window, game->spawners[i]);
     sfRenderWindow_display(window);
 }
 
@@ -111,6 +125,8 @@ static void game_update(game_t *game, sfRenderWindow *window)
     check_collision_bullet_mob(game);
     check_collision_bullet_obstacle(game);
     check_collision_bullet_player(game);
+    for (int i = 0; i < game->nb_spawner; i++)
+        spawner_update(game->spawners[i], game);
 }
 
 void game_loop(game_t *game, sfRenderWindow *window, sfEvent event)
@@ -126,6 +142,8 @@ void game_destroy(game_t *game)
 {
     player_destroy(game->player);
     map_destroy(game);
+    for (int i = 0; i < game->nb_spawner; i++)
+        spawner_destroy(game->spawners[i]);
     sfTexture_destroy(game->map->tileset);
     destroy_bullet_list(game->bullet_list);
     obstacle_list_destroy(game->obstacle_list);

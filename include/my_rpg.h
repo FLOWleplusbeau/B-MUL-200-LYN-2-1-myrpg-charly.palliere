@@ -48,6 +48,8 @@ typedef struct game_s {
     bullet_list_t *bullet_list;
     obstacle_list_t *obstacle_list;
     mob_list_t *mob_list;
+    mob_spawner_t **spawners;
+    int nb_spawner;
     inventory_t *inventory;
     sfRenderWindow *window;
 }game_t;
