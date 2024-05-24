@@ -66,6 +66,8 @@ static void mob_update_texture(mob_t *mob)
 
 static void mob_move(mob_t *mob, player_t *player)
 {
+    if (vector_get_distance(mob->pos, player->pos) < 200)
+        return;
     mob->direction.x = player->pos.x - mob->pos.x;
     mob->direction.y = player->pos.y - mob->pos.y;
     mob->direction = vector_normalize(mob->direction);
