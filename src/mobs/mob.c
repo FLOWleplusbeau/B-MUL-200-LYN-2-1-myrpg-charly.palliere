@@ -79,13 +79,21 @@ static void mob_shoot(mob_t *mob, game_t *game)
 {
     bullet_t *bullet;
     sfVector2f pos;
+    sfVector2f player_pos;
+    sfVector2f direction;
 
     if (sfClock_getElapsedTime(mob->shoot_clock).microseconds < 1000000)
         return;
     pos = (sfVector2f){
         mob->pos.x + ((float)MOB_TOTAL_WIDTH / 2),
         mob->pos.y + ((float)MOB_TOTAL_HEIGHT / 2)};
-    bullet = bullet_create(pos, mob->direction, 5, 1);
+    player_pos = (sfVector2f){
+        game->player->pos.x + ((float)PLAYER_TOTAL_WIDTH / 2),
+        game->player->pos.y + ((float)PLAYER_TOTAL_HEIGHT / 2)};
+    direction.x = player_pos.x - pos.x;
+    direction.y = player_pos.y - pos.y;
+    direction = vector_normalize(direction);
+    bullet = bullet_create(pos, direction, 5, 1);
     set_bullet_type(bullet, MOB_BULLET);
     game->bullet_list = add_bullet_to_bullet_list(game->bullet_list, bullet);
     sfClock_restart(mob->shoot_clock);
