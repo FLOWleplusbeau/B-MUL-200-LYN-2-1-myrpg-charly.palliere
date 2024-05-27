@@ -58,4 +58,6 @@ void render_all_slot(game_t *game, inventory_t *inventory,
 void render_pistol(game_t *game, inventory_t *inventory,
     sfRenderWindow *window, sfVector2f pos);
 
+inventory_t *create_inv(void);
+
 #endif /* !INVENTORY_H_ */

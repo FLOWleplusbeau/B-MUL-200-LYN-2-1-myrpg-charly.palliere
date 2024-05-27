@@ -29,6 +29,7 @@ SRC	=	src/main.c	\
 		src/event/resolution.c	\
 		src/menu/menu.c	\
 		src/menu/settings.c	\
+		src/inventory/create.c	\
 		src/inventory/handle_event.c	\
 		src/inventory/render_inventory.c	\
 		src/inventory/special_slots.c	\
