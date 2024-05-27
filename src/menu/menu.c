@@ -37,7 +37,7 @@ static void def_bg(menu_t *menu)
     sfSprite_setTexture(menu->opts->sprt, menu->opts->txt, sfTrue);
 }
 
-menu_t *menu_create(void)
+menu_t *menu_create(app_t *app)
 {
     menu_t *menu = malloc(sizeof(menu_t));
 
@@ -51,6 +51,7 @@ menu_t *menu_create(void)
     menu->opts->state = NONE;
     menu->start->rect = sfRectangleShape_create();
     menu->opts->rect = sfRectangleShape_create();
+    menu->app = app;
     return menu;
 }
 

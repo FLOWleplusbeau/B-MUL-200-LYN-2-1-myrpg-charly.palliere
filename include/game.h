@@ -19,6 +19,7 @@
     #include "menu.h"
     #include "dial.h"
 
+typedef struct app_s app_t ;
 
 typedef struct game_s {
     int freeze_game;
@@ -34,10 +35,11 @@ typedef struct game_s {
     inventory_t *inventory;
     health_bar_t *health_bar;
     sfRenderWindow *window;
+    app_t *app;
 }game_t;
 
 int do_game(settings_t *settings, sfEvent event);
-game_t *game_create(sfRenderWindow *window);
+game_t *game_create(sfRenderWindow *window, app_t *app);
 void game_loop(game_t *game, sfRenderWindow *window, sfEvent event);
 void game_display(game_t *game, sfRenderWindow *window);
 void game_destroy(game_t *game);

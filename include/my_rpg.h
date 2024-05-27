@@ -30,5 +30,25 @@
     #include <SFML/Audio.h>
     #include <SFML/Graphics.h>
 
+    enum scene {
+        NO_SCENE = 0,
+        MENU,
+        GAME
+    };
+
+    typedef struct app_s{
+        sfRenderWindow *window;
+        sfEvent event;
+        menu_t *menu;
+        game_t *game;
+        settings_t *settings;
+        enum scene scene;
+    }app_t;
+
+app_t *app_create(void);
+void app_loop(app_t *app);
+void app_switch_to_game(app_t *app);
+void app_destroy(app_t *app);
+
 
 #endif /* !MY_HUNTER_H_ */

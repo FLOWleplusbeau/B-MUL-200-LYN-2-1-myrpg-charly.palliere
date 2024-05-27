@@ -14,6 +14,8 @@
 #ifndef MENU_H_
     #define MENU_H_
 
+typedef struct app_s app_t;
+
 enum button_state {
     NONE = 0,
     HOVER,
@@ -44,6 +46,7 @@ typedef struct menu_s {
     button_t *maxRes;
     button_t *minRes;
     button_t *quit;
+    app_t *app;
 }menu_t;
 
 typedef struct settings_s {
@@ -57,7 +60,7 @@ typedef struct settings_s {
 
 
 void menu_display(menu_t *menu, settings_t *settings);
-menu_t *menu_create(void);
+menu_t *menu_create(app_t *app);
 settings_t *init_settings(menu_t *menu);
 
 void init_button(menu_t *menu);

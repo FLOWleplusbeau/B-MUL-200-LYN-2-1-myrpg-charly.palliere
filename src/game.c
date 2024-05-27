@@ -23,7 +23,7 @@ static void game_create_spawner(game_t *game)
     spawner_set_mob_positions(game->spawners[0], positions, 2);
 }
 
-game_t *game_create(sfRenderWindow *window)
+game_t *game_create(sfRenderWindow *window, app_t *app)
 {
     game_t *game = malloc(sizeof(game_t));
 
@@ -39,6 +39,7 @@ game_t *game_create(sfRenderWindow *window)
     game_create_spawner(game);
     def_collide(game, game->map);
     set_text(game);
+    game->app = app;
     return game;
 }
 
