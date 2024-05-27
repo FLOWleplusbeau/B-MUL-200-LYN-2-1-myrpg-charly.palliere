@@ -30,20 +30,20 @@
     #include <SFML/Audio.h>
     #include <SFML/Graphics.h>
 
-    enum scene {
-        NO_SCENE = 0,
-        MENU,
-        GAME
-    };
+enum scene {
+    NO_SCENE = 0,
+    MENU,
+    GAME
+};
 
-    typedef struct app_s{
-        sfRenderWindow *window;
-        sfEvent event;
-        menu_t *menu;
-        game_t *game;
-        settings_t *settings;
-        enum scene scene;
-    }app_t;
+typedef struct app_s {
+    sfRenderWindow *window;
+    sfEvent event;
+    menu_t *menu;
+    game_t *game;
+    settings_t *settings;
+    enum scene scene;
+}app_t;
 
 app_t *app_create(void);
 void app_loop(app_t *app);

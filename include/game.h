@@ -19,7 +19,7 @@
     #include "menu.h"
     #include "dial.h"
 
-typedef struct app_s app_t ;
+typedef struct app_s app_t;
 
 typedef struct game_s {
     int freeze_game;
