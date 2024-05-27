@@ -6,7 +6,6 @@
 */
 
 #include "../../include/my_rpg.h"
-#include "../../include/dial.h"
 
 void dial_destroy(game_t *game)
 {

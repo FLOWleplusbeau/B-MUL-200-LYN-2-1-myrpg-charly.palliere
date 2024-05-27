@@ -8,7 +8,16 @@
 #ifndef DIAL_H_
     #define DIAL_H_
 
-    #include "my_rpg.h"
+    #include <SFML/Graphics.h>
+    #include "camera.h"
+    #include <fcntl.h>
+    #include <unistd.h>
+    #include <stdlib.h>
+    #include <stdio.h>
+    #include <sys/types.h>
+    #include <sys/stat.h>
+
+typedef struct game_s game_t;
 
 typedef struct conv_s {
     char *character;
@@ -23,6 +32,12 @@ typedef struct dial_s {
     sfText* dialText;
     conv_t *conv;
 }dial_t;
+
+typedef struct ui_s {
+    sfRenderWindow *window;
+    cam_t *cam;
+    dial_t *dial;
+}ui_t;
 
 conv_t *open_txt_file(char *path);
 
