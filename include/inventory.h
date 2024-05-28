@@ -33,8 +33,16 @@ typedef struct inventory_s {
     sfTexture *slot_one_texture;
 
     char *slot_two;
+    sfSprite *slot_two_sprite;
+    sfTexture *slot_two_texture;
+
     char *slot_tree;
+    sfSprite *slot_tree_sprite;
+    sfTexture *slot_tree_texture;
+
     char *slot_four;
+    sfSprite *slot_four_sprite;
+    sfTexture *slot_four_texture;
 
     char *shield_slot;
     char *helmet_slot;
@@ -55,9 +63,13 @@ void call_special_slots_1920(game_t *game, inventory_t *inventory,
     sfVector2i mouse_pos);
 void render_all_slot(game_t *game, inventory_t *inventory,
     sfRenderWindow *window);
-void render_pistol(game_t *game, inventory_t *inventory,
-    sfRenderWindow *window, sfVector2f pos);
+// NOTE: Get pos weapon
+int get_pistol_nb(game_t *game, inventory_t *inventory);
+int get_ar_nb(game_t *game, inventory_t *inventory);
+int get_smg_nb(game_t *game, inventory_t *inventory);
+int get_sniper_nb(game_t *game, inventory_t *inventory);
 
+// NOTE: Slot weapon
 inventory_t *create_inv(void);
 
 #endif /* !INVENTORY_H_ */
