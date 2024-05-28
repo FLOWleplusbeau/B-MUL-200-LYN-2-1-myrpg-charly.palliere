@@ -62,6 +62,10 @@ static void player_update_texture_rect(player_t *player)
             player->texture_rect.left += PLAYER_TEXTURE_WIDTH;
         if (player->direction.x == 0 && player->direction.y == 0)
             player->texture_rect.left = 0;
+        if (player->hit > 0) {
+            player->texture_rect.left = PLAYER_TEXTURE_WIDTH * 5;
+            player->hit = player->hit - 1;
+        }
         sfClock_restart(player->texture_clock);
     }
     if (player->alive == 0)

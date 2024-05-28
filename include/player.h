@@ -18,6 +18,7 @@
     #define PLAYER_TOTAL_WIDTH 64
     #define PLAYER_TOTAL_HEIGHT 64
     #define PLAYER_MAX_XP 100
+    #define PLAYER_HIT_FRAME 3
 
 typedef struct game_s game_t;
 typedef struct gun_s gun_t;
@@ -40,6 +41,7 @@ typedef struct player_s {
     int xp;
     int max_xp;
     int level;
+    int hit;
 }player_t;
 
 player_t *player_create(sfVector2f pos);
