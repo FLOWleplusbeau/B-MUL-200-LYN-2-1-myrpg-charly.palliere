@@ -77,6 +77,14 @@ static void player_update_death(player_t *player)
     }
 }
 
+static void player_update_xp(player_t *player)
+{
+    if (player->xp >= player->max_xp){
+        player->level++;
+        player->xp = 0;
+    }
+}
+
 void player_update(player_t *player, sfRenderWindow *window, sfView *view)
 {
     if (!player->alive)
@@ -87,5 +95,6 @@ void player_update(player_t *player, sfRenderWindow *window, sfView *view)
             player->pos.y + player->speed * player->direction.y});
     if (player->gun != NULL)
         gun_update(player->gun, player->pos, window, view);
+    player_update_xp(player);
     player_update_death(player);
 }
