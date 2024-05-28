@@ -11,6 +11,6 @@ Je dois me concentrer pour me remettre sur pied.
 [Chevalier: se redresse]
 Je devrais pouvoir me deplacer...
 [Chevalier: se redresse]
-Z pour avancer, q pour aller a gauche, d a droite, et s en bas
+Z pour avancer, Q pour aller a gauche, D a droite, et S en bas
 [Chevalier: se redresse]
 Allez, on se remue !
