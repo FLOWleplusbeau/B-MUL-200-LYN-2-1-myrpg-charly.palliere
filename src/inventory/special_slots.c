@@ -63,9 +63,7 @@ static void click_shield_slot(game_t *game, inventory_t *inventory)
         check_shield(game, inventory)) {
         inventory->shield_slot = inventory->item_taked;
         inventory->item_taked = NULL;
-        printf("Item droped\nItem shield : %s\n\n", inventory->shield_slot);
     }
-    printf("(shield) Item Taken : %s\n", inventory->item_taked);
 }
 
 static void click_helmet_slot(game_t *game, inventory_t *inventory)
@@ -77,9 +75,7 @@ static void click_helmet_slot(game_t *game, inventory_t *inventory)
         check_helmet(game, inventory)) {
         inventory->helmet_slot = inventory->item_taked;
         inventory->item_taked = NULL;
-        printf("Item droped\nItem helmet : %s\n\n", inventory->helmet_slot);
     }
-    printf("(helmet) Item Taken : %s\n", inventory->item_taked);
 }
 
 static void click_weapon_slot(game_t *game, inventory_t *inventory)
@@ -91,9 +87,7 @@ static void click_weapon_slot(game_t *game, inventory_t *inventory)
         check_weapon(game, inventory)) {
         inventory->weapon_slot = inventory->item_taked;
         inventory->item_taked = NULL;
-        printf("Item droped\nItem weapon : %s\n\n", inventory->weapon_slot);
     }
-    printf("(weapon) Item Taken : %s\n", inventory->item_taked);
 }
 
 void cord_special_slot_1920(game_t *game, inventory_t *inventory,

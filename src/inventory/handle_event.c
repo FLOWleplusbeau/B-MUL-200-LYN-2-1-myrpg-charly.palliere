@@ -22,9 +22,7 @@ static void click_first_slot(game_t *game, inventory_t *inventory,
     } else if (inventory->slot_one == NULL) {
         inventory->slot_one = inventory->item_taked;
         inventory->item_taked = NULL;
-        printf("Item droped\nItem one : %s\n\n", inventory->slot_one);
     }
-    printf("(1) Item taken : %s\n", inventory->item_taked);
 }
 
 static void click_second_slot(game_t *game, inventory_t *inventory,
@@ -36,9 +34,7 @@ static void click_second_slot(game_t *game, inventory_t *inventory,
     } else if (inventory->slot_two == NULL) {
         inventory->slot_two = inventory->item_taked;
         inventory->item_taked = NULL;
-        printf("Item droped\nItem two : %s\n\n", inventory->slot_two);
     }
-    printf("(2) Item taken : %s\n", inventory->item_taked);
 }
 
 static void click_third_slot(game_t *game, inventory_t *inventory,
@@ -50,9 +46,7 @@ static void click_third_slot(game_t *game, inventory_t *inventory,
     } else if (inventory->slot_tree == NULL) {
         inventory->slot_tree = inventory->item_taked;
         inventory->item_taked = NULL;
-        printf("Item droped\nItem tree : %s\n\n", inventory->slot_tree);
     }
-    printf("(3) Item taken : %s\n", inventory->item_taked);
 }
 
 static void click_fourth_slot(game_t *game, inventory_t *inventory,
@@ -64,9 +58,7 @@ static void click_fourth_slot(game_t *game, inventory_t *inventory,
     } else if (inventory->slot_four == NULL){
         inventory->slot_four = inventory->item_taked;
         inventory->item_taked = NULL;
-        printf("Item droped\nItem four : %s\n\n", inventory->slot_four);
     }
-    printf("(4) Item taken : %s\n", inventory->item_taked);
 }
 
 void call_first_slot_1920(game_t *game, inventory_t *inventory,
