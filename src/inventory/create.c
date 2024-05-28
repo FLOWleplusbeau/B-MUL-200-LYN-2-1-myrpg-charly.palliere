@@ -24,17 +24,17 @@ static inventory_t *create_slot(inventory_t *inventory)
     inventory->slot_one = NULL;
     inventory->slot_one_texture = sfTexture_create(10, 10);
     inventory->slot_one_sprite = sfSprite_create();
-
     inventory->slot_two = "assault";
-    inventory->slot_two_texture = sfTexture_createFromFile("assets/ar.png", NULL);
+    inventory->slot_two_texture =
+        sfTexture_createFromFile("assets/ar.png", NULL);
     inventory->slot_two_sprite = sfSprite_create();
-
     inventory->slot_tree = "smg";
-    inventory->slot_tree_texture = sfTexture_createFromFile("assets/smg.png", NULL);
+    inventory->slot_tree_texture =
+        sfTexture_createFromFile("assets/smg.png", NULL);
     inventory->slot_tree_sprite = sfSprite_create();
-
     inventory->slot_four = "sniper";
-    inventory->slot_four_texture = sfTexture_createFromFile("assets/smg.png", NULL);
+    inventory->slot_four_texture =
+        sfTexture_createFromFile("assets/smg.png", NULL);
     inventory->slot_four_sprite = sfSprite_create();
     return inventory;
 }
