@@ -72,6 +72,7 @@ typedef struct mob_s {
     int health_max;
 }mob_t;
 
+void open_spwans(game_t *game, char *path);
 mob_t *mob_create(sfVector2f pos);
 void mob_update(mob_t *mob, sfRenderWindow *window, game_t *game);
 void mob_set_position(mob_t *mob, sfVector2f pos);

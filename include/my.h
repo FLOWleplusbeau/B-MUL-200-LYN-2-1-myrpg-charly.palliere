@@ -49,5 +49,6 @@ char *my_strncpyt(char *dest, char const *src, int n);
 char **my_str_in_array(const char *str);
 char **my_str_in_array_virg(const char *str);
 char **my_str_in_array_txt(const char *str);
+char **my_str_in_arrayb(const char *str);
 
 #endif /* !MY_H_ */
