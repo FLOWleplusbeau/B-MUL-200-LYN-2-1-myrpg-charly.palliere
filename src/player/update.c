@@ -6,6 +6,7 @@
 */
 
 #include "../../include/my_rpg.h"
+#include <stdio.h>
 
 void player_set_pos(player_t *player, sfVector2f pos)
 {
@@ -61,11 +62,11 @@ static void player_update_texture_rect(player_t *player)
             player->texture_rect.left += PLAYER_TEXTURE_WIDTH;
         if (player->direction.x == 0 && player->direction.y == 0)
             player->texture_rect.left = 0;
-        if (!player->alive)
-            player->texture_rect.left = PLAYER_TEXTURE_WIDTH * 7;
-        sfSprite_setTextureRect(player->sprite, player->texture_rect);
         sfClock_restart(player->texture_clock);
     }
+    if (player->alive == 0)
+        player->texture_rect.left = PLAYER_TEXTURE_WIDTH * 7;
+    sfSprite_setTextureRect(player->sprite, player->texture_rect);
 }
 
 static void player_update_death(player_t *player)
@@ -87,7 +88,7 @@ static void player_update_xp(player_t *player)
 
 void player_update(player_t *player, sfRenderWindow *window, sfView *view)
 {
-    if (!player->alive)
+    if (player->alive == 0)
         return;
     player_update_texture_rect(player);
     player_set_pos(player, (sfVector2f){
