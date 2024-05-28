@@ -30,6 +30,8 @@
     #include <SFML/Audio.h>
     #include <SFML/Graphics.h>
 
+    #define XP_GAIN 10
+
 enum scene {
     NO_SCENE = 0,
     MENU,

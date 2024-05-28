@@ -45,21 +45,25 @@ void mob_list_destroy(mob_list_t *list)
     }
 }
 
-static void mob_list_remove(mob_list_t **list, mob_list_t **current,
+static int mob_list_remove(mob_list_t **list, mob_list_t **current,
     mob_list_t **prev, mob_list_t **next)
 {
-        if (!((*current)->mob->alive)){
-            if (*prev != NULL) {
-                (*prev)->next = *next;
-            } else {
-                *list = *next;
-            }
-            mob_destroy((*current)->mob);
-            free(*current);
+    int destroy = 0;
+
+    if (!((*current)->mob->alive)){
+        if (*prev != NULL) {
+            (*prev)->next = *next;
         } else {
-            *prev = *current;
+            *list = *next;
         }
-        *current = *next;
+        mob_destroy((*current)->mob);
+        free(*current);
+        destroy = 1;
+    } else {
+        *prev = *current;
+    }
+    *current = *next;
+    return destroy;
 }
 
 mob_list_t *mob_list_update(mob_list_t *list, sfRenderWindow *window,
@@ -72,7 +76,8 @@ mob_list_t *mob_list_update(mob_list_t *list, sfRenderWindow *window,
     while (current != NULL){
         next = current->next;
         mob_update(current->mob, window, game);
-        mob_list_remove(&list, &current, &prev, &next);
+        if (mob_list_remove(&list, &current, &prev, &next))
+            game->player->xp += XP_GAIN;
     }
     return list;
 }
