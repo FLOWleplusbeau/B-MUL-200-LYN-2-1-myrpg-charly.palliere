@@ -111,7 +111,6 @@ void game_loop(game_t *game, sfRenderWindow *window, sfEvent event)
     }
 }
 
-
 void game_destroy(game_t *game)
 {
     player_destroy(game->player);

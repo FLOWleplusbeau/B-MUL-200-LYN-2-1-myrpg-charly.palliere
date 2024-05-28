@@ -17,6 +17,7 @@
     #define PLAYER_TEXTURE_HEIGHT 32
     #define PLAYER_TOTAL_WIDTH 64
     #define PLAYER_TOTAL_HEIGHT 64
+    #define PLAYER_MAX_XP 100
 
 typedef struct game_s game_t;
 typedef struct gun_s gun_t;
@@ -36,6 +37,9 @@ typedef struct player_s {
     int health;
     int health_max;
     sfClock *death_clock;
+    int xp;
+    int max_xp;
+    int level;
 }player_t;
 
 player_t *player_create(sfVector2f pos);
