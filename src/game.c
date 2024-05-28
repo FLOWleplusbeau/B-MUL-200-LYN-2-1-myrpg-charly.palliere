@@ -107,7 +107,8 @@ void game_loop(game_t *game, sfRenderWindow *window, sfEvent event)
     if (!game->player->alive &&
         sfClock_getElapsedTime(game->player->death_clock).microseconds
             > 3000000){
-        app_switch_to_menu(game->app);
+        player_destroy(game->player);
+        game->player = player_create((sfVector2f){4100, 6500});
     }
 }
 
