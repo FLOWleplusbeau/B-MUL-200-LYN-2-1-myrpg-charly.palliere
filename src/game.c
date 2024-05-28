@@ -14,8 +14,8 @@ static void game_create_spawner(game_t *game)
 {
     sfVector2f *positions = malloc(sizeof(sfVector2f) * 2);
 
-    game->spawners = malloc(sizeof(mob_spawner_t) * 2);
-    game->nb_spawner = 1;
+    game->spawners = malloc(sizeof(mob_spawner_t) * 28);
+    game->nb_spawner = 27;
     game->spawners[0] = spawner_create((sfVector2f){4100, 6600},
     SPAWN_RATE, (sfVector2f){32, 32});
     positions[0] = (sfVector2f){4200, 6600};
@@ -37,6 +37,7 @@ game_t *game_create(sfRenderWindow *window, app_t *app)
     game->spawners = NULL;
     game->health_bar = game_health_bar_create(game);
     game_create_spawner(game);
+    open_spwans(game, "assets/csv/spawners.txt");
     def_collide(game, game->map);
     set_text(game);
     game->app = app;
@@ -107,7 +108,8 @@ void game_loop(game_t *game, sfRenderWindow *window, sfEvent event)
     if (!game->player->alive &&
         sfClock_getElapsedTime(game->player->death_clock).microseconds
             > 3000000){
-        app_switch_to_menu(game->app);
+        player_destroy(game->player);
+        game->player = player_create((sfVector2f){4100, 6500});
     }
 }
 

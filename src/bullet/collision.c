@@ -80,6 +80,7 @@ void check_collision_bullet_player(game_t *game)
         if (check_collision(current->bullet->hitbox,
             game->player->hitbox) == 1){
             game->player->health -= current->bullet->damage;
+            game->player->hit = PLAYER_HIT_FRAME;
             current->bullet->destroy = 1;
         }
         current = next;

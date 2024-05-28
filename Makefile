@@ -41,6 +41,7 @@ SRC	=	src/main.c	\
 		src/mobs/mob.c	\
 		src/mobs/mob_list.c	\
 		src/mobs/spawner.c	\
+		src/mobs/spwan_point.c	\
 		src/health_bar.c \
 
 
