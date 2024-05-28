@@ -101,17 +101,16 @@ static void game_update(game_t *game, sfRenderWindow *window)
 
 void game_loop(game_t *game, sfRenderWindow *window, sfEvent event)
 {
-    while (sfRenderWindow_isOpen(window)){
-        game_do_event(window, event, game);
-        game_update(game, window);
-        game_display(game, window);
-        if (!game->player->alive &&
-            sfClock_getElapsedTime(game->player->death_clock).microseconds
-                > 3000000){
-            break;
-        }
+    game_do_event(window, event, game);
+    game_update(game, window);
+    game_display(game, window);
+    if (!game->player->alive &&
+        sfClock_getElapsedTime(game->player->death_clock).microseconds
+            > 3000000){
+        app_switch_to_menu(game->app);
     }
 }
+
 
 void game_destroy(game_t *game)
 {

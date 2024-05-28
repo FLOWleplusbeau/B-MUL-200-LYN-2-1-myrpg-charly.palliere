@@ -6,6 +6,7 @@
 */
 
 #include "../include/my_rpg.h"
+#include <stdio.h>
 
 app_t *app_create(void)
 {
@@ -46,7 +47,17 @@ void app_switch_to_game(app_t *app)
     menu_display(app->menu, app->settings);
     app->game = game_create(app->settings->window, app);
     app->game->window = app->settings->window;
+    app->menu->load = 0;
     app->scene = GAME;
+}
+
+void app_switch_to_menu(app_t *app)
+{
+    if (app->menu)
+        menu_destroy(app->menu);
+    app->menu = menu_create(app);
+    init_button(app->menu);
+    app->scene = MENU;
 }
 
 void app_destroy(app_t *app)

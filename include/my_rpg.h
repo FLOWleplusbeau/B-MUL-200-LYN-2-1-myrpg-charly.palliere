@@ -48,6 +48,7 @@ typedef struct app_s {
 app_t *app_create(void);
 void app_loop(app_t *app);
 void app_switch_to_game(app_t *app);
+void app_switch_to_menu(app_t *app);
 void app_destroy(app_t *app);
 
 
