@@ -122,6 +122,7 @@ static void game_update(game_t *game, sfRenderWindow *window)
         spawner_update(game->spawners[i], game);
     for (int i = 0; i < game->nb_d_spawner; i++)
         d_spawner_update(game->d_spawners[i], game);
+    doors_update(game);
     game_health_bar_update(game);
     game_xp_bar_update(game);
 }
