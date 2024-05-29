@@ -36,6 +36,7 @@ game_t *game_create(sfRenderWindow *window, app_t *app)
     game->mob_list = NULL;
     game->spawners = NULL;
     game->health_bar = game_health_bar_create(game);
+    game->xp_bar = game_xp_bar_create(game);
     game_create_spawner(game);
     open_spwans(game, "assets/csv/spawners.txt");
     def_collide(game, game->map);
@@ -80,6 +81,7 @@ void game_display(game_t *game, sfRenderWindow *window)
     for (int i = 0; i < game->nb_spawner; i++)
         spawner_displaye(window, game->spawners[i]);
     health_bar_display(game->health_bar, window);
+    xp_bar_display(game->xp_bar, window);
     sfRenderWindow_display(window);
 }
 
@@ -98,6 +100,7 @@ static void game_update(game_t *game, sfRenderWindow *window)
     for (int i = 0; i < game->nb_spawner; i++)
         spawner_update(game->spawners[i], game);
     game_health_bar_update(game);
+    game_xp_bar_update(game);
 }
 
 void game_loop(game_t *game, sfRenderWindow *window, sfEvent event)
