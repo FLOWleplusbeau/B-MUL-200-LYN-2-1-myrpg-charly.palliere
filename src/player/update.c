@@ -52,7 +52,7 @@ static void player_update_texture_rect_direction(player_t *player)
         player->texture_rect.top = 0;
 }
 
-static void player_update_texture_rect(player_t *player)
+static void player_update_texture_rect(player_t *player, game_t *game)
 {
     if (sfClock_getElapsedTime(player->texture_clock).microseconds > 100000){
         player_update_texture_rect_direction(player);
@@ -60,7 +60,8 @@ static void player_update_texture_rect(player_t *player)
             player->texture_rect.left = 0;
         else
             player->texture_rect.left += PLAYER_TEXTURE_WIDTH;
-        if (player->direction.x == 0 && player->direction.y == 0)
+        if ((player->direction.x == 0 && player->direction.y == 0) ||
+            game->freeze_game)
             player->texture_rect.left = 0;
         if (player->hit > 0) {
             player->texture_rect.left = PLAYER_TEXTURE_WIDTH * 5;
@@ -73,12 +74,12 @@ static void player_update_texture_rect(player_t *player)
     sfSprite_setTextureRect(player->sprite, player->texture_rect);
 }
 
-static void player_update_death(player_t *player)
+static void player_update_death(player_t *player, game_t *game)
 {
     if (player->health <= 0){
         player->alive = 0;
         player->death_clock = sfClock_create();
-        player_update_texture_rect(player);
+        player_update_texture_rect(player, game);
     }
 }
 
@@ -97,7 +98,7 @@ void player_update(game_t *game, player_t *player,
 {
     if (player->alive == 0)
         return;
-    player_update_texture_rect(player);
+    player_update_texture_rect(player, game);
     if (game->freeze_game == 0)
         player_set_pos(player, (sfVector2f){
             player->pos.x + player->speed * player->direction.x,
@@ -105,5 +106,5 @@ void player_update(game_t *game, player_t *player,
     if (player->gun != NULL)
         gun_update(player->gun, player->pos, window, view);
     player_update_xp(player);
-    player_update_death(player);
+    player_update_death(player, game);
 }
