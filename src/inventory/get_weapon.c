@@ -24,6 +24,9 @@ int get_sniper_nb(game_t *game, inventory_t *inventory)
     if (inventory->weapon_slot != NULL &&
         my_strcmp(inventory->weapon_slot, "sniper") == 0)
         return 5;
+    if (inventory->item_taked != NULL &&
+        my_strcmp(inventory->item_taked, "sniper") == 0)
+        return 6;
     return 0;
 }
 
@@ -44,6 +47,9 @@ int get_smg_nb(game_t *game, inventory_t *inventory)
     if (inventory->weapon_slot != NULL &&
         my_strcmp(inventory->weapon_slot, "smg") == 0)
         return 5;
+    if (inventory->item_taked != NULL &&
+        my_strcmp(inventory->item_taked, "smg") == 0)
+        return 6;
     return 0;
 }
 
@@ -64,6 +70,9 @@ int get_ar_nb(game_t *game, inventory_t *inventory)
     if (inventory->weapon_slot != NULL &&
         my_strcmp(inventory->weapon_slot, "assault") == 0)
         return 5;
+    if (inventory->item_taked != NULL &&
+        my_strcmp(inventory->item_taked, "assault") == 0)
+        return 6;
     return 0;
 }
 
@@ -84,5 +93,8 @@ int get_pistol_nb(game_t *game, inventory_t *inventory)
     if (inventory->weapon_slot != NULL &&
         my_strcmp(inventory->weapon_slot, "pistol") == 0)
         return 5;
+    if (inventory->item_taked != NULL &&
+        my_strcmp(inventory->item_taked, "pistol") == 0)
+        return 6;
     return 0;
 }

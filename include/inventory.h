@@ -71,5 +71,13 @@ int get_sniper_nb(game_t *game, inventory_t *inventory);
 
 // NOTE: Slot weapon
 inventory_t *create_inv(void);
+void render_sniper_slots(game_t *game, inventory_t *inventory,
+    sfRenderWindow *window, int slots);
+void render_smg_slots(game_t *game, inventory_t *inventory,
+    sfRenderWindow *window, int slots);
+void render_assault_slots(game_t *game, inventory_t *inventory,
+    sfRenderWindow *window, int slots);
+void render_pistol_slots(game_t *game, inventory_t *inventory,
+    sfRenderWindow *window, int slots);
 
 #endif /* !INVENTORY_H_ */
