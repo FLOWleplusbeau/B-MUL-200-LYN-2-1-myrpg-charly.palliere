@@ -14,9 +14,25 @@
 static void render_sniper(game_t *game, inventory_t *inventory,
     sfRenderWindow *window, sfVector2f pos)
 {
+    sfTexture_destroy(inventory->slot_one_texture);
+    inventory->slot_one_texture =
+        sfTexture_createFromFile("assets/sniper.png", NULL);
+    sfSprite_setTexture(inventory->slot_one_sprite,
+        inventory->slot_one_texture, sfTrue);
+    sfSprite_setScale(inventory->slot_one_sprite,
+        (sfVector2f) {0.75, 0.75});
+    sfSprite_setPosition(inventory->slot_one_sprite,
+        pos);
+    sfRenderWindow_drawSprite(window, inventory->slot_one_sprite, NULL);
+    printf("x:%f | y:%f\n", pos.x, pos.y);
+}
+
+static void render_smg(game_t *game, inventory_t *inventory,
+    sfRenderWindow *window, sfVector2f pos)
+{
     sfTexture_destroy(inventory->slot_two_texture);
     inventory->slot_two_texture =
-        sfTexture_createFromFile("assets/sniper.png", NULL);
+        sfTexture_createFromFile("assets/smg.png", NULL);
     sfSprite_setTexture(inventory->slot_two_sprite,
         inventory->slot_two_texture, sfTrue);
     sfSprite_setScale(inventory->slot_two_sprite,
@@ -26,12 +42,12 @@ static void render_sniper(game_t *game, inventory_t *inventory,
     sfRenderWindow_drawSprite(window, inventory->slot_two_sprite, NULL);
 }
 
-static void render_smg(game_t *game, inventory_t *inventory,
+static void render_assault(game_t *game, inventory_t *inventory,
     sfRenderWindow *window, sfVector2f pos)
 {
     sfTexture_destroy(inventory->slot_tree_texture);
     inventory->slot_tree_texture =
-        sfTexture_createFromFile("assets/smg.png", NULL);
+        sfTexture_createFromFile("assets/ar.png", NULL);
     sfSprite_setTexture(inventory->slot_tree_sprite,
         inventory->slot_tree_texture, sfTrue);
     sfSprite_setScale(inventory->slot_tree_sprite,
@@ -41,39 +57,25 @@ static void render_smg(game_t *game, inventory_t *inventory,
     sfRenderWindow_drawSprite(window, inventory->slot_tree_sprite, NULL);
 }
 
-static void render_assault(game_t *game, inventory_t *inventory,
-    sfRenderWindow *window, sfVector2f pos)
-{
-    sfTexture_destroy(inventory->slot_two_texture);
-    inventory->slot_two_texture =
-        sfTexture_createFromFile("assets/ar.png", NULL);
-    sfSprite_setTexture(inventory->slot_two_sprite,
-        inventory->slot_two_texture, sfTrue);
-    sfSprite_setScale(inventory->slot_two_sprite,
-        (sfVector2f) {0.75, 0.75});
-    sfSprite_setPosition(inventory->slot_two_sprite,
-        pos);
-    sfRenderWindow_drawSprite(window, inventory->slot_two_sprite, NULL);
-}
-
 static void render_pistol(game_t *game, inventory_t *inventory,
     sfRenderWindow *window, sfVector2f pos)
 {
-    sfTexture_destroy(inventory->slot_two_texture);
-    inventory->slot_two_texture =
+    sfTexture_destroy(inventory->slot_four_texture);
+    inventory->slot_four_texture =
         sfTexture_createFromFile("assets/pistol.png", NULL);
-    sfSprite_setTexture(inventory->slot_two_sprite,
-        inventory->slot_two_texture, sfTrue);
-    sfSprite_setScale(inventory->slot_two_sprite,
+    sfSprite_setTexture(inventory->slot_four_sprite,
+        inventory->slot_four_texture, sfTrue);
+    sfSprite_setScale(inventory->slot_four_sprite,
         (sfVector2f) {0.75, 0.75});
-    sfSprite_setPosition(inventory->slot_two_sprite,
+    sfSprite_setPosition(inventory->slot_four_sprite,
         pos);
-    sfRenderWindow_drawSprite(window, inventory->slot_two_sprite, NULL);
+    sfRenderWindow_drawSprite(window, inventory->slot_four_sprite, NULL);
 }
 
 static void render_sniper_slots(game_t *game, inventory_t *inventory,
     sfRenderWindow *window, int slots)
 {
+    sfVector2i mouse_pos = sfMouse_getPositionRenderWindow(game->window);
     if (slots == 1)
         render_sniper(game, inventory, window,
             (sfVector2f){POS.x - 66, POS.y + 10});
@@ -89,6 +91,12 @@ static void render_sniper_slots(game_t *game, inventory_t *inventory,
     if (slots == 5)
         render_sniper(game, inventory, window,
             (sfVector2f) {POS.x + 89, POS.y - 110});
+    // sfVector2f pos = (sfVector2f) {mouse_pos.x, mouse_pos.y};
+    sfVector2f pos = (sfVector2f) {10, 10};
+    if (slots == 6){
+        render_sniper(game, inventory, window,
+            POS);
+    }
 }
 
 static void render_smg_slots(game_t *game, inventory_t *inventory,
