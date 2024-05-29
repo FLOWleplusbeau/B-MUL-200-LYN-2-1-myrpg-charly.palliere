@@ -51,7 +51,8 @@ void spawner_update(mob_spawner_t *spawner, game_t *game)
 {
     mob_t *mob;
 
-    if (spawner->can_spawn && check_collision(game->player->hitbox,
+    if (game->didacticiel == 1 && spawner->can_spawn
+        && check_collision(game->player->hitbox,
             spawner->hitbox) && game->freeze_game == 0) {
         for (int i = 0; i < spawner->mob_count; i++) {
             mob = mob_create(spawner->mob_positions[i], game);

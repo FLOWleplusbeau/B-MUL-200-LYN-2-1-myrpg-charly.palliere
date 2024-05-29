@@ -125,7 +125,6 @@ static void game_update(game_t *game, sfRenderWindow *window)
     doors_update(game);
     game_health_bar_update(game);
     game_xp_bar_update(game);
-    game->player->xp = 20;
 }
 
 void game_loop(game_t *game, sfRenderWindow *window, sfEvent event)

@@ -27,10 +27,10 @@ void doors_update(game_t *game)
         game->ui->dial->conv = open_txt_file("assets/txt/first_key.txt");
     }
     if (game->player->keys == 1 && check_collision(game->player->hitbox,
-        (sfIntRect){2736, 5952, 144, 144}) == 1)
+        (sfIntRect){2769, 5984, 80, 84}) == 1)
         game->player->keys++;
     if (game->player->keys == 2 && check_collision(game->player->hitbox,
-        (sfIntRect){7248, 3360, 192, 192}) == 1)
+        (sfIntRect){7279, 3391, 161, 133}) == 1)
         game->player->keys++;
     if (prev_key != game->player->keys && prev_key != 3) {
         rm_last_door(game);

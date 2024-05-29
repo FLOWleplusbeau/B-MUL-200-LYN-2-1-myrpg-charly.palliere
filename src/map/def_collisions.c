@@ -19,6 +19,7 @@ void collision_def(game_t *game, map_t *map, int i, int j)
 
 int def_collide(game_t *game, map_t *map)
 {
+    game->didacticiel = 0;
     for (int i = 0; i < MAP_SIZE; i++)
         for (int j = 0; j < MAP_SIZE; j++)
             collision_def(game, map, i, j);

@@ -23,6 +23,7 @@ typedef struct app_s app_t;
 
 typedef struct game_s {
     int freeze_game;
+    int didacticiel;
     map_t *map;
     player_t *player;
     cam_t *cam;
