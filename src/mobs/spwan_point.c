@@ -25,7 +25,6 @@ void def_spawn(game_t *game, char **tab)
         positions[j] = (sfVector2f){my_getnbr(tab[i]), my_getnbr(tab[i + 1])};
         j++;
     }
-    my_putchar('\n');
     spawner_set_mob_positions(game->spawners[n_spawn], positions, nb_mob);
     n_spawn++;
 }

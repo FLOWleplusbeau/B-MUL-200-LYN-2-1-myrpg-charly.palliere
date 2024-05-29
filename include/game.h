@@ -31,7 +31,9 @@ typedef struct game_s {
     obstacle_list_t *obstacle_list;
     mob_list_t *mob_list;
     mob_spawner_t **spawners;
+    dial_spawner_t **d_spawners;
     int nb_spawner;
+    int nb_d_spawner;
     inventory_t *inventory;
     health_bar_t *health_bar;
     sfRenderWindow *window;

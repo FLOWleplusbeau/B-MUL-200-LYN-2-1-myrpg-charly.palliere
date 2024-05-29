@@ -38,7 +38,8 @@ SRC	=	src/main.c	\
 		src/inventory/render_weapon.c	\
 		src/inventory/get_weapon.c	\
 		src/dialogues/dial.c	\
-		src/dialogues/dial_destroy.c	\
+		src/dialogues/dial_utils.c	\
+		src/dialogues/d_spwan_point.c	\
 		src/mobs/mob.c	\
 		src/mobs/mob_list.c	\
 		src/mobs/spawner.c	\

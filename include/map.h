@@ -33,10 +33,11 @@ typedef struct map_s {
     tile_list_t *floor;
     tile_list_t *lab2;
     tile_list_t *lab;
+    tile_list_t *doors;
+    tile_list_t *c_doors;
 }map_t;
 
 int **def_csv_tab(char *buffer);
-// sfSprite ***def_csv(map_t *map, char *path);
 tile_list_t *def_csv_l(map_t *map, tile_list_t *calc, char *path);
 
 int def_collide(game_t *game, map_t *map);
@@ -44,6 +45,7 @@ int def_collide(game_t *game, map_t *map);
 int **open_csv_coll(char *path);
 map_t *gen_map(void);
 
+void tiles_disp(sfRenderWindow *window, tile_list_t *map);
 void obj_disp(sfRenderWindow *window, game_t *game, tile_list_t *current);
 void parralax(sfRenderWindow *window, game_t *game);
 void map_display(game_t *game, sfRenderWindow *window);

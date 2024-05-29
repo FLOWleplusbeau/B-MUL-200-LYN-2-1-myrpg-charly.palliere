@@ -90,12 +90,14 @@ static void player_update_xp(player_t *player)
     }
 }
 
-void player_update(player_t *player, sfRenderWindow *window, sfView *view)
+void player_update(game_t *game, player_t *player,
+    sfRenderWindow *window, sfView *view)
 {
     if (player->alive == 0)
         return;
     player_update_texture_rect(player);
-    player_set_pos(player, (sfVector2f){
+    if (game->freeze_game == 0)
+        player_set_pos(player, (sfVector2f){
             player->pos.x + player->speed * player->direction.x,
             player->pos.y + player->speed * player->direction.y});
     if (player->gun != NULL)
