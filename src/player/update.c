@@ -87,6 +87,8 @@ static void player_update_xp(player_t *player)
     if (player->xp >= player->max_xp){
         player->level++;
         player->xp = 0;
+        player->health_max += 50;
+        player->health = player->health_max;
     }
 }
 

@@ -9,6 +9,7 @@ SRC	=	src/main.c	\
 		src/app.c	\
 		src/game.c	\
 		src/game_health_bar.c	\
+		src/game_xp_bar.c	\
 		src/player/player.c	\
 		src/player/update.c	\
 		src/player/input.c	\
@@ -44,6 +45,7 @@ SRC	=	src/main.c	\
 		src/mobs/spawner.c	\
 		src/mobs/spwan_point.c	\
 		src/health_bar.c \
+		src/xp_bar.c \
 
 
 NAME = my_rpg

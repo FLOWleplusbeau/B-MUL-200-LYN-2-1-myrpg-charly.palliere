@@ -29,7 +29,7 @@ static void mob_create_sprite(mob_t *mob)
         MOB_TOTAL_WIDTH / 2, MOB_TOTAL_HEIGHT / 2};
 }
 
-mob_t *mob_create(sfVector2f pos)
+mob_t *mob_create(sfVector2f pos, game_t *game)
 {
     mob_t *mob = malloc(sizeof(mob_t));
 
@@ -39,8 +39,8 @@ mob_t *mob_create(sfVector2f pos)
     mob->texture_clock = sfClock_create();
     mob->shoot_clock = sfClock_create();
     mob->last_pos = pos;
-    mob->health = MOB_HP;
-    mob->health_max = MOB_HP;
+    mob->health = MOB_HP * LEVEL_RATIO(game->player->level);
+    mob->health_max = MOB_HP * LEVEL_RATIO(game->player->level);
     mob_create_sprite(mob);
     mob->health_bar = health_bar_create((sfVector2f){mob->pos.x,
         mob->pos.y - 20}, (sfVector2f){MOB_TOTAL_WIDTH, 10}, mob->health,
@@ -108,7 +108,7 @@ void mob_set_position(mob_t *mob, sfVector2f pos)
         mob->pos.y + ((float)MOB_TOTAL_HEIGHT / 4),
         MOB_TOTAL_WIDTH / 2, MOB_TOTAL_HEIGHT / 2};
     health_bar_update(mob->health_bar, (sfVector2f){mob->pos.x,
-        mob->pos.y - 20}, mob->health);
+        mob->pos.y - 20}, mob->health, mob->health_max);
 }
 
 void mob_update(mob_t *mob, sfRenderWindow *window, game_t *game)
