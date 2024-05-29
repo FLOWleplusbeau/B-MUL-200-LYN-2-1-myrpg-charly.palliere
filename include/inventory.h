@@ -61,6 +61,8 @@ void render_inventory(game_t *game, inventory_t *inventory,
 void handle_event_inv(game_t *game, sfRenderWindow *window);
 void call_special_slots_1920(game_t *game, inventory_t *inventory,
     sfVector2i mouse_pos);
+void call_special_slots_1280(game_t *game, inventory_t *inventory,
+    sfVector2i mouse_pos);
 void render_all_slot(game_t *game, inventory_t *inventory,
     sfRenderWindow *window);
 // NOTE: Get pos weapon

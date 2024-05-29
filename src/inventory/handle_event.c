@@ -133,6 +133,7 @@ int check_click_inv(game_t *game, inventory_t *inventory)
     } else {
         call_first_slot_1280(game, inventory, mouse_pos);
         call_last_slot_1280(game, inventory, mouse_pos);
+        call_special_slots_1280(game, inventory, mouse_pos);
     }
     return 0;
 }
