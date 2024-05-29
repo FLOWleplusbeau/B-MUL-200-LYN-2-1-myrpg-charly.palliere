@@ -34,6 +34,9 @@ void obstacle_list_display(obstacle_list_t *list, sfRenderWindow *window);
 void obstacle_list_destroy(obstacle_list_t *list);
 void obstacle_list_remove(obstacle_list_t *list, obstacle_t *obstacle);
 
+void add_door_coll(game_t *game);
+void doors_update(game_t *game);
+
 int check_collision_player_obstacle(player_t *player, obstacle_list_t *list);
 int check_collision_mob_obstacle(mob_t *mob, obstacle_list_t *list);
 

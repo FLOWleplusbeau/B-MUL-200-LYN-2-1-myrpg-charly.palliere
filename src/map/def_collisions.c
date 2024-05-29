@@ -22,6 +22,7 @@ int def_collide(game_t *game, map_t *map)
     for (int i = 0; i < MAP_SIZE; i++)
         for (int j = 0; j < MAP_SIZE; j++)
             collision_def(game, map, i, j);
+    add_door_coll(game);
     return 0;
 }
 
