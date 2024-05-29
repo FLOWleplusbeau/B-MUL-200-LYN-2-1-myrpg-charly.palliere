@@ -24,7 +24,7 @@
     #define MOB_HP 30
     #define MOB_DAMAGE 20
     #define SPAWN_RATE 10000
-    #define LEVEL_RATIO (level) 1 + (level * (1 / 10))
+    #define LEVEL_RATIO(level) 1 + (level * (1 / 10))
 
 typedef struct game_s game_t;
 typedef struct mob_s mob_t;
