@@ -85,8 +85,27 @@ void game_display(game_t *game, sfRenderWindow *window)
     sfRenderWindow_display(window);
 }
 
+static void game_change_player_gun(game_t *game)
+{
+    if (game->inventory->weapon_slot == NULL){
+        if (game->player->gun != NULL)
+            gun_destroy(game->player->gun);
+        game->player->gun = NULL;
+        return;
+    }
+    if (game->player->gun != NULL)
+        if (my_strcmp(game->player->gun->name,
+            game->inventory->weapon_slot) == 0)
+            return;
+    if (game->player->gun != NULL)
+        gun_destroy(game->player->gun);
+    game->player->gun = gun_create(
+        get_gun_blueprint(game->inventory->weapon_slot));
+}
+
 static void game_update(game_t *game, sfRenderWindow *window)
 {
+    game_change_player_gun(game);
     player_update(game->player, window, game->cam->view);
     check_collision_player_obstacle(game->player, game->obstacle_list);
     camera_update(game->cam, game->player->pos, window);

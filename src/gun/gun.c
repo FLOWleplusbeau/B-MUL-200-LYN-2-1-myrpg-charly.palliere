@@ -23,6 +23,7 @@ static void gun_create_sprite(gun_t *gun, gun_blueprint_t *blueprint)
     sfVector2u size;
     sfVector2f origin;
 
+    my_strcpy(gun->name, blueprint->name);
     gun->sprite = sfSprite_create();
     gun->texture = sfTexture_createFromFile(blueprint->texture_path, NULL);
     sfSprite_setTexture(gun->sprite, gun->texture, sfTrue);
