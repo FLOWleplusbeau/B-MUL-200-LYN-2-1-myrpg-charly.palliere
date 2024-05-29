@@ -58,7 +58,7 @@ dial_spawner_t *d_spawner_create(sfVector2f pos,
 void d_spawner_update(dial_spawner_t *spawner, game_t *game);
 void d_spawner_destroy(dial_spawner_t *spawner);
 
-void main_dials(dial_spawner_t *spawner, game_t *game);
+void main_dials(game_t *game);
 
 void set_text(game_t *game);
 void txt_update(sfEvent event, game_t *game);

@@ -10,19 +10,33 @@
 
 void rm_last_door(game_t *game)
 {
+    obstacle_list_t *obstacle = game->obstacle_list;
+
     game->obstacle_list = game->obstacle_list->next;
+    free(obstacle);
 }
 
 void doors_update(game_t *game)
 {
     static int prev_key = 0;
 
-    if (game->player->keys == 0 && game->player->xp >= XP_GAIN * 2)
+    if (game->player->keys < prev_key)
+        game->player->keys = prev_key;
+    if (game->player->keys == 0 && game->player->xp >= XP_GAIN * 2) {
+        game->player->keys++;
+        game->ui->dial->conv = open_txt_file("assets/txt/first_key.txt");
+    }
+    if (game->player->keys == 1 && check_collision(game->player->hitbox,
+        (sfIntRect){2736, 5952, 144, 144}) == 1)
+        game->player->keys++;
+    if (game->player->keys == 2 && check_collision(game->player->hitbox,
+        (sfIntRect){7248, 3360, 192, 192}) == 1)
         game->player->keys++;
     if (prev_key != game->player->keys && prev_key != 3) {
         rm_last_door(game);
         prev_key = game->player->keys;
     }
+    main_dials(game);
 }
 
 void add_door_coll(game_t *game)
@@ -32,7 +46,7 @@ void add_door_coll(game_t *game)
         obstacle_create((sfVector2f){5616, 4032}));
     game->obstacle_list = add_obstacle_to_obstacle_list(
         game->obstacle_list,
-        obstacle_create((sfVector2f){3792, 4828}));
+        obstacle_create((sfVector2f){3792, 4684}));
     game->obstacle_list = add_obstacle_to_obstacle_list(
         game->obstacle_list,
         obstacle_create((sfVector2f){4176, 6336}));

@@ -1,5 +1,7 @@
+[DIDACTICIEL]
+Loading...
 [Chevalier: reprends connaissance]
-Argh, ma tete...
+Argh, ma tete... (Press Space)
 [Chevalier: reprends connaissance]
 Ou suis-je ?
 

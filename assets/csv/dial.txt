@@ -1,11 +1,11 @@
-4176, 6384, 96, 48, assets/txt/porte_tuto.txt
-4896, 5328, 144, 96, assets/txt/spaceship.txt
+4176, 6384, 48, 10, assets/txt/porte_tuto.txt
+4848, 5328, 217, 96, assets/txt/spaceship.txt
 5136, 5040, 148, 48, assets/txt/blood.txt
 3744, 4752, 144, 48, assets/txt/closed_d.txt
 2736, 5952, 144, 144, assets/txt/key_under_rock.txt
 2640, 4176, 96, 96, assets/txt/distrib_piece.txt
 4896, 4128, 960, 432, assets/txt/strange_room.txt
-5568, 4080, 144, 48, assets/txt/closed_d.tx
+5568, 4080, 144, 48, assets/txt/closed_d.txt
 5856, 6528, 144, 144, assets/txt/vase_piece.txt
 7056, 4704, 144, 96, assets/txt/tuto.txt
 7248, 3360, 192, 192, assets/txt/big_key.txt
