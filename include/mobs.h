@@ -5,6 +5,7 @@
 ** mobs
 */
 
+#include <SFML/Config.h>
 #include <SFML/Graphics.h>
 #include <SFML/Audio.h>
 #include <SFML/Graphics/Rect.h>
@@ -23,6 +24,7 @@
     #define MOB_HP 30
     #define MOB_DAMAGE 20
     #define SPAWN_RATE 10000
+    #define LEVEL_RATIO(level) 1 + (level * (1 / 10))
 
 typedef struct game_s game_t;
 typedef struct mob_s mob_t;
@@ -32,6 +34,7 @@ typedef struct mob_spawner_s {
     sfVector2f pos;
     sfIntRect hitbox;
     sfVector2f *mob_positions;
+    sfBool can_spawn;
     int mob_count;
     int spawn_rate;
 }mob_spawner_t;
@@ -73,7 +76,7 @@ typedef struct mob_s {
 }mob_t;
 
 void open_spwans(game_t *game, char *path);
-mob_t *mob_create(sfVector2f pos);
+mob_t *mob_create(sfVector2f pos, game_t *game);
 void mob_update(mob_t *mob, sfRenderWindow *window, game_t *game);
 void mob_set_position(mob_t *mob, sfVector2f pos);
 void mob_display(mob_t *mob, sfRenderWindow *window);

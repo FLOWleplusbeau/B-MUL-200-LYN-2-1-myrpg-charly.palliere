@@ -30,10 +30,13 @@ health_bar_t *health_bar_create(sfVector2f pos, sfVector2f size,
     return health_bar;
 }
 
-void health_bar_update(health_bar_t *health_bar, sfVector2f pos, int health)
+void health_bar_update(health_bar_t *health_bar, sfVector2f pos, int health,
+    int health_max)
 {
-    float ratio = (float)health / health_bar->health_max;
+    float ratio;
 
+    health_bar->health_max = health_max;
+    ratio = (float)health / health_bar->health_max;
     if (ratio < 0)
         ratio = 0;
     health_bar->health = health;

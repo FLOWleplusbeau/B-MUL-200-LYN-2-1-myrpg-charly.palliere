@@ -29,6 +29,7 @@ typedef struct gun_blueprint_s {
 gun_blueprint_t *get_gun_blueprint(char *name);
 
 typedef struct gun_s {
+    char name[256];
     sfVector2f pos;
     sfVector2f direction;
     sfSprite *sprite;

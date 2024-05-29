@@ -36,6 +36,7 @@ typedef struct game_s {
     int nb_d_spawner;
     inventory_t *inventory;
     health_bar_t *health_bar;
+    xp_bar_t *xp_bar;
     sfRenderWindow *window;
     app_t *app;
 }game_t;
@@ -50,5 +51,8 @@ void player_handle_shoot(player_t *player, game_t *game);
 
 health_bar_t *game_health_bar_create(game_t *game);
 void game_health_bar_update(game_t *game);
+
+xp_bar_t *game_xp_bar_create(game_t *game);
+void game_xp_bar_update(game_t *game);
 
 #endif /* !GAME_H_ */

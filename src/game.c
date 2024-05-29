@@ -36,6 +36,7 @@ game_t *game_create(sfRenderWindow *window, app_t *app)
     game->mob_list = NULL;
     game->spawners = NULL;
     game->health_bar = game_health_bar_create(game);
+    game->xp_bar = game_xp_bar_create(game);
     game_create_spawner(game);
     open_spwans(game, "assets/csv/spawners.txt");
     create_d_spawner(game);
@@ -76,18 +77,38 @@ void game_display(game_t *game, sfRenderWindow *window)
     display_bullet_list(game->bullet_list, window);
     tiles_disp(window, game->map->doors);
     txt_display(window, game);
-    if (game->inventory->is_open == 1) {
+    if (game->inventory->is_open == 1 && game->freeze_game == 0) {
         render_inventory(game, game->inventory, window);
         render_all_slot(game, game->inventory, window);
     }
     disp_hitbox(game, window);
     health_bar_display(game->health_bar, window);
+    xp_bar_display(game->xp_bar, window);
     sfRenderWindow_display(window);
+}
+
+static void game_change_player_gun(game_t *game)
+{
+    if (game->inventory->weapon_slot == NULL){
+        if (game->player->gun != NULL)
+            gun_destroy(game->player->gun);
+        game->player->gun = NULL;
+        return;
+    }
+    if (game->player->gun != NULL)
+        if (my_strcmp(game->player->gun->name,
+            game->inventory->weapon_slot) == 0)
+            return;
+    if (game->player->gun != NULL)
+        gun_destroy(game->player->gun);
+    game->player->gun = gun_create(
+        get_gun_blueprint(game->inventory->weapon_slot));
 }
 
 static void game_update(game_t *game, sfRenderWindow *window)
 {
-    player_update(game, game->player, window, game->cam->view);
+    game_change_player_gun(game);
+    player_update(game->player, window, game->cam->view);
     check_collision_player_obstacle(game->player, game->obstacle_list);
     camera_update(game->cam, game->player->pos, window);
     if (game->freeze_game == 0) {
@@ -102,6 +123,7 @@ static void game_update(game_t *game, sfRenderWindow *window)
     for (int i = 0; i < game->nb_d_spawner; i++)
         d_spawner_update(game->d_spawners[i], game);
     game_health_bar_update(game);
+    game_xp_bar_update(game);
 }
 
 void game_loop(game_t *game, sfRenderWindow *window, sfEvent event)

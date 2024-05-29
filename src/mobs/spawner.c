@@ -6,6 +6,7 @@
 */
 
 #include "../../include/my_rpg.h"
+#include <SFML/Config.h>
 #include <SFML/System/Clock.h>
 #include <SFML/System/Types.h>
 #include <SFML/System/Vector2.h>
@@ -17,6 +18,7 @@ mob_spawner_t *spawner_create(sfVector2f pos, int spawn_rate, sfVector2f size)
 
     spawner->pos = pos;
     spawner->spawn_rate = spawn_rate;
+    spawner->can_spawn = sfTrue;
     spawner->clock = sfClock_create();
     spawner->mob_count = 0;
     spawner->mob_positions = NULL;
@@ -38,19 +40,27 @@ void spawner_displaye(sfRenderWindow *window, mob_spawner_t *spawner)
     display_hitbox(spawner->hitbox, window);
 }
 
+static void spawner_update_can_spawn(mob_spawner_t *spawner)
+{
+    if (sfTime_asMilliseconds(sfClock_getElapsedTime(spawner->clock)) >
+        spawner->spawn_rate && !spawner->can_spawn)
+        spawner->can_spawn = sfTrue;
+}
+
 void spawner_update(mob_spawner_t *spawner, game_t *game)
 {
     mob_t *mob;
 
-    if (sfTime_asMilliseconds(sfClock_getElapsedTime(spawner->clock)) >
-        spawner->spawn_rate && check_collision(game->player->hitbox,
+    if (spawner->can_spawn && check_collision(game->player->hitbox,
             spawner->hitbox) && game->freeze_game == 0) {
         for (int i = 0; i < spawner->mob_count; i++) {
-            mob = mob_create(spawner->mob_positions[i]);
+            mob = mob_create(spawner->mob_positions[i], game);
             game->mob_list = add_mob_to_mob_list(game->mob_list, mob);
         }
+        spawner->can_spawn = sfFalse;
         sfClock_restart(spawner->clock);
     }
+    spawner_update_can_spawn(spawner);
 }
 
 void spawner_destroy(mob_spawner_t *spawner)

@@ -36,7 +36,7 @@ player_t *player_create(sfVector2f pos)
     player->health_max = 100;
     player->texture_clock = sfClock_create();
     player->last_pos = pos;
-    player->gun = gun_create(get_gun_blueprint("pistol"));
+    player->gun = NULL;
     player_create_sprite(player, pos);
     player->death_clock = NULL;
     player->xp = 0;
