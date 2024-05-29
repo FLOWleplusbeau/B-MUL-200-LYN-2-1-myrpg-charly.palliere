@@ -120,6 +120,8 @@ static void game_update(game_t *game, sfRenderWindow *window)
     check_collision_bullet_mob(game);
     check_collision_bullet_obstacle(game);
     check_collision_bullet_player(game);
+    for (int i = 0; i < game->nb_spawner; i++)
+        spawner_update(game->spawners[i], game);
     for (int i = 0; i < game->nb_d_spawner; i++)
         d_spawner_update(game->d_spawners[i], game);
     doors_update(game);
