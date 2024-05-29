@@ -110,6 +110,32 @@ void cord_special_slot_1920(game_t *game, inventory_t *inventory,
         click_weapon_slot(game, inventory);
 }
 
+void cord_special_slot_1280(game_t *game, inventory_t *inventory,
+    sfVector2i mouse_pos)
+{
+    if ((mouse_pos.x > 505 && mouse_pos.x < 595) &&
+        (mouse_pos.y > 155 && mouse_pos.y < 240) &&
+        (sfClock_getElapsedTime(inventory->slot_pressed_clock).microseconds
+        > 200000))
+        click_shield_slot(game, inventory);
+    if ((mouse_pos.x > 670 && mouse_pos.x < 760) &&
+        (mouse_pos.y > 155 && mouse_pos.y < 240) &&
+        (sfClock_getElapsedTime(inventory->slot_pressed_clock).microseconds
+        > 200000))
+        click_helmet_slot(game, inventory);
+    if ((mouse_pos.x > 825 && mouse_pos.x < 910) &&
+        (mouse_pos.y > 155 && mouse_pos.y < 240) &&
+        (sfClock_getElapsedTime(inventory->slot_pressed_clock).microseconds
+        > 200000))
+        click_weapon_slot(game, inventory);
+}
+
+void call_special_slots_1280(game_t *game, inventory_t *inventory,
+    sfVector2i mouse_pos)
+{
+    cord_special_slot_1280(game, inventory, mouse_pos);
+}
+
 void call_special_slots_1920(game_t *game, inventory_t *inventory,
     sfVector2i mouse_pos)
 {
