@@ -81,8 +81,8 @@ void game_display(game_t *game, sfRenderWindow *window)
         render_inventory(game, game->inventory, window);
         render_all_slot(game, game->inventory, window);
     }
-    disp_hitbox(game, window);
-    health_bar_display(game->health_bar, window);
+    if (!game->freeze_game)
+        health_bar_display(game->health_bar, window);
     xp_bar_display(game->xp_bar, window);
     sfRenderWindow_display(window);
 }
