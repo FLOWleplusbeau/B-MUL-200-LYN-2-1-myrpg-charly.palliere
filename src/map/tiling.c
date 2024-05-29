@@ -27,6 +27,8 @@ void gen_calc(map_t *map)
         "assets/csv/map_space_breakout_laby2.csv");
     map->lab = def_csv_l(map, map->lab,
         "assets/csv/map_space_breakout_laby.csv");
+    map->doors = def_csv_l(map, map->doors,
+        "assets/csv/map_space_breakout_haut_p.csv");
 }
 
 void def_coll(map_t *map)

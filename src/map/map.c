@@ -7,7 +7,7 @@
 
 #include "../../include/my_rpg.h"
 
-static void tiles_disp(sfRenderWindow *window, tile_list_t *map)
+void tiles_disp(sfRenderWindow *window, tile_list_t *map)
 {
     tile_list_t *current = map;
     tile_list_t *prev = current;

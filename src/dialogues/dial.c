@@ -85,13 +85,8 @@ void txt_update(sfEvent event, game_t *game)
     static int prev_space = 0;
 
     if (sfKeyboard_isKeyPressed(sfKeySpace)) {
-        if (game->ui->dial->conv != NULL && prev_space == 0) {
-            sfText_setString(game->ui->dial->nameText,
-                game->ui->dial->conv->character);
-            sfText_setString(game->ui->dial->dialText,
-                game->ui->dial->conv->content);
+        if (game->ui->dial->conv != NULL && prev_space == 0)
             game->ui->dial->conv = game->ui->dial->conv->next;
-        }
         prev_space = 1;
     } else
         prev_space = 0;
@@ -116,6 +111,14 @@ void set_text(game_t *game)
     game->freeze_game = 0;
 }
 
+static void set_strings(game_t *game)
+{
+    sfText_setString(game->ui->dial->nameText,
+        game->ui->dial->conv->character);
+    sfText_setString(game->ui->dial->dialText,
+        game->ui->dial->conv->content);
+}
+
 void txt_display(sfRenderWindow *window, game_t *game)
 {
     int x = game->player->pos.x - sfView_getSize(game->cam->view).x / 2;
@@ -124,6 +127,7 @@ void txt_display(sfRenderWindow *window, game_t *game)
     game->freeze_game = 0;
     if (game->ui->dial->conv != NULL) {
         game->freeze_game = 1;
+        set_strings(game);
         sfRectangleShape_setPosition(game->ui->dial->dialBox,
             (sfVector2f){x, game->player->pos.y + 100});
         sfRenderWindow_drawRectangleShape(

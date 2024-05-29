@@ -52,6 +52,7 @@ void app_loop(app_t *app);
 void app_switch_to_game(app_t *app);
 void app_switch_to_menu(app_t *app);
 void app_destroy(app_t *app);
+void disp_hitbox(game_t *game, sfRenderWindow *window);
 
 
 #endif /* !MY_HUNTER_H_ */
