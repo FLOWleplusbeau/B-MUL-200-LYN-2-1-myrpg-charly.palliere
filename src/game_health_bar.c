@@ -37,5 +37,6 @@ void game_health_bar_update(game_t *game)
     sfVector2f pos = sfView_getCenter(game->cam->view);
 
     pos = offset_pos(pos, game);
-    health_bar_update(game->health_bar, pos, game->player->health, game->player->health_max);
+    health_bar_update(game->health_bar, pos, game->player->health,
+        game->player->health_max);
 }
