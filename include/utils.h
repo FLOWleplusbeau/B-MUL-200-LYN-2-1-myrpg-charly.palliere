@@ -24,7 +24,8 @@ typedef struct health_bar_s {
 
 health_bar_t *health_bar_create(sfVector2f pos, sfVector2f size,
     int health, int health_max);
-void health_bar_update(health_bar_t *health_bar, sfVector2f pos, int health);
+void health_bar_update(health_bar_t *health_bar, sfVector2f pos, int health,
+    int health_max);
 void health_bar_display(health_bar_t *health_bar, sfRenderWindow *window);
 void health_bar_destroy(health_bar_t *health_bar);
 

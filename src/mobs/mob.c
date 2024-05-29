@@ -108,7 +108,7 @@ void mob_set_position(mob_t *mob, sfVector2f pos)
         mob->pos.y + ((float)MOB_TOTAL_HEIGHT / 4),
         MOB_TOTAL_WIDTH / 2, MOB_TOTAL_HEIGHT / 2};
     health_bar_update(mob->health_bar, (sfVector2f){mob->pos.x,
-        mob->pos.y - 20}, mob->health);
+        mob->pos.y - 20}, mob->health, mob->health_max);
 }
 
 void mob_update(mob_t *mob, sfRenderWindow *window, game_t *game)
