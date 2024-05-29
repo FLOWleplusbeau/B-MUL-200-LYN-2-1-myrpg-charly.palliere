@@ -74,7 +74,7 @@ void game_display(game_t *game, sfRenderWindow *window)
     mob_list_display(game->mob_list, window);
     display_bullet_list(game->bullet_list, window);
     txt_display(window, game);
-    if (game->inventory->is_open == 1) {
+    if (game->inventory->is_open == 1 && game->freeze_game == 0) {
         render_inventory(game, game->inventory, window);
         render_all_slot(game, game->inventory, window);
     }
