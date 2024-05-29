@@ -42,12 +42,15 @@ typedef struct player_s {
     int max_xp;
     int level;
     int hit;
+    int keys;
+    int pieces;
 }player_t;
 
 player_t *player_create(sfVector2f pos);
 void player_display(player_t *player, sfRenderWindow *window);
 void player_destroy(player_t *player);
-void player_update(player_t *player, sfRenderWindow *window, sfView *view);
+void player_update(game_t *game, player_t *player,
+    sfRenderWindow *window, sfView *view);
 void player_handle_input(player_t *player, game_t *game,
     sfRenderWindow *window);
 void player_set_pos(player_t *player, sfVector2f pos);

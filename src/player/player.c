@@ -43,6 +43,8 @@ player_t *player_create(sfVector2f pos)
     player->max_xp = PLAYER_MAX_XP;
     player->level = 1;
     player->hit = 0;
+    player->pieces = 0;
+    player->keys = 0;
     return player;
 }
 
