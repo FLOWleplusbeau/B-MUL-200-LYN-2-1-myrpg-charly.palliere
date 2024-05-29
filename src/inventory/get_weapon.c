@@ -47,6 +47,9 @@ int get_smg_nb(game_t *game, inventory_t *inventory)
     if (inventory->weapon_slot != NULL &&
         my_strcmp(inventory->weapon_slot, "smg") == 0)
         return 5;
+    if (inventory->item_taked != NULL &&
+        my_strcmp(inventory->item_taked, "smg") == 0)
+        return 6;
     return 0;
 }
 

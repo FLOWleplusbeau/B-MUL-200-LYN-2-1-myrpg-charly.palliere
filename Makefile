@@ -37,6 +37,8 @@ SRC	=	src/main.c	\
 		src/inventory/special_slots.c	\
 		src/inventory/render_weapon.c	\
 		src/inventory/get_weapon.c	\
+		src/inventory/render_sniper.c	\
+		src/inventory/render_smg.c	\
 		src/dialogues/dial.c	\
 		src/dialogues/dial_destroy.c	\
 		src/mobs/mob.c	\
