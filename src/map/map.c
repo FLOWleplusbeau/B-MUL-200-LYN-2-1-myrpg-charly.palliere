@@ -46,6 +46,7 @@ void map_display(game_t *game, sfRenderWindow *window)
     tiles_disp(window, game->map->lim);
     tiles_disp(window, game->map->calcu);
     tiles_disp(window, game->map->floor);
+    draw_doors_s(window, game);
     tiles_disp(window, game->map->lab);
     tiles_disp(window, game->map->lab2);
     tiles_disp(window, game->map->obj_c);
@@ -69,4 +70,5 @@ void map_destroy(game_t *game)
     tiles_destroying(game->map->lab2);
     tiles_destroying(game->map->lab);
     tiles_destroying(game->map->obj_c);
+    destroy_doors_s(game);
 }

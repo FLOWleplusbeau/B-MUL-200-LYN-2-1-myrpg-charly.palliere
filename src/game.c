@@ -21,6 +21,9 @@ static void game_create_spawner(game_t *game)
     positions[0] = (sfVector2f){4032, 6624};
     positions[1] = (sfVector2f){4416, 6768};
     spawner_set_mob_positions(game->spawners[0], positions, 2);
+    open_spwans(game, "assets/csv/spawners.txt");
+    create_d_spawner(game);
+    d_open_spwans(game, "assets/csv/dial.txt");
 }
 
 game_t *game_create(sfRenderWindow *window, app_t *app)
@@ -38,11 +41,10 @@ game_t *game_create(sfRenderWindow *window, app_t *app)
     game->health_bar = game_health_bar_create(game);
     game->xp_bar = game_xp_bar_create(game);
     game_create_spawner(game);
-    open_spwans(game, "assets/csv/spawners.txt");
-    create_d_spawner(game);
-    d_open_spwans(game, "assets/csv/dial.txt");
+    def_songs(game);
     def_collide(game, game->map);
     set_text(game);
+    create_doors_s(game);
     game->app = app;
     return game;
 }
@@ -125,6 +127,7 @@ static void game_update(game_t *game, sfRenderWindow *window)
     doors_update(game);
     game_health_bar_update(game);
     game_xp_bar_update(game);
+    update_doors_s(game);
 }
 
 static void game_restart(game_t *game)
@@ -160,6 +163,7 @@ void game_destroy(game_t *game)
     obstacle_list_destroy(game->obstacle_list);
     dial_destroy(game);
     mob_list_destroy(game->mob_list);
+    dest_songs(game);
     camera_destroy(game->cam);
     health_bar_destroy(game->health_bar);
     free(game);

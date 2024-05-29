@@ -59,4 +59,8 @@ void game_health_bar_update(game_t *game);
 xp_bar_t *game_xp_bar_create(game_t *game);
 void game_xp_bar_update(game_t *game);
 
+void def_songs(game_t *game);
+void dest_songs(game_t *game);
+
+
 #endif /* !GAME_H_ */

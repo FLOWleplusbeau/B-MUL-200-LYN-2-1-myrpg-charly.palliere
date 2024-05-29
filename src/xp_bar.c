@@ -25,7 +25,10 @@ xp_bar_t *xp_bar_create(sfVector2f pos, sfVector2f size,
     sfRectangleShape_setPosition(xp_bar->bar, pos);
     sfRectangleShape_setPosition(xp_bar->bg, pos);
     sfRectangleShape_setFillColor(xp_bar->bar, sfBlue);
-    sfRectangleShape_setFillColor(xp_bar->bg, sfBlack);
+    sfRectangleShape_setFillColor(xp_bar->bg,
+    sfColor_fromRGBA(10, 10, 10, 200));
+    sfRectangleShape_setOutlineColor(xp_bar->bg, sfWhite);
+    sfRectangleShape_setOutlineThickness(xp_bar->bg, 1);
     return xp_bar;
 }
 
