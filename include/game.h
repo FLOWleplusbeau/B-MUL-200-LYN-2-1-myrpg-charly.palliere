@@ -24,6 +24,9 @@ typedef struct app_s app_t;
 typedef struct game_s {
     int freeze_game;
     int didacticiel;
+    sfMusic* mus_tuto;
+    sfMusic* mus_game;
+    sfMusic* mus_end;
     map_t *map;
     player_t *player;
     cam_t *cam;
