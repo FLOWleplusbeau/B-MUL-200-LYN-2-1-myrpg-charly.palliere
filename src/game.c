@@ -126,6 +126,14 @@ static void game_update(game_t *game, sfRenderWindow *window)
     game_xp_bar_update(game);
 }
 
+static void game_restart(game_t *game)
+{
+    player_destroy(game->player);
+    game->player = player_create((sfVector2f){4100, 6500});
+    mob_list_destroy(game->mob_list);
+    game->mob_list = NULL;
+}
+
 void game_loop(game_t *game, sfRenderWindow *window, sfEvent event)
 {
     game_do_event(window, event, game);
@@ -134,8 +142,7 @@ void game_loop(game_t *game, sfRenderWindow *window, sfEvent event)
     if (!game->player->alive &&
         sfClock_getElapsedTime(game->player->death_clock).microseconds
             > 3000000){
-        player_destroy(game->player);
-        game->player = player_create((sfVector2f){4100, 6500});
+        game_restart(game);
     }
 }
 
