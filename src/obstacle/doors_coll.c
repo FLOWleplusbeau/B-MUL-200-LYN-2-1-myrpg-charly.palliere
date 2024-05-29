@@ -25,6 +25,8 @@ void doors_update(game_t *game)
     if (game->player->keys == 0 && game->player->xp >= XP_GAIN * 2) {
         game->player->keys++;
         game->ui->dial->conv = open_txt_file("assets/txt/first_key.txt");
+        sfMusic_stop(game->mus_tuto);
+        sfMusic_play(game->mus_game);
     }
     if (game->player->keys == 1 && check_collision(game->player->hitbox,
         (sfIntRect){2769, 5984, 80, 84}) == 1)

@@ -65,5 +65,7 @@ void main_dials(game_t *game)
         (sfIntRect){4848, 5328, 217, 96}) == 1 && ficha == 3) {
         ficha++;
         game->ui->dial->conv = open_txt_file("assets/txt/finish.txt");
+        sfMusic_stop(game->mus_game);
+        sfMusic_play(game->mus_end);
     }
 }

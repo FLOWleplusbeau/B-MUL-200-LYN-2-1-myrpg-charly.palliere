@@ -53,6 +53,7 @@ SRC	=	src/main.c	\
 		src/mobs/spwan_point.c	\
 		src/health_bar.c \
 		src/xp_bar.c \
+		src/songs.c \
 
 
 NAME = my_rpg
