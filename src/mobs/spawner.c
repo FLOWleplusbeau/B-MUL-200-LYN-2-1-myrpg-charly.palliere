@@ -46,7 +46,7 @@ void spawner_update(mob_spawner_t *spawner, game_t *game)
         spawner->spawn_rate && check_collision(game->player->hitbox,
             spawner->hitbox) && game->freeze_game == 0) {
         for (int i = 0; i < spawner->mob_count; i++) {
-            mob = mob_create(spawner->mob_positions[i]);
+            mob = mob_create(spawner->mob_positions[i], game);
             game->mob_list = add_mob_to_mob_list(game->mob_list, mob);
         }
         sfClock_restart(spawner->clock);
