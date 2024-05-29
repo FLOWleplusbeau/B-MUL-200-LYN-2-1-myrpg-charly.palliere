@@ -44,6 +44,7 @@ game_t *game_create(sfRenderWindow *window, app_t *app)
     def_songs(game);
     def_collide(game, game->map);
     set_text(game);
+    create_doors_s(game);
     game->app = app;
     return game;
 }
@@ -119,13 +120,12 @@ static void game_update(game_t *game, sfRenderWindow *window)
     check_collision_bullet_mob(game);
     check_collision_bullet_obstacle(game);
     check_collision_bullet_player(game);
-    for (int i = 0; i < game->nb_spawner; i++)
-        spawner_update(game->spawners[i], game);
     for (int i = 0; i < game->nb_d_spawner; i++)
         d_spawner_update(game->d_spawners[i], game);
     doors_update(game);
     game_health_bar_update(game);
     game_xp_bar_update(game);
+    update_doors_s(game);
 }
 
 static void game_restart(game_t *game)

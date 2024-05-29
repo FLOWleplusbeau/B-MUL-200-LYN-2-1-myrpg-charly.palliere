@@ -26,6 +26,9 @@ typedef struct map_s {
     sfTexture *tileset;
     sfTexture *bg_txt;
     sfSprite *bg_spr;
+    sfTexture *door_t;
+    sfSprite **door_s;
+    int *tab_doors;
 
     tile_list_t *lim;
     tile_list_t *calcu;
@@ -35,6 +38,7 @@ typedef struct map_s {
     tile_list_t *lab;
     tile_list_t *doors;
     tile_list_t *c_doors;
+
 }map_t;
 
 int **def_csv_tab(char *buffer);
@@ -44,6 +48,11 @@ int def_collide(game_t *game, map_t *map);
 
 int **open_csv_coll(char *path);
 map_t *gen_map(void);
+
+void create_doors_s(game_t *game);
+void update_doors_s(game_t *game);
+void draw_doors_s(sfRenderWindow *window, game_t *game);
+void destroy_doors_s(game_t *game);
 
 void tiles_disp(sfRenderWindow *window, tile_list_t *map);
 void obj_disp(sfRenderWindow *window, game_t *game, tile_list_t *current);

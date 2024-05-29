@@ -16,6 +16,12 @@ void rm_last_door(game_t *game)
     free(obstacle);
 }
 
+static void doors_music(game_t *game)
+{
+    sfMusic_stop(game->mus_tuto);
+    sfMusic_play(game->mus_game);
+}
+
 void doors_update(game_t *game)
 {
     static int prev_key = 0;
@@ -25,8 +31,7 @@ void doors_update(game_t *game)
     if (game->player->keys == 0 && game->player->xp >= XP_GAIN * 2) {
         game->player->keys++;
         game->ui->dial->conv = open_txt_file("assets/txt/first_key.txt");
-        sfMusic_stop(game->mus_tuto);
-        sfMusic_play(game->mus_game);
+        doors_music(game);
     }
     if (game->player->keys == 1 && check_collision(game->player->hitbox,
         (sfIntRect){2769, 5984, 80, 84}) == 1)

@@ -23,6 +23,7 @@ SRC	=	src/main.c	\
 		src/map/maping.c	\
 		src/map/def_collisions.c	\
 		src/map/map.c	\
+		src/map/doors.c	\
 		src/gun/gun.c	\
 		src/gun/blueprint.c	\
 		src/obstacle/obstacle.c	\
