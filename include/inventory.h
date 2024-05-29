@@ -75,5 +75,9 @@ void render_sniper_slots(game_t *game, inventory_t *inventory,
     sfRenderWindow *window, int slots);
 void render_smg_slots(game_t *game, inventory_t *inventory,
     sfRenderWindow *window, int slots);
+void render_assault_slots(game_t *game, inventory_t *inventory,
+    sfRenderWindow *window, int slots);
+void render_pistol_slots(game_t *game, inventory_t *inventory,
+    sfRenderWindow *window, int slots);
 
 #endif /* !INVENTORY_H_ */
