@@ -67,13 +67,17 @@ void call_first_slot_1920(game_t *game, inventory_t *inventory,
     if ((mouse_pos.x > 832 && mouse_pos.x < 915) &&
         (mouse_pos.y > 570 && mouse_pos.y < 660) &&
         sfClock_getElapsedTime(inventory->slot_pressed_clock).microseconds
-        > 200000)
+        > 200000) {
             click_first_slot(game, inventory, mouse_pos);
+            sfSound_play(game->sound_button);
+    }
     if ((mouse_pos.x > 940 && mouse_pos.x < 1025) &&
         (mouse_pos.y > 570 && mouse_pos.y < 730) &&
         sfClock_getElapsedTime(inventory->slot_pressed_clock).microseconds
-        > 200000)
-        click_second_slot(game, inventory, mouse_pos);
+        > 200000) {
+            click_second_slot(game, inventory, mouse_pos);
+            sfSound_play(game->sound_button);
+    }
 }
 
 static void call_first_slot_1280(game_t *game, inventory_t *inventory,
@@ -82,13 +86,17 @@ static void call_first_slot_1280(game_t *game, inventory_t *inventory,
     if ((mouse_pos.x > 510 && mouse_pos.x < 600) &&
         (mouse_pos.y > 390 && mouse_pos.y < 480) &&
         sfClock_getElapsedTime(inventory->slot_pressed_clock).microseconds
-        > 200000)
+        > 200000) {
             click_first_slot(game, inventory, mouse_pos);
+            sfSound_play(game->sound_button);
+    }
     if ((mouse_pos.x > 620 && mouse_pos.x < 705) &&
         (mouse_pos.y > 390 && mouse_pos.y < 480) &&
         sfClock_getElapsedTime(inventory->slot_pressed_clock).microseconds
-        > 200000)
-        click_second_slot(game, inventory, mouse_pos);
+        > 200000) {
+            click_second_slot(game, inventory, mouse_pos);
+            sfSound_play(game->sound_button);
+    }
 }
 
 static void call_last_slot_1920(game_t *game, inventory_t *inventory,
@@ -97,13 +105,17 @@ static void call_last_slot_1920(game_t *game, inventory_t *inventory,
     if ((mouse_pos.x > 1045 && mouse_pos.x < 1135) &&
         (mouse_pos.y > 570 && mouse_pos.y < 730) &&
         sfClock_getElapsedTime(inventory->slot_pressed_clock).microseconds
-        > 200000)
-        click_third_slot(game, inventory, mouse_pos);
+        > 200000) {
+            click_third_slot(game, inventory, mouse_pos);
+            sfSound_play(game->sound_button);
+    }
     if ((mouse_pos.x > 1155 && mouse_pos.x < 1240) &&
         (mouse_pos.y > 570 && mouse_pos.y < 730) &&
         sfClock_getElapsedTime(inventory->slot_pressed_clock).microseconds
-        > 200000)
-        click_fourth_slot(game, inventory, mouse_pos);
+        > 200000) {
+            click_fourth_slot(game, inventory, mouse_pos);
+            sfSound_play(game->sound_button);
+    }
 }
 
 static void call_last_slot_1280(game_t *game, inventory_t *inventory,
@@ -112,16 +124,19 @@ static void call_last_slot_1280(game_t *game, inventory_t *inventory,
     if ((mouse_pos.x > 730 && mouse_pos.x < 815) &&
         (mouse_pos.y > 390 && mouse_pos.y < 480) &&
         sfClock_getElapsedTime(inventory->slot_pressed_clock).microseconds
-        > 200000)
-        click_third_slot(game, inventory, mouse_pos);
+        > 200000) {
+            click_third_slot(game, inventory, mouse_pos);
+            sfSound_play(game->sound_button);
+    }
     if ((mouse_pos.x > 835 && mouse_pos.x < 920) &&
         (mouse_pos.y > 390 && mouse_pos.y < 480) &&
         sfClock_getElapsedTime(inventory->slot_pressed_clock).microseconds
-        > 200000)
-        click_fourth_slot(game, inventory, mouse_pos);
+        > 200000) {
+            click_fourth_slot(game, inventory, mouse_pos);
+            sfSound_play(game->sound_button);
+    }
 }
 
-// printf("X : %d | Y : %d\n", mouse_pos.x, mouse_pos.y);
 int check_click_inv(game_t *game, inventory_t *inventory)
 {
     sfVector2i mouse_pos = sfMouse_getPositionRenderWindow(game->window);

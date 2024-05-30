@@ -25,8 +25,6 @@ static void render_sniper(game_t *game, inventory_t *inventory,
 static void render_taken_sniper(game_t *game, inventory_t *inventory,
     sfRenderWindow *window, int slots)
 {
-    sfVector2i mouse_pos =
-        sfMouse_getPositionRenderWindow(game->window);
     sfVector2i mouse_pos_window =
         sfMouse_getPositionRenderWindow(game->window);
     sfVector2f mouse_pos_world =
