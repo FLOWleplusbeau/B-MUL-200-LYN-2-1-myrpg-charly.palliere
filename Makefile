@@ -8,6 +8,7 @@
 SRC	=	src/main.c	\
 		src/app.c	\
 		src/game.c	\
+		src/game_destroy.c	\
 		src/game_health_bar.c	\
 		src/game_xp_bar.c	\
 		src/player/player.c	\

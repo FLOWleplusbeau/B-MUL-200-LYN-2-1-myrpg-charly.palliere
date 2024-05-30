@@ -33,6 +33,16 @@ static void game_create_spawner(game_t *game)
     d_open_spwans(game, "assets/csv/dial.txt");
 }
 
+static void game_create_step(game_t *game, sfRenderWindow *window, app_t *app)
+{
+    def_songs(game);
+    def_collide(game, game->map);
+    set_text(game);
+    create_doors_s(game);
+    game->app = app;
+    open_save(game);
+}
+
 game_t *game_create(sfRenderWindow *window, app_t *app)
 {
     game_t *game = malloc(sizeof(game_t));
@@ -49,12 +59,7 @@ game_t *game_create(sfRenderWindow *window, app_t *app)
     game->xp_bar = game_xp_bar_create(game);
     game = create_pause(game);
     game_create_spawner(game);
-    def_songs(game);
-    def_collide(game, game->map);
-    set_text(game);
-    create_doors_s(game);
-    game->app = app;
-    open_save(game);
+    game_create_step(game, window, app);
     return game;
 }
 
@@ -72,6 +77,15 @@ static void game_do_event(settings_t *settings, sfEvent event,
     txt_update(event, game);
     player_handle_input(game->player, game, settings->window);
     handle_event_inv(game, settings->window);
+}
+
+static void game_handle_pause(game_t *game, sfRenderWindow *window,
+    settings_t *settings)
+{
+    if (game->isPause == 1)
+        pause_display(game, settings);
+    if (!game->freeze_game)
+        health_bar_display(game->health_bar, window);
 }
 
 void game_display(game_t *game, sfRenderWindow *window,
@@ -93,11 +107,8 @@ void game_display(game_t *game, sfRenderWindow *window,
         render_inventory(game, game->inventory, window);
         render_all_slot(game, game->inventory, window);
     }
-    if (game->isPause == 1)
-        pause_display(game, settings);
-    if (!game->freeze_game)
-        health_bar_display(game->health_bar, window);
     xp_bar_display(game->xp_bar, window);
+    game_handle_pause(game, window, settings);
     sfRenderWindow_display(window);
 }
 
@@ -161,24 +172,4 @@ void game_loop(game_t *game, menu_t *menu,
             > 3000000){
         game_restart(game);
     }
-}
-
-void game_destroy(game_t *game)
-{
-    save_game(game);
-    player_destroy(game->player);
-    map_destroy(game);
-    for (int i = 0; i < game->nb_spawner; i++)
-        spawner_destroy(game->spawners[i]);
-    for (int i = 0; i < game->nb_d_spawner; i++)
-        d_spawner_destroy(game->d_spawners[i]);
-    sfTexture_destroy(game->map->tileset);
-    destroy_bullet_list(game->bullet_list);
-    obstacle_list_destroy(game->obstacle_list);
-    dial_destroy(game);
-    mob_list_destroy(game->mob_list);
-    dest_songs(game);
-    camera_destroy(game->cam);
-    health_bar_destroy(game->health_bar);
-    free(game);
 }
