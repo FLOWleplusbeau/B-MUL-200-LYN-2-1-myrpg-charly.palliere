@@ -31,7 +31,7 @@ void app_loop(app_t *app)
                 menu_loop(app->menu, app->event, app->settings);
                 break;
             case GAME:
-                game_loop(app->game, app->settings->window, app->event);
+                game_loop(app->game, app->menu, app->event, app->settings);
                 break;
             default:
                 return;

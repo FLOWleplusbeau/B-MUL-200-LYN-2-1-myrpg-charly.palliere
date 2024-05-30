@@ -9,6 +9,7 @@
 #include "../include/map.h"
 #include "../include/utils.h"
 #include "../include/dial.h"
+#include <SFML/Window/Event.h>
 #include <stdio.h>
 
 static void game_create_spawner(game_t *game)
@@ -46,6 +47,7 @@ game_t *game_create(sfRenderWindow *window, app_t *app)
     game->spawners = NULL;
     game->health_bar = game_health_bar_create(game);
     game->xp_bar = game_xp_bar_create(game);
+    game = create_pause(game);
     game_create_spawner(game);
     def_songs(game);
     def_collide(game, game->map);
@@ -56,21 +58,24 @@ game_t *game_create(sfRenderWindow *window, app_t *app)
     return game;
 }
 
-static void game_do_event(sfRenderWindow* window, sfEvent event, game_t *game)
+static void game_do_event(settings_t *settings, sfEvent event,
+    game_t *game, menu_t *menu)
 {
-    while (sfRenderWindow_pollEvent(window, &event)){
+    while (sfRenderWindow_pollEvent(settings->window, &event)){
         if (event.type == sfEvtClosed)
-            sfRenderWindow_close(window);
+            sfRenderWindow_close(settings->window);
+        check_button_pressed(game, &event, settings, menu);
     }
     if (sfKeyboard_isKeyPressed(sfKeyEscape)) {
-        sfRenderWindow_close(window);
+        game->isPause = 1;
     }
     txt_update(event, game);
-    player_handle_input(game->player, game, window);
-    handle_event_inv(game, window);
+    player_handle_input(game->player, game, settings->window);
+    handle_event_inv(game, settings->window);
 }
 
-void game_display(game_t *game, sfRenderWindow *window)
+void game_display(game_t *game, sfRenderWindow *window,
+    settings_t *settings, sfEvent event)
 {
     sfText *text = sfText_create();
     sfFont *font = sfFont_createFromFile("assets/8-bit.ttf");
@@ -88,6 +93,8 @@ void game_display(game_t *game, sfRenderWindow *window)
         render_inventory(game, game->inventory, window);
         render_all_slot(game, game->inventory, window);
     }
+    if (game->isPause == 1)
+        pause_display(game, settings);
     if (!game->freeze_game)
         health_bar_display(game->health_bar, window);
     xp_bar_display(game->xp_bar, window);
@@ -133,7 +140,6 @@ static void game_update(game_t *game, sfRenderWindow *window)
     game_health_bar_update(game);
     game_xp_bar_update(game);
     update_doors_s(game);
-    // save_game(game);
 }
 
 static void game_restart(game_t *game)
@@ -144,11 +150,12 @@ static void game_restart(game_t *game)
     game->mob_list = NULL;
 }
 
-void game_loop(game_t *game, sfRenderWindow *window, sfEvent event)
+void game_loop(game_t *game, menu_t *menu,
+    sfEvent event, settings_t *settings)
 {
-    game_do_event(window, event, game);
-    game_update(game, window);
-    game_display(game, window);
+    game_do_event(settings, event, game, menu);
+    game_update(game, settings->window);
+    game_display(game, settings->window, settings, event);
     if (!game->player->alive &&
         sfClock_getElapsedTime(game->player->death_clock).microseconds
             > 3000000){
