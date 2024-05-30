@@ -1,6 +1,6 @@
-[PNJ: en train de saigner]
+[Homme: en train de saigner]
 Eh...
-[PNJ: en train d'agoniser]
+[Homme: en train d'agoniser]
 Eh gamin...
-[PNJ: en train de mourrir]
+[Homme: en train de mourrir]
 Appuyez sur E pour changer d'armes dans l'inventaire.
