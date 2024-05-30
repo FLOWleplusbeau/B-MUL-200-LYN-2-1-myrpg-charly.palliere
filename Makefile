@@ -14,6 +14,7 @@ SRC	=	src/main.c	\
 		src/player/update.c	\
 		src/player/input.c	\
 		src/player/shoot.c	\
+		src/player/save.c	\
 		src/utils.c	\
 		src/camera.c	\
 		src/bullet/bullets.c	\

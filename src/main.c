@@ -29,7 +29,8 @@ static void put_description(void)
     "\t-S = Move BACKWARD\n"
     "\t-D = Move RIGHT\n"
     "\t-E = Open INVENTORY\n"
-    "\t-Escape = Leave MENU\n";
+    "\t-Escape = Leave MENU\n\n"
+    "THIS GAME USES AUTO SAVE";
 
     printf("%s", help);
 }

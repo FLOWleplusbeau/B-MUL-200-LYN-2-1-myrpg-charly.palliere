@@ -46,6 +46,7 @@ game_t *game_create(sfRenderWindow *window, app_t *app)
     set_text(game);
     create_doors_s(game);
     game->app = app;
+    open_save(game);
     return game;
 }
 
@@ -128,6 +129,7 @@ static void game_update(game_t *game, sfRenderWindow *window)
     game_health_bar_update(game);
     game_xp_bar_update(game);
     update_doors_s(game);
+    save_game(game);
 }
 
 static void game_restart(game_t *game)
@@ -152,6 +154,8 @@ void game_loop(game_t *game, sfRenderWindow *window, sfEvent event)
 
 void game_destroy(game_t *game)
 {
+    my_putstr("destroy\n");
+    save_game(game);
     player_destroy(game->player);
     map_destroy(game);
     for (int i = 0; i < game->nb_spawner; i++)

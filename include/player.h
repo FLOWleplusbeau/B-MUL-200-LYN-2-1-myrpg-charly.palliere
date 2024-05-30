@@ -46,6 +46,9 @@ typedef struct player_s {
     int pieces;
 }player_t;
 
+void open_save(game_t *game);
+void save_game(game_t *game);
+
 player_t *player_create(sfVector2f pos);
 void player_display(player_t *player, sfRenderWindow *window);
 void player_destroy(player_t *player);
