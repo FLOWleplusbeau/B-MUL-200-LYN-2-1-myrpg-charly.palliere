@@ -43,6 +43,8 @@ typedef struct game_s {
     xp_bar_t *xp_bar;
     sfRenderWindow *window;
     app_t *app;
+    sfSoundBuffer* buffer_button;
+    sfSound* sound_button;
 }game_t;
 
 int do_game(settings_t *settings, sfEvent event);

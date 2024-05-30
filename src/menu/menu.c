@@ -61,6 +61,11 @@ static void save_origin(menu_t *menu)
     menu->opts->org_pos = (sfVector2f){850, 600};
     menu->back->org_pos = (sfVector2f){200, 900};
     menu->full->org_pos = (sfVector2f){800, 400};
+    menu->buffer_button =
+        sfSoundBuffer_createFromFile("assets/sound/button_click.ogg");
+    menu->sound_button = sfSound_create();
+    sfSound_setBuffer(menu->sound_button, menu->buffer_button);
+    sfSound_setVolume(menu->sound_button, 300.0f);
 }
 
 void init_button(menu_t *menu)
@@ -92,9 +97,9 @@ static void menu_do_event(sfEvent event, menu_t *menu,
     while (sfRenderWindow_pollEvent(settigs->window, &event)){
         if (event.type == sfEvtClosed)
             sfRenderWindow_close(settigs->window);
-        button_event(menu->start, &event);
-        button_event(menu->opts, &event);
-        button_event(menu->quit, &event);
+        button_event(menu->start, &event, menu);
+        button_event(menu->opts, &event, menu);
+        button_event(menu->quit, &event, menu);
         check_click(menu, settigs, event);
     }
 }

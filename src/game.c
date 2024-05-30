@@ -14,6 +14,11 @@ static void game_create_spawner(game_t *game)
 {
     sfVector2f *positions = malloc(sizeof(sfVector2f) * 2);
 
+    game->buffer_button =
+        sfSoundBuffer_createFromFile("assets/sound/button_click.ogg");
+    game->sound_button = sfSound_create();
+    sfSound_setBuffer(game->sound_button, game->buffer_button);
+    sfSound_setVolume(game->sound_button, 300.0f);
     game->spawners = malloc(sizeof(mob_spawner_t) * 28);
     game->nb_spawner = 27;
     game->spawners[0] = spawner_create((sfVector2f){4128, 6576},

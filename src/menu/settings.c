@@ -98,7 +98,7 @@ static void settings_do_event(sfEvent event, settings_t *settings,
     while (sfRenderWindow_pollEvent(settings->window, &event)){
         if (event.type == sfEvtClosed)
             sfRenderWindow_close(settings->window);
-        button_event(menu->back, &event);
+        button_event(menu->back, &event, menu);
         if (event.type == sfEvtMouseButtonPressed)
             settings_update(&event, settings, menu);
         check_resolution(menu, settings, &event);
