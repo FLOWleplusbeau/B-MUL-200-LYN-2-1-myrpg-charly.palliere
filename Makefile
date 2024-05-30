@@ -72,13 +72,15 @@ CSFML_FLAG	=	-lcsfml-graphics -lcsfml-system -lcsfml-window -lcsfml-audio
 
 MATH_FLAG	=	-lm
 
-all:	make_lib	compile
+OBJ	=	$(SRC:.c=.o)
 
-make_lib:	$(LIB_OBJ)
-	ar	rc	$(LIB_NAME)	lib/my/*.o
+all:	$(LIB_NAME)	$(NAME)
 
-compile:
-	gcc -g3 -o $(NAME) $(SRC) $(LIB_FLAG) $(CSFML_FLAG) $(MATH_FLAG)
+$(LIB_NAME):	$(LIB_OBJ)
+	ar	rc	$(LIB_NAME)	$(LIB_OBJ)
+
+$(NAME):	$(OBJ)
+	gcc -g3 -o $(NAME) $(OBJ) $(LIB_FLAG) $(CSFML_FLAG) $(MATH_FLAG)
 
 clean:
 	rm -f $(LIB_OBJ)
