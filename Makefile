@@ -86,6 +86,6 @@ clean:
 	rm -f $(LIB_OBJ)
 
 fclean: clean
-	rm -f $(LIB_NAME) $(NAME)
+	rm -f $(LIB_NAME) $(NAME) $(LIB_OBJ) $(OBJ)
 
 re:	fclean	all
