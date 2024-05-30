@@ -81,5 +81,9 @@ void render_assault_slots(game_t *game, inventory_t *inventory,
     sfRenderWindow *window, int slots);
 void render_pistol_slots(game_t *game, inventory_t *inventory,
     sfRenderWindow *window, int slots);
+void close_when_cross_1280(game_t *game, inventory_t *inventory,
+    sfVector2i mouse_pos);
+void close_when_cross(game_t *game, inventory_t *inventory,
+    sfVector2i mouse_pos);
 
 #endif /* !INVENTORY_H_ */

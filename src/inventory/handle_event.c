@@ -72,7 +72,7 @@ void call_first_slot_1920(game_t *game, inventory_t *inventory,
             sfSound_play(game->sound_button);
     }
     if ((mouse_pos.x > 940 && mouse_pos.x < 1025) &&
-        (mouse_pos.y > 570 && mouse_pos.y < 730) &&
+        (mouse_pos.y > 570 && mouse_pos.y < 660) &&
         sfClock_getElapsedTime(inventory->slot_pressed_clock).microseconds
         > 200000) {
             click_second_slot(game, inventory, mouse_pos);
@@ -103,19 +103,20 @@ static void call_last_slot_1920(game_t *game, inventory_t *inventory,
     sfVector2i mouse_pos)
 {
     if ((mouse_pos.x > 1045 && mouse_pos.x < 1135) &&
-        (mouse_pos.y > 570 && mouse_pos.y < 730) &&
+        (mouse_pos.y > 570 && mouse_pos.y < 660) &&
         sfClock_getElapsedTime(inventory->slot_pressed_clock).microseconds
         > 200000) {
             click_third_slot(game, inventory, mouse_pos);
             sfSound_play(game->sound_button);
     }
     if ((mouse_pos.x > 1155 && mouse_pos.x < 1240) &&
-        (mouse_pos.y > 570 && mouse_pos.y < 730) &&
+        (mouse_pos.y > 570 && mouse_pos.y < 660) &&
         sfClock_getElapsedTime(inventory->slot_pressed_clock).microseconds
         > 200000) {
             click_fourth_slot(game, inventory, mouse_pos);
             sfSound_play(game->sound_button);
     }
+    close_when_cross(game, inventory, mouse_pos);
 }
 
 static void call_last_slot_1280(game_t *game, inventory_t *inventory,
@@ -135,6 +136,7 @@ static void call_last_slot_1280(game_t *game, inventory_t *inventory,
             click_fourth_slot(game, inventory, mouse_pos);
             sfSound_play(game->sound_button);
     }
+    close_when_cross_1280(game, inventory, mouse_pos);
 }
 
 int check_click_inv(game_t *game, inventory_t *inventory)
@@ -153,8 +155,6 @@ int check_click_inv(game_t *game, inventory_t *inventory)
     return 0;
 }
 
-// TODO: Handle when the close button is pressed
-// TODO: Handle when a slot is pressed
 void handle_event_inv(game_t *game, sfRenderWindow *window)
 {
     if (sfMouse_isButtonPressed(sfMouseLeft) && game->inventory->is_open

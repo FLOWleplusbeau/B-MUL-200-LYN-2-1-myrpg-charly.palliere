@@ -45,6 +45,7 @@ SRC	=	src/main.c	\
 		src/inventory/render_smg.c	\
 		src/inventory/render_assault.c	\
 		src/inventory/render_pistol.c	\
+		src/inventory/click_close_inv.c	\
 		src/dialogues/dial.c	\
 		src/dialogues/main_dials.c	\
 		src/dialogues/dial_utils.c	\
