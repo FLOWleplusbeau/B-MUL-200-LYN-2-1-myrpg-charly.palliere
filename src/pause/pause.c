@@ -18,6 +18,7 @@
 #include <SFML/System/Clock.h>
 #include <SFML/System/Vector2.h>
 #include <stdio.h>
+#include <stdlib.h>
 
 static void pause_next(game_t *game)
 {
@@ -35,6 +36,10 @@ static void actions_on_click(game_t *game, settings_t *settings,
     if (game->res->state == PRESSED) {
         game->isPause = 0;
         game->freeze_game = 0;
+    }
+    if (game->menu->state == PRESSED) {
+        sfRenderWindow_destroy(settings->window);
+        exit(0);
     }
 }
 
