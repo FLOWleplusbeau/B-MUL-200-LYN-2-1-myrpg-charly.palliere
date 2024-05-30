@@ -10,6 +10,7 @@
 #include <SFML/System/Vector2.h>
 #include <SFML/Window/VideoMode.h>
 #include <SFML/Window/Event.h>
+#include <SFML/Audio.h>
 
 #ifndef MENU_H_
     #define MENU_H_
@@ -47,6 +48,8 @@ typedef struct menu_s {
     button_t *minRes;
     button_t *quit;
     app_t *app;
+    sfSoundBuffer* buffer_button;
+    sfSound* sound_button;
 }menu_t;
 
 typedef struct settings_s {
@@ -64,7 +67,7 @@ menu_t *menu_create(app_t *app);
 settings_t *init_settings(menu_t *menu);
 
 void init_button(menu_t *menu);
-void button_event(button_t *button, sfEvent *event);
+void button_event(button_t *button, sfEvent *event, menu_t *menu);
 
 void check_click(menu_t *menu, settings_t *settings, sfEvent event);
 void check_resolution(menu_t *menu, settings_t *settings, sfEvent *event);

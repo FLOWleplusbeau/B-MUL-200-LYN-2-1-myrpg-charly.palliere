@@ -60,7 +60,7 @@ void check_click(menu_t *menu, settings_t *settings, sfEvent event)
     }
 }
 
-void button_event(button_t *button, sfEvent *event)
+void button_event(button_t *button, sfEvent *event, menu_t *menu)
 {
     if (button->state == PRESSED)
         button->state = NONE;
@@ -74,6 +74,7 @@ void button_event(button_t *button, sfEvent *event)
     }
     if (event->type == sfEvtMouseButtonPressed) {
         if (on_click(event, button)) {
+            sfSound_play(menu->sound_button);
             button->anim.left = 500;
         }
     }
