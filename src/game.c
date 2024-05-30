@@ -9,6 +9,7 @@
 #include "../include/map.h"
 #include "../include/utils.h"
 #include "../include/dial.h"
+#include <stdio.h>
 
 static void game_create_spawner(game_t *game)
 {
@@ -63,8 +64,6 @@ static void game_do_event(sfRenderWindow* window, sfEvent event, game_t *game)
     }
     if (sfKeyboard_isKeyPressed(sfKeyEscape)) {
         sfRenderWindow_close(window);
-        sfRenderWindow_destroy(window);
-        exit(0);
     }
     txt_update(event, game);
     player_handle_input(game->player, game, window);
@@ -134,7 +133,7 @@ static void game_update(game_t *game, sfRenderWindow *window)
     game_health_bar_update(game);
     game_xp_bar_update(game);
     update_doors_s(game);
-    save_game(game);
+    // save_game(game);
 }
 
 static void game_restart(game_t *game)
@@ -159,7 +158,6 @@ void game_loop(game_t *game, sfRenderWindow *window, sfEvent event)
 
 void game_destroy(game_t *game)
 {
-    my_putstr("destroy\n");
     save_game(game);
     player_destroy(game->player);
     map_destroy(game);

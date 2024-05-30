@@ -62,9 +62,9 @@ void app_switch_to_menu(app_t *app)
 
 void app_destroy(app_t *app)
 {
-    if (app->menu)
+    if (app->menu != NULL)
         menu_destroy(app->menu);
-    if (app->game)
+    if (app->game != NULL)
         game_destroy(app->game);
     sfRenderWindow_destroy(app->settings->window);
     free(app->settings);
