@@ -45,18 +45,32 @@ typedef struct game_s {
     app_t *app;
     sfSoundBuffer* buffer_button;
     sfSound* sound_button;
+    sfTexture *pau_txt;
+    sfSprite *pau_sprt;
+    button_t *res;
+    button_t *opts;
+    button_t *menu;
+    int isPause;
 }game_t;
 
 int do_game(settings_t *settings, sfEvent event);
 game_t *game_create(sfRenderWindow *window, app_t *app);
-void game_loop(game_t *game, sfRenderWindow *window, sfEvent event);
-void game_display(game_t *game, sfRenderWindow *window);
+game_t *create_pause(game_t *game);
+void game_loop(game_t *game, menu_t *menu,
+    sfEvent event, settings_t *settings);
+void game_display(game_t *game, sfRenderWindow *window,
+    settings_t *settings, sfEvent event);
 void game_destroy(game_t *game);
 
 void player_handle_shoot(player_t *player, game_t *game);
 
 health_bar_t *game_health_bar_create(game_t *game);
 void game_health_bar_update(game_t *game);
+void button_event_view(button_t *button, sfEvent *event,
+    sfView *view, sfRenderWindow *window);
+void pause_display(game_t *game, settings_t *settings);
+void check_button_pressed(game_t *game, sfEvent *event,
+    settings_t *settings, menu_t *menu);
 
 xp_bar_t *game_xp_bar_create(game_t *game);
 void game_xp_bar_update(game_t *game);

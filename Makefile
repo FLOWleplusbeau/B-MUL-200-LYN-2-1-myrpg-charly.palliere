@@ -57,6 +57,8 @@ SRC	=	src/main.c	\
 		src/health_bar.c \
 		src/xp_bar.c \
 		src/songs.c \
+		src/event/buttons_on_view.c	\
+		src/pause/pause.c	\
 
 
 NAME = my_rpg
