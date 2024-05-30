@@ -30,7 +30,7 @@ static void put_description(void)
     "\t-D = Move RIGHT\n"
     "\t-E = Open INVENTORY\n"
     "\t-Escape = Leave MENU\n\n"
-    "THIS GAME USES AUTO SAVE";
+    "THIS GAME USES AUTO SAVE\n";
 
     printf("%s", help);
 }
